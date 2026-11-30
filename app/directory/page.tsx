@@ -16,8 +16,10 @@ import {
   getDirectoryListings,
   pricingModels,
 } from "@/lib/directory";
+import { priorityDirectoryListings } from "@/lib/related-listings";
 import { defaultMetadata } from "@/lib/seo";
 import { audiences } from "@/lib/site";
+import { USE_CASE_HUBS, useCaseHubIsIndexable } from "@/lib/use-cases";
 import { normalizeQuery } from "@/lib/utils";
 
 export async function generateMetadata({
@@ -72,6 +74,8 @@ export default async function DirectoryPage({
   const updated = listings.reduce((latest, listing) => (listing.lastVerified > latest ? listing.lastVerified : latest), "");
   const tags = allTags(listings);
   const useCases = allUseCases(listings);
+  const useCaseHubs = USE_CASE_HUBS.filter((hub) => useCaseHubIsIndexable(hub, listings));
+  const priority = priorityDirectoryListings(listings, 8);
   const select = "focus-ring rounded-full border border-[var(--stroke)] bg-transparent px-3 py-2 text-sm";
 
   return (
@@ -113,7 +117,50 @@ export default async function DirectoryPage({
           <Link href="/directory/stats" className="chip">
             Stats
           </Link>
+          <Link href="/use-cases" className="chip">
+            Use cases
+          </Link>
         </div>
+
+        {useCaseHubs.length ? (
+          <section className="mt-8" aria-labelledby="directory-use-cases-heading">
+            <h2 id="directory-use-cases-heading" className="font-semibold tracking-tight text-2xl">
+              Browse by job
+            </h2>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Use-case hubs that already have enough substantial listings to be worth crawling.
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {useCaseHubs.map((hub) => (
+                <li key={hub.slug}>
+                  <Link className="text-[var(--link)] underline" href={`/use-cases/${hub.slug}`}>
+                    {hub.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {priority.length ? (
+          <section className="mt-8" aria-labelledby="directory-priority-heading">
+            <h2 id="directory-priority-heading" className="font-semibold tracking-tight text-2xl">
+              Start with these listings
+            </h2>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Editor picks, trending, and desk listings — stronger crawl targets than thin community rows.
+            </p>
+            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+              {priority.map((listing) => (
+                <li key={listing.slug}>
+                  <Link className="text-[var(--link)] underline" href={`/directory/${listing.slug}`}>
+                    {listing.name}
+                  </Link>
+                  <span className="text-[var(--muted)]"> — {listing.summary}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <form className="glass mt-6 grid gap-3 rounded-3xl p-4 md:grid-cols-5" action="/directory" method="get">
           <input

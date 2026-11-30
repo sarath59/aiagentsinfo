@@ -209,6 +209,32 @@ export default async function HomePage() {
               ))}
             </ul>
           ) : null}
+          <p className="mt-4 text-sm text-[var(--muted)]">
+            Job hubs:{" "}
+            <Link className="text-[var(--link)] underline" href="/use-cases/coding">
+              coding
+            </Link>
+            {", "}
+            <Link className="text-[var(--link)] underline" href="/use-cases/video">
+              video
+            </Link>
+            {", "}
+            <Link className="text-[var(--link)] underline" href="/use-cases/voice">
+              voice
+            </Link>
+            {", "}
+            <Link className="text-[var(--link)] underline" href="/use-cases/shopping">
+              shopping
+            </Link>
+            {", "}
+            <Link className="text-[var(--link)] underline" href="/use-cases/marketing">
+              marketing
+            </Link>
+            {" · "}
+            <Link className="text-[var(--link)] underline" href="/use-cases">
+              all use cases
+            </Link>
+          </p>
           {sectionTools.length ? (
             <div className="lab-tool-logo-grid" aria-label="Sample tools from the directory">
               {sectionTools.map((listing) => (

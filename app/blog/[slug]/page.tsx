@@ -6,9 +6,15 @@ import { SourceList } from "@/components/CompanyMarks";
 import { ListYourAgent } from "@/components/ListYourAgent";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { NextRead, type NextReadItem } from "@/components/NextRead";
+import { RelatedDirectoryListings } from "@/components/RelatedDirectoryListings";
 import { ToolCtas } from "@/components/ToolCtas";
 import { categoryTitle, getBlogPost, getBlogPosts, relatedBlogPosts } from "@/lib/blog";
+import { getDirectoryListings } from "@/lib/directory";
 import { withTableDownloads } from "@/lib/html-tables";
+import {
+  relatedDirectoryHubs,
+  relatedDirectoryListings,
+} from "@/lib/related-listings";
 import { JsonLd, articleJsonLd, datasetJsonLd, defaultMetadata, faqPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -29,9 +35,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [post, all] = await Promise.all([getBlogPost(slug), getBlogPosts()]);
+  const [post, all, listings] = await Promise.all([
+    getBlogPost(slug),
+    getBlogPosts(),
+    getDirectoryListings(),
+  ]);
   if (!post) notFound();
   const related = relatedBlogPosts(post, all);
+  const topics = [...(post.topics ?? []), post.category].filter(Boolean);
+  const directoryLinks = relatedDirectoryListings({ topics }, listings, 6);
+  const hubs = relatedDirectoryHubs(topics);
+  const hubLinks = [...hubs.useCases, ...hubs.categories];
   const nextRead = nextReadForPost(post.slug);
   const toc = [
     ...post.toc,
@@ -110,6 +124,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           })}
         />
         <ToolCtas tools={toolsForPost(post.slug, post.category)} />
+        <RelatedDirectoryListings items={directoryLinks} hubs={hubLinks} />
         {nextRead ? <ListYourAgent /> : null}
       </ArticleTemplate>
     </>

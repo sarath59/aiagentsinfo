@@ -8,9 +8,15 @@ import { CopyBibtex } from "@/components/CopyBibtex";
 import { DataSourceLine } from "@/components/DataSourceLine";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { NextRead, type NextReadItem } from "@/components/NextRead";
+import { RelatedDirectoryListings } from "@/components/RelatedDirectoryListings";
 import { ToolCtas } from "@/components/ToolCtas";
 import { companyForUrl } from "@/lib/companies";
+import { getDirectoryListings } from "@/lib/directory";
 import { withTableDownloads } from "@/lib/html-tables";
+import {
+  relatedDirectoryHubs,
+  relatedDirectoryListings,
+} from "@/lib/related-listings";
 import { getResearchDoc, getResearchDocs, relatedResearchDocs, researchTypeTitle } from "@/lib/research";
 import { JsonLd, datasetJsonLd, defaultMetadata, faqPageJsonLd, researchArticleJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -48,11 +54,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ResearchDocPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [doc, all] = await Promise.all([getResearchDoc(slug), getResearchDocs()]);
+  const [doc, all, listings] = await Promise.all([
+    getResearchDoc(slug),
+    getResearchDocs(),
+    getDirectoryListings(),
+  ]);
   if (!doc) notFound();
   const paper = doc.paperUrl ? companyForUrl(doc.paperUrl) : undefined;
   const code = doc.codeUrl ? companyForUrl(doc.codeUrl) : undefined;
   const related = relatedResearchDocs(doc, all);
+  const directoryLinks = relatedDirectoryListings({ topics: doc.topics }, listings, 6);
+  const hubs = relatedDirectoryHubs(doc.topics);
+  const hubLinks = [...hubs.useCases, ...hubs.categories];
   const nextRead = nextReadForDoc(doc.slug);
   const hasTable = /<table\b/i.test(doc.html);
   const source = {
@@ -220,6 +233,7 @@ export default async function ResearchDocPage({ params }: { params: Promise<{ sl
           </section>
         ) : null}
         <ToolCtas tools={nextRead ? ["checklist", "picker", "calculator"] : ["picker", "calculator"]} />
+        <RelatedDirectoryListings items={directoryLinks} hubs={hubLinks} />
       </ArticleTemplate>
     </>
   );

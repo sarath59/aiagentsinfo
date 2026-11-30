@@ -5,6 +5,10 @@ import {
 } from "@/lib/comparisons";
 import { categoryPageTitle, type DirectoryListing } from "@/lib/directory";
 import { directoryCategories } from "@/lib/directory-meta";
+import {
+  buildDirectoryBestPage,
+  directoryBestSpecsForCategory,
+} from "@/lib/directory-best";
 
 export type RankLink = {
   title: string;
@@ -39,11 +43,14 @@ export function listingRankView(
     page.rows.some((row) => row.listingSlug === listing.slug),
   );
   const forCategory = comparisonPages.filter((page) => page.categories.includes(listing.category));
-  const comparisons = uniquePages([...forListing, ...forCategory]).map((page) => ({
+  const directoryBest = directoryBestSpecsForCategory(listing.category)
+    .map((spec) => buildDirectoryBestPage(spec, listings))
+    .filter((page): page is ComparisonPage => Boolean(page));
+  const comparisons = uniquePages([...forListing, ...forCategory, ...directoryBest]).map((page) => ({
     title: page.title,
     href: page.path,
   }));
-  const table = forListing[0] ?? forCategory[0];
+  const table = forListing[0] ?? forCategory[0] ?? directoryBest[0];
   if (table) {
     const top3 = peersFromTable(table, listing.slug);
     return {
