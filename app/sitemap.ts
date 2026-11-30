@@ -32,6 +32,8 @@ import { releasesSnapshotDay, releaseStaticParams } from "@/lib/trackers/release
 import { storedStarPoints } from "@/lib/trackers/star-history";
 import { indexableStarPages } from "@/lib/trackers/star-pages";
 
+export const revalidate = 3600;
+
 function maxDate(values: (string | undefined)[]) {
   let max = Number.NEGATIVE_INFINITY;
   for (const value of values) {
