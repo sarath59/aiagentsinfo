@@ -27,8 +27,12 @@ const MAX_PAGES = 250;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** The email column is never selected for pages. */
-const PUBLIC_COLUMNS = [
+/**
+ * Base columns present on every production table.
+ * Fit fields (docs_url, platforms, best_for, not_for) are selected only after
+ * supabase/directory-submissions-fit-fields.sql has been applied — see requestRows.
+ */
+const BASE_COLUMNS = [
   "slug",
   "status",
   "submitted_at",
@@ -55,11 +59,15 @@ const PUBLIC_COLUMNS = [
   "discord_url",
   "instagram_url",
   "product_hunt_url",
-  "docs_url",
-  "platforms",
-  "best_for",
-  "not_for",
-].join(",");
+] as const;
+
+const FIT_COLUMNS = ["docs_url", "platforms", "best_for", "not_for"] as const;
+
+const PUBLIC_COLUMNS_WITH_FIT = [...BASE_COLUMNS, ...FIT_COLUMNS].join(",");
+const PUBLIC_COLUMNS_BASE = BASE_COLUMNS.join(",");
+
+/** False after a 42703/missing-column read — skip fit columns for the rest of this process. */
+let fitColumnsAvailable: boolean | null = null;
 
 type StoredRow = {
   slug: string;
@@ -94,18 +102,43 @@ type StoredRow = {
   not_for?: string | null;
 };
 
-async function requestRows(query: string): Promise<StoredRow[]> {
+function missingFitColumnError(body: string) {
+  return (
+    body.includes("42703") ||
+    FIT_COLUMNS.some((column) => body.includes(column) && body.includes("does not exist"))
+  );
+}
+
+async function requestRows(queryWithoutSelect: string): Promise<StoredRow[]> {
   const config = supabaseConfig();
   if (!config) return [];
-  const response = await fetch(`${config.restUrl}/${TABLE}?${query}`, {
-    headers: supabaseHeaders(config),
-    cache: "no-store",
-    signal: AbortSignal.timeout(10_000),
-  });
+
+  const trySelect = async (columns: string) => {
+    const response = await fetch(`${config.restUrl}/${TABLE}?select=${columns}&${queryWithoutSelect}`, {
+      headers: supabaseHeaders(config),
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+    const body = response.ok ? "" : await response.text().catch(() => "");
+    return { response, body };
+  };
+
+  const preferFit = fitColumnsAvailable !== false;
+  let { response, body } = await trySelect(preferFit ? PUBLIC_COLUMNS_WITH_FIT : PUBLIC_COLUMNS_BASE);
+
+  if (!response.ok && preferFit && missingFitColumnError(body)) {
+    fitColumnsAvailable = false;
+    console.warn(
+      "[submission-store] fit columns missing on directory_submissions; reading base columns only. Run supabase/directory-submissions-fit-fields.sql when ready.",
+    );
+    ({ response, body } = await trySelect(PUBLIC_COLUMNS_BASE));
+  }
+
   if (!response.ok) {
-    const body = await response.text().catch(() => "");
     throw new Error(`Supabase read failed (HTTP ${response.status}): ${redactSupabase(body, config)}`);
   }
+  if (preferFit && fitColumnsAvailable !== false) fitColumnsAvailable = true;
+
   const rows: unknown = await response.json();
   if (!Array.isArray(rows)) throw new Error("Supabase read did not return a list.");
   return rows as StoredRow[];
@@ -113,10 +146,8 @@ async function requestRows(query: string): Promise<StoredRow[]> {
 
 const readPage = unstable_cache(
   async (offset: number) =>
-    requestRows(
-      `select=${PUBLIC_COLUMNS}&status=eq.approved&order=submitted_at.asc,slug.asc&limit=${PAGE_SIZE}&offset=${offset}`,
-    ),
-  ["directory-submissions-page-v2"],
+    requestRows(`status=eq.approved&order=submitted_at.asc,slug.asc&limit=${PAGE_SIZE}&offset=${offset}`),
+  ["directory-submissions-page-v3"],
   { tags: [STORED_SUBMISSIONS_TAG], revalidate: STORED_LIST_REVALIDATE_SECONDS },
 );
 
@@ -149,10 +180,10 @@ export async function storedSubmission(slug: string): Promise<ToolSubmission | n
   if (!supabaseConfig() || slug.length > 64 || !SLUG_RE.test(slug)) return null;
   const row = await unstable_cache(
     async () => {
-      const rows = await requestRows(`select=${PUBLIC_COLUMNS}&slug=eq.${slug}&status=eq.approved&limit=1`);
+      const rows = await requestRows(`slug=eq.${slug}&status=eq.approved&limit=1`);
       return rows[0] ?? null;
     },
-    ["directory-submission-v1", slug],
+    ["directory-submission-v2", slug],
     {
       tags: [STORED_SUBMISSIONS_TAG, storedSubmissionTag(slug)],
       revalidate: STORED_LIST_REVALIDATE_SECONDS,
@@ -186,13 +217,14 @@ export async function insertSubmission(submission: ToolSubmission, takenSlugs: I
 
   const taken = new Set(takenSlugs);
   let slug = submission.slug;
+  let includeFit = fitColumnsAvailable !== false;
   for (let attempt = 0; attempt < 10; attempt += 1) {
     let response: Response;
     try {
       response = await fetch(`${config.restUrl}/${TABLE}`, {
         method: "POST",
         headers: supabaseHeaders(config, { "Content-Type": "application/json", Prefer: "return=minimal" }),
-        body: JSON.stringify(submissionToRow({ ...submission, slug })),
+        body: JSON.stringify(submissionToRow({ ...submission, slug }, includeFit)),
         cache: "no-store",
         signal: AbortSignal.timeout(10_000),
       });
@@ -211,6 +243,14 @@ export async function insertSubmission(submission: ToolSubmission, takenSlugs: I
       const next = suggestSlug(submission.name, taken);
       if (next === slug) return { ok: false, reason: "duplicate", status: 409 };
       slug = next;
+      continue;
+    }
+    if (includeFit && missingFitColumnError(body)) {
+      includeFit = false;
+      fitColumnsAvailable = false;
+      console.warn(
+        "[submission-store] fit columns missing on insert; retrying without them. Run supabase/directory-submissions-fit-fields.sql when ready.",
+      );
       continue;
     }
     console.error("[submission-store] insert", response.status, redactSupabase(body, config));
@@ -262,8 +302,8 @@ function rowToSubmission(row: StoredRow): ToolSubmission | null {
   return result.value;
 }
 
-function submissionToRow(submission: ToolSubmission) {
-  return {
+function submissionToRow(submission: ToolSubmission, includeFit = true) {
+  const row: Record<string, unknown> = {
     slug: submission.slug,
     website_domain: websiteDomain(submission.website) || submission.website,
     status: "approved",
@@ -291,10 +331,13 @@ function submissionToRow(submission: ToolSubmission) {
     discord_url: submission.discordUrl,
     instagram_url: submission.instagramUrl,
     product_hunt_url: submission.productHuntUrl,
-    docs_url: submission.docsUrl,
-    platforms: submission.platforms.join(","),
-    best_for: submission.bestFor,
-    not_for: submission.notFor,
     email: submission.email,
   };
+  if (includeFit) {
+    row.docs_url = submission.docsUrl;
+    row.platforms = submission.platforms.join(",");
+    row.best_for = submission.bestFor;
+    row.not_for = submission.notFor;
+  }
+  return row;
 }
