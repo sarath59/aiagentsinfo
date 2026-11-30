@@ -1,6 +1,7 @@
 import { isSpamListing } from "@/lib/indexing";
 import { cachedMakerLogo } from "@/lib/maker-logos";
 import { contentDir, loadMarkdownCollection } from "@/lib/markdown";
+import { canonicalPlatforms } from "@/lib/listing-platforms";
 import { approvedSubmissionListings } from "@/lib/submission-files";
 import { storedSubmission, storedSubmissions } from "@/lib/submission-store";
 import { RESERVED_DIRECTORY_SLUGS, submissionToListing, type ToolSubmission } from "@/lib/submissions";
@@ -63,6 +64,14 @@ export type DirectoryFrontmatter = {
   billingPeriod?: string;
   pricingPageUrl?: string;
   revenueSourceUrl?: string;
+  /** Optional docs / API reference URL. */
+  docsUrl?: string;
+  /** Platform flags: web, api, cli, mcp, self-hosted. */
+  platforms?: string[];
+  /** One-line maker/desk note: who it is best for. */
+  bestFor?: string;
+  /** One-line maker/desk note: who should skip it. */
+  notFor?: string;
   socials?: {
     x?: string;
     linkedin?: string;
@@ -114,7 +123,22 @@ async function loadDirectoryListings(): Promise<DirectoryListing[]> {
   return [...fromMarkdown, ...approved, ...stored]
     .filter((listing) => !isSpamListing(listing))
     .map(withCachedLogo)
+    .map(normalizeListingExtras)
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function normalizeListingExtras(listing: DirectoryListing): DirectoryListing {
+  const platforms = canonicalPlatforms(listing.platforms);
+  const docsUrl = typeof listing.docsUrl === "string" ? listing.docsUrl.trim() : "";
+  const bestFor = typeof listing.bestFor === "string" ? listing.bestFor.trim() : "";
+  const notFor = typeof listing.notFor === "string" ? listing.notFor.trim() : "";
+  return {
+    ...listing,
+    platforms: platforms.length ? platforms : undefined,
+    docsUrl: docsUrl || undefined,
+    bestFor: bestFor || undefined,
+    notFor: notFor || undefined,
+  };
 }
 
 export async function getDirectoryListings(): Promise<DirectoryListing[]> {

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { cloneElement, useCallback, useState, type FormEvent, type ReactElement } from "react";
 import { billingPeriods, directoryCategories, pricingModels } from "@/lib/directory-meta";
+import { listingPlatforms } from "@/lib/listing-platforms";
 import { SubmissionShareKit, type ShareListing } from "@/components/SubmissionShareKit";
 import type { FollowupCard } from "@/lib/founder-followup";
 import { checklistFromDraft, type ChecklistItem } from "@/lib/listing-checklist";
@@ -70,6 +71,10 @@ const FIELD_IDS: Record<SubmissionField, string> = {
   discordUrl: "tool-discord",
   instagramUrl: "tool-instagram",
   productHuntUrl: "tool-product-hunt",
+  docsUrl: "tool-docs-url",
+  platforms: "tool-platforms",
+  bestFor: "tool-best-for",
+  notFor: "tool-not-for",
   email: "submitter-email",
   consent: "submit-consent",
 };
@@ -405,6 +410,69 @@ export function SubmitToolForm({ followup }: { followup: SubmitFollowup }) {
       </fieldset>
 
       <fieldset className="grid gap-4 border-0 p-0">
+        <legend className="kicker mb-2">Fit &amp; platforms</legend>
+        <p className="text-sm text-[var(--muted)]">
+          Optional. These feed the listing template (FAQ, facts, and “best for”) that AI answers and Google read.
+        </p>
+        <Field
+          id={FIELD_IDS.bestFor}
+          label="Best for"
+          error={errors.bestFor}
+          hint="One line. Who should pick this tool."
+        >
+          <input
+            name="bestFor"
+            maxLength={160}
+            placeholder="Builders who need an API-first coding agent"
+            className={inputClass}
+          />
+        </Field>
+        <Field
+          id={FIELD_IDS.notFor}
+          label="Not for"
+          error={errors.notFor}
+          hint="One line. Who should skip it."
+        >
+          <input
+            name="notFor"
+            maxLength={160}
+            placeholder="Teams that only want a chat UI"
+            className={inputClass}
+          />
+        </Field>
+        <Field id={FIELD_IDS.docsUrl} label="Docs URL" error={errors.docsUrl}>
+          <input
+            name="docsUrl"
+            type="text"
+            inputMode="url"
+            placeholder="docs.example.com"
+            maxLength={500}
+            className={inputClass}
+          />
+        </Field>
+        <div className="grid gap-2">
+          <p className="text-sm font-medium" id={`${FIELD_IDS.platforms}-label`}>
+            Platforms
+          </p>
+          <p className="text-xs text-[var(--muted)]">Check what ships today. Used for MCP/API FAQ answers.</p>
+          <div className="flex flex-wrap gap-3" role="group" aria-labelledby={`${FIELD_IDS.platforms}-label`}>
+            {listingPlatforms.map((platform) => (
+              <label key={platform.slug} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  name="platforms"
+                  value={platform.slug}
+                  className="h-4 w-4 accent-[#285e60]"
+                />
+                {platform.title}
+              </label>
+            ))}
+          </div>
+          {errors.platforms ? <p className="text-sm text-red-800">{errors.platforms}</p> : null}
+        </div>
+      </fieldset>
+
+      <fieldset className="grid gap-4 border-0 p-0">
         <legend className="kicker mb-2">Social links</legend>
         <p className="text-sm text-[var(--muted)]">All optional. Leave any of them blank.</p>
         <Field id={FIELD_IDS.makerX} label="X" error={errors.makerX} hint="Handle with or without @, or an x.com link.">
@@ -552,7 +620,7 @@ function Field({
   );
 }
 
-function readForm(form: FormData): Record<string, string | boolean> {
+function readForm(form: FormData): Record<string, string | boolean | string[]> {
   const value = (key: string) => {
     const raw = form.get(key);
     return typeof raw === "string" ? raw : "";
@@ -581,6 +649,10 @@ function readForm(form: FormData): Record<string, string | boolean> {
     discordUrl: value("discordUrl"),
     instagramUrl: value("instagramUrl"),
     productHuntUrl: value("productHuntUrl"),
+    docsUrl: value("docsUrl"),
+    platforms: form.getAll("platforms").flatMap((item) => (typeof item === "string" ? [item] : [])),
+    bestFor: value("bestFor"),
+    notFor: value("notFor"),
     email: value("email"),
     consent: form.get("consent") === "on",
     [HONEYPOT_FIELD]: value(HONEYPOT_FIELD),

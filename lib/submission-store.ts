@@ -55,6 +55,10 @@ const PUBLIC_COLUMNS = [
   "discord_url",
   "instagram_url",
   "product_hunt_url",
+  "docs_url",
+  "platforms",
+  "best_for",
+  "not_for",
 ].join(",");
 
 type StoredRow = {
@@ -84,6 +88,10 @@ type StoredRow = {
   discord_url: string | null;
   instagram_url: string | null;
   product_hunt_url: string | null;
+  docs_url?: string | null;
+  platforms?: string | null;
+  best_for?: string | null;
+  not_for?: string | null;
 };
 
 async function requestRows(query: string): Promise<StoredRow[]> {
@@ -108,7 +116,7 @@ const readPage = unstable_cache(
     requestRows(
       `select=${PUBLIC_COLUMNS}&status=eq.approved&order=submitted_at.asc,slug.asc&limit=${PAGE_SIZE}&offset=${offset}`,
     ),
-  ["directory-submissions-page-v1"],
+  ["directory-submissions-page-v2"],
   { tags: [STORED_SUBMISSIONS_TAG], revalidate: STORED_LIST_REVALIDATE_SECONDS },
 );
 
@@ -237,6 +245,10 @@ function rowToSubmission(row: StoredRow): ToolSubmission | null {
       discordUrl: row.discord_url,
       instagramUrl: row.instagram_url,
       productHuntUrl: row.product_hunt_url,
+      docsUrl: row.docs_url,
+      platforms: row.platforms,
+      bestFor: row.best_for,
+      notFor: row.not_for,
       status: row.status,
       submittedAt: row.submitted_at,
       slug: row.slug,
@@ -279,6 +291,10 @@ function submissionToRow(submission: ToolSubmission) {
     discord_url: submission.discordUrl,
     instagram_url: submission.instagramUrl,
     product_hunt_url: submission.productHuntUrl,
+    docs_url: submission.docsUrl,
+    platforms: submission.platforms.join(","),
+    best_for: submission.bestFor,
+    not_for: submission.notFor,
     email: submission.email,
   };
 }

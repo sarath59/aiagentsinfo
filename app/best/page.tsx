@@ -9,6 +9,8 @@ import {
   comparisonPages,
   type ComparisonPage,
 } from "@/lib/comparisons";
+import { getDirectoryListings } from "@/lib/directory";
+import { buildAllDirectoryBestPages } from "@/lib/directory-best";
 import {
   breadcrumbJsonLd,
   defaultMetadata,
@@ -26,7 +28,10 @@ export const metadata = defaultMetadata(
   { absoluteTitle: true },
 );
 
-export default function BestIndexPage() {
+export default async function BestIndexPage() {
+  const directoryBest = buildAllDirectoryBestPages(await getDirectoryListings());
+  const hubPages = [...comparisonPages, ...directoryBest];
+
   return (
     <>
       <JsonLd
@@ -47,7 +52,7 @@ export default function BestIndexPage() {
             name: COMPARISON_HUB.title,
             description: COMPARISON_HUB.summary,
             path: COMPARISON_HUB.href,
-            items: comparisonPages.map((page) => ({
+            items: hubPages.map((page) => ({
               name: page.title,
               url: page.path,
               description: page.summary,
@@ -72,6 +77,9 @@ export default function BestIndexPage() {
         heading="For everyone"
         pages={comparisonPages.filter((page) => page.kind === "consumer")}
       />
+      {directoryBest.length ? (
+        <HubGroup heading="From the directory" pages={directoryBest} />
+      ) : null}
       <div className="mx-auto max-w-6xl px-4 pb-16">
         <ListYourAgent />
       </div>
@@ -87,7 +95,7 @@ function HubGroup({ heading, pages }: { heading: string; pages: ComparisonPage[]
         {pages.map((page) => (
           <Link key={page.path} href={page.path} className="glass lift rounded-3xl p-6">
             <p className="kicker">
-              {page.title} · Last verified {formatDate(COMPARISON_VERIFIED_ON)}
+              {page.title} · Last verified {formatDate(page.verifiedOn ?? COMPARISON_VERIFIED_ON)}
             </p>
             <h3 className="mt-3 font-semibold tracking-tight text-2xl">{page.question}</h3>
             <p className="mt-2 text-sm text-[var(--muted)]">{page.metaDescription}</p>

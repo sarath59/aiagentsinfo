@@ -5,15 +5,25 @@ import { ListYourAgent } from "@/components/ListYourAgent";
 import { ListingCard } from "@/components/ListingCard";
 import { ListingProfile } from "@/components/ListingProfile";
 import {
+  categoryTitle,
   collectionBySlug,
   directoryCollections,
   getDirectoryListing,
   getDirectoryListings,
   listingsForCollection,
 } from "@/lib/directory";
+import type { DirectoryCategory } from "@/lib/directory-meta";
 import { communityListingIsIndexable } from "@/lib/indexing";
-import { listingFaqText, listingSupplement } from "@/lib/listing-supplements";
-import { JsonLd, defaultMetadata, faqPageJsonLd, softwareApplicationJsonLd, webPageJsonLd } from "@/lib/seo";
+import { buildListingTemplate } from "@/lib/listing-template";
+import { listingSupplement } from "@/lib/listing-supplements";
+import {
+  JsonLd,
+  breadcrumbJsonLd,
+  defaultMetadata,
+  faqPageJsonLd,
+  softwareApplicationJsonLd,
+  webPageJsonLd,
+} from "@/lib/seo";
 
 export async function generateStaticParams() {
   const listings = await getDirectoryListings();
@@ -32,8 +42,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   const listing = await getDirectoryListing(slug);
   if (!listing) return {};
-  const headline = listing.title?.trim() || listing.name;
-  return defaultMetadata(headline, listing.summary, `/directory/${listing.slug}`, {
+  const listings = await getDirectoryListings();
+  const template = buildListingTemplate(listing, listings);
+  const headline =
+    listing.absoluteTitle && listing.title?.trim()
+      ? listing.title.trim()
+      : listing.title?.trim() || template.pageTitle;
+  return defaultMetadata(headline, template.metaDescription, `/directory/${listing.slug}`, {
     index: communityListingIsIndexable(listing),
     absoluteTitle: listing.absoluteTitle === true,
   });
@@ -85,33 +100,37 @@ export default async function DirectorySlugPage({ params }: { params: Promise<{ 
   if (!listing) notFound();
   const supplement = listingSupplement(listing.slug);
   const modified = supplement?.checkedOn ?? listing.lastVerified;
+  const template = buildListingTemplate(listing, all);
+  const sameAs = [listing.website, listing.socials?.github, listing.socials?.productHunt].filter(
+    (value): value is string => Boolean(value),
+  );
 
   return (
     <>
       <JsonLd
         data={[
           webPageJsonLd({
-            title: listing.title?.trim() || listing.name,
-            description: listing.summary,
+            title: listing.title?.trim() || template.pageTitle,
+            description: template.metaDescription,
             path: `/directory/${listing.slug}`,
             dateModified: modified,
             datePublished: listing.communitySubmitted ? listing.lastVerified : undefined,
           }),
-          ...(supplement?.faq.length
-            ? [
-                faqPageJsonLd(
-                  supplement.faq.map((item) => ({
-                    question: item.question,
-                    answer: listingFaqText(item),
-                  })),
-                ),
-              ]
-            : []),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Directory", path: "/directory" },
+            {
+              name: categoryTitle(listing.category as DirectoryCategory),
+              path: `/directory/category/${listing.category}`,
+            },
+            { name: listing.name, path: `/directory/${listing.slug}` },
+          ]),
+          ...(template.faqForJsonLd.length ? [faqPageJsonLd(template.faqForJsonLd)] : []),
           softwareApplicationJsonLd({
             name: listing.name,
             url: `/directory/${listing.slug}`,
-            sameAs: listing.website,
-            description: listing.summary,
+            sameAs: sameAs.length ? sameAs : listing.website,
+            description: template.definition,
             applicationCategory:
               listing.category === "coding-agents" ||
               listing.category === "agent-frameworks" ||
@@ -120,6 +139,10 @@ export default async function DirectorySlugPage({ params }: { params: Promise<{ 
                 : listing.category === "productivity" || listing.category === "automation"
                   ? "BusinessApplication"
                   : undefined,
+            isAccessibleForFree: template.isFree || undefined,
+            ...(numericOffer(listing.startingPrice)
+              ? { offers: { price: numericOffer(listing.startingPrice)!, priceCurrency: "USD" } }
+              : {}),
           }),
         ]}
       />
@@ -127,10 +150,20 @@ export default async function DirectorySlugPage({ params }: { params: Promise<{ 
         items={[
           { name: "Home", path: "/" },
           { name: "Directory", path: "/directory" },
+          {
+            name: categoryTitle(listing.category as DirectoryCategory),
+            path: `/directory/category/${listing.category}`,
+          },
           { name: listing.name, path: `/directory/${listing.slug}` },
         ]}
       />
       <ListingProfile listing={listing} listings={all} />
     </>
   );
+}
+
+function numericOffer(startingPrice?: string) {
+  if (!startingPrice) return null;
+  const match = startingPrice.replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
+  return match ? match[1] : null;
 }

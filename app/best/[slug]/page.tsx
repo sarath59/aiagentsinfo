@@ -2,28 +2,48 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ComparisonGuide } from "@/components/ComparisonGuide";
 import { LinkedText } from "@/components/LinkedText";
-import { COMPARISON_HUB, comparisonBySlug } from "@/lib/comparisons";
+import { COMPARISON_HUB, comparisonBySlug, type ComparisonPage } from "@/lib/comparisons";
 import { consumerComparisons } from "@/lib/consumer-comparisons";
+import { getDirectoryListings } from "@/lib/directory";
+import {
+  buildDirectoryBestPage,
+  DIRECTORY_BEST_SPECS,
+  directoryBestSpec,
+} from "@/lib/directory-best";
 import { defaultMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return consumerComparisons
+export async function generateStaticParams() {
+  const listings = await getDirectoryListings();
+  const directory = DIRECTORY_BEST_SPECS.filter((spec) => buildDirectoryBestPage(spec, listings)).map(
+    (spec) => ({ slug: spec.slug }),
+  );
+  const consumers = consumerComparisons
     .filter((page) => page.slug !== "ai-agents-for-small-business")
     .map((page) => ({ slug: page.slug }));
+  return [...consumers, ...directory];
+}
+
+async function resolvePage(slug: string): Promise<ComparisonPage | null> {
+  const existing = comparisonBySlug(slug);
+  if (existing && existing.kind === "consumer") return existing;
+  const spec = directoryBestSpec(slug);
+  if (!spec) return null;
+  const listings = await getDirectoryListings();
+  return buildDirectoryBestPage(spec, listings);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const page = comparisonBySlug(slug);
+  const page = await resolvePage(slug);
   if (!page || page.kind !== "consumer") return {};
   return defaultMetadata(page.metaTitle, page.metaDescription, page.path, { absoluteTitle: true });
 }
 
 export default async function ConsumerComparisonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const page = comparisonBySlug(slug);
+  const page = await resolvePage(slug);
   if (!page || page.kind !== "consumer") notFound();
 
   const toc = [

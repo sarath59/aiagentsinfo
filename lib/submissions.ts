@@ -11,6 +11,7 @@ import {
   type DirectoryCategory,
   type PricingModel,
 } from "@/lib/directory-meta";
+import { canonicalPlatforms } from "@/lib/listing-platforms";
 
 export const toolTypes = [
   { slug: "ai-tool", title: "AI tool" },
@@ -63,6 +64,10 @@ export const SUBMISSION_FIELDS = [
   "discordUrl",
   "instagramUrl",
   "productHuntUrl",
+  "docsUrl",
+  "platforms",
+  "bestFor",
+  "notFor",
   "email",
   "consent",
 ] as const;
@@ -96,6 +101,10 @@ const FIELD_LABELS: Record<string, string> = {
   discordUrl: "Discord",
   instagramUrl: "Instagram",
   productHuntUrl: "Product Hunt",
+  docsUrl: "Docs URL",
+  platforms: "Platforms",
+  bestFor: "Best for",
+  notFor: "Not for",
   email: "Email",
   consent: "Consent",
 };
@@ -120,6 +129,7 @@ export const RESERVED_DIRECTORY_SLUGS = new Set([
   "tag",
   "stats",
   "listed",
+  "compare",
 ]);
 
 export type ToolSubmission = {
@@ -146,6 +156,10 @@ export type ToolSubmission = {
   discordUrl: string;
   instagramUrl: string;
   productHuntUrl: string;
+  docsUrl: string;
+  platforms: string[];
+  bestFor: string;
+  notFor: string;
   email: string;
   consent: boolean;
   status: SubmissionStatus;
@@ -227,6 +241,10 @@ export function validateSubmission(
   const discordUrl = optionalPublicUrl(input.discordUrl);
   const instagramUrl = optionalPublicUrl(input.instagramUrl);
   const productHuntUrl = optionalPublicUrl(input.productHuntUrl);
+  const docsUrl = optionalPublicUrl(input.docsUrl);
+  const platforms = canonicalPlatforms(input.platforms);
+  const bestFor = oneLine(input.bestFor);
+  const notFor = oneLine(input.notFor);
   const github = normalizeGithubUrl(oneLine(input.githubUrl));
 
   if (name.length < 2 || name.length > 80) {
@@ -301,6 +319,9 @@ export function validateSubmission(
   if (!discordUrl.ok) errors.discordUrl = "Enter a public Discord URL, or leave it blank.";
   if (!instagramUrl.ok) errors.instagramUrl = "Enter a public Instagram URL, or leave it blank.";
   if (!productHuntUrl.ok) errors.productHuntUrl = "Enter a public Product Hunt URL, or leave it blank.";
+  if (!docsUrl.ok) errors.docsUrl = "Enter a public docs URL, or leave it blank.";
+  if (bestFor.length > 160) errors.bestFor = "Keep “best for” to one short line (160 characters).";
+  if (notFor.length > 160) errors.notFor = "Keep “not for” to one short line (160 characters).";
   if (!github.ok) {
     errors.githubUrl = "Enter a github.com URL, or leave it blank.";
   }
@@ -349,6 +370,8 @@ export function validateSubmission(
   if (!errors.startingPrice && textBlocked(startingPrice)) errors.startingPrice = BLOCKED_TEXT_MESSAGE;
   if (!errors.makerName && textBlocked(makerName)) errors.makerName = BLOCKED_TEXT_MESSAGE;
   if (!errors.ycBatch && textBlocked(ycBatch)) errors.ycBatch = BLOCKED_TEXT_MESSAGE;
+  if (!errors.bestFor && textBlocked(bestFor)) errors.bestFor = BLOCKED_TEXT_MESSAGE;
+  if (!errors.notFor && textBlocked(notFor)) errors.notFor = BLOCKED_TEXT_MESSAGE;
   if (mode === "form") {
     if (!errors.tagline && isGibberish(tagline)) errors.tagline = BLOCKED_TEXT_MESSAGE;
     if (!errors.description && isGibberish(description)) errors.description = BLOCKED_TEXT_MESSAGE;
@@ -388,6 +411,10 @@ export function validateSubmission(
       discordUrl: discordUrl.ok ? discordUrl.url : "",
       instagramUrl: instagramUrl.ok ? instagramUrl.url : "",
       productHuntUrl: productHuntUrl.ok ? productHuntUrl.url : "",
+      docsUrl: docsUrl.ok ? docsUrl.url : "",
+      platforms,
+      bestFor,
+      notFor,
       email,
       consent: true,
       status,
@@ -440,6 +467,9 @@ export function submissionToListing(submission: ToolSubmission) {
     features.push(`YC batch: ${submission.ycBatch}`);
   }
   if (submission.launchYear) features.push(`Launch year: ${submission.launchYear}`);
+  if (submission.platforms.length) {
+    features.push(`Platforms: ${submission.platforms.join(", ")}`);
+  }
 
   const pricingBits = [pricingTitle(submission.pricing)];
   if (submission.startingPrice) pricingBits.push(`starting at ${submission.startingPrice}`);
@@ -475,6 +505,10 @@ export function submissionToListing(submission: ToolSubmission) {
     billingPeriod: submission.billingPeriod,
     pricingPageUrl: submission.pricingPageUrl,
     revenueSourceUrl: submission.revenueSourceUrl,
+    docsUrl: submission.docsUrl || undefined,
+    platforms: submission.platforms.length ? submission.platforms : undefined,
+    bestFor: submission.bestFor || undefined,
+    notFor: submission.notFor || undefined,
     socials,
     lastVerified: submission.submittedAt.slice(0, 10),
     communitySubmitted: true,
@@ -510,6 +544,10 @@ export function publicSubmissionRecord(submission: ToolSubmission) {
     discordUrl: submission.discordUrl,
     instagramUrl: submission.instagramUrl,
     productHuntUrl: submission.productHuntUrl,
+    docsUrl: submission.docsUrl,
+    platforms: submission.platforms,
+    bestFor: submission.bestFor,
+    notFor: submission.notFor,
     email: submission.email,
     consent: true as const,
     status: "approved" as const,

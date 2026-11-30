@@ -4,6 +4,7 @@ import { toolTypes } from "@/lib/submissions";
 import {
   categorySummaries,
   categoryTitle,
+  pricingTitle,
   type DirectoryCategory,
 } from "@/lib/directory-meta";
 import type { DirectoryListing } from "@/lib/directory";
@@ -11,6 +12,10 @@ import type { DirectoryListing } from "@/lib/directory";
 export type ListingAlternative = {
   listing: DirectoryListing;
   reason: string;
+  /** Short pricing on file for alternatives UI. */
+  pricingLine: string;
+  /** Short fit line for alternatives UI. */
+  fitLine: string;
 };
 
 export type ProfileSection = {
@@ -69,30 +74,82 @@ export function bestFitSummary(listing: DirectoryListing) {
   return `${category}${uses}${audienceLine}`;
 }
 
+/** Minimum overlap for a cross-category peer; same-category always qualifies. */
+const MIN_CROSS_CATEGORY_SCORE = 2;
+
+/** Default compare / alternatives cap per listing (quality-gated pSEO). */
+export const LISTING_COMPARE_PEER_LIMIT = 2;
+
+export function listingPeerOverlap(a: DirectoryListing, b: DirectoryListing) {
+  const sameCategory = a.category === b.category;
+  const uses = b.useCases.filter((useCase) => a.useCases.includes(useCase));
+  const tags = b.tags.filter((tag) => a.tags.includes(tag) && !GENERIC_TAGS.has(tag));
+  const score = (sameCategory ? 3 : 0) + uses.length + tags.length;
+  return { sameCategory, uses, tags, score };
+}
+
+/** True when two listings are close enough to compare without inventing junk. */
+export function listingsAreComparablePeers(a: DirectoryListing, b: DirectoryListing) {
+  if (a.slug === b.slug) return false;
+  const { sameCategory, score } = listingPeerOverlap(a, b);
+  return sameCategory || score >= MIN_CROSS_CATEGORY_SCORE;
+}
+
+function peerDifferentiation(a: DirectoryListing, b: DirectoryListing) {
+  let score = 0;
+  if (a.pricing.join("|") !== b.pricing.join("|")) score += 1;
+  if ((a.startingPrice || "").trim() !== (b.startingPrice || "").trim()) score += 1;
+  if (a.features.slice(0, 4).join("|") !== b.features.slice(0, 4).join("|")) score += 1;
+  if ((a.bestFor || "").trim() !== (b.bestFor || "").trim()) score += 1;
+  return score;
+}
+
 export function listingAlternatives(
   listing: DirectoryListing,
   all: DirectoryListing[],
-  limit = 3,
+  limit = LISTING_COMPARE_PEER_LIMIT,
 ): ListingAlternative[] {
   return all
     .filter((other) => other.slug !== listing.slug)
     .map((other) => {
-      const sameCategory = other.category === listing.category;
-      const uses = other.useCases.filter((useCase) => listing.useCases.includes(useCase));
-      const tags = other.tags.filter((tag) => listing.tags.includes(tag) && !GENERIC_TAGS.has(tag));
-      const score = (sameCategory ? 3 : 0) + uses.length + tags.length;
-      return { other, score, sameCategory, uses, tags };
+      const overlap = listingPeerOverlap(listing, other);
+      return {
+        other,
+        ...overlap,
+        differentiation: peerDifferentiation(listing, other),
+      };
     })
-    .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score || a.other.name.localeCompare(b.other.name))
+    .filter((entry) => entry.sameCategory || entry.score >= MIN_CROSS_CATEGORY_SCORE)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.differentiation - a.differentiation ||
+        a.other.name.localeCompare(b.other.name),
+    )
     .slice(0, limit)
     .map((entry) => ({
       listing: entry.other,
       reason: alternativeReason(entry),
+      pricingLine: alternativePricingLine(entry.other),
+      fitLine: alternativeFitLine(entry.other),
     }));
 }
 
-function alternativeReason(entry: {
+function alternativePricingLine(listing: DirectoryListing) {
+  if (listing.startingPrice?.trim()) return listing.startingPrice.trim();
+  if (listing.pricing.length) {
+    return listing.pricing.map((item) => pricingTitle(item)).join(", ");
+  }
+  const summary = listing.pricingSummary.replace(/\s+/g, " ").trim();
+  return summary ? conciseText(summary, 90) : "Pricing not listed";
+}
+
+function alternativeFitLine(listing: DirectoryListing) {
+  if (listing.bestFor?.trim()) return conciseText(listing.bestFor, 120);
+  return conciseText(listing.summary, 120);
+}
+
+export function alternativeReason(entry: {
   other: DirectoryListing;
   sameCategory: boolean;
   uses: string[];

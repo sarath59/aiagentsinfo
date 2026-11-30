@@ -105,10 +105,14 @@ create table public.directory_submissions (
   revenue_source_url text not null default '', linkedin_url text not null default '',
   github_url text not null default '', youtube_url text not null default '',
   discord_url text not null default '', instagram_url text not null default '',
-  product_hunt_url text not null default '', email text not null default ''
+  product_hunt_url text not null default '', email text not null default '',
+  docs_url text not null default '', platforms text not null default '',
+  best_for text not null default '', not_for text not null default ''
 );
 alter table public.directory_submissions enable row level security;
 ```
+
+Existing projects: also run [`supabase/directory-submissions-fit-fields.sql`](supabase/directory-submissions-fit-fields.sql) to add `docs_url`, `platforms`, `best_for`, and `not_for`.
 
 Legacy submissions in `data/submissions/*.json` still load and render. Do not add new files there by hand.
 

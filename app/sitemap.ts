@@ -9,6 +9,10 @@ import {
 import { directoryCategories } from "@/lib/directory-meta";
 import { getGlossaryTerms } from "@/lib/glossary";
 import { communityListingIsIndexable, topicIsIndexable } from "@/lib/indexing";
+import { buildAllDirectoryBestPages } from "@/lib/directory-best";
+import { compareStaticParams, LISTING_COMPARE_PEER_LIMIT } from "@/lib/listing-compare";
+import { listingIsSubstantial } from "@/lib/listing-scan";
+import { USE_CASE_HUBS, useCaseHubIsIndexable } from "@/lib/use-cases";
 import { path as frameworkGithubPath, retrievedDay as frameworkGithubDay } from "@/lib/framework-github-stats";
 import { getResearchDocs } from "@/lib/research";
 import { COMPARISON_VERIFIED_ON, comparisonPages } from "@/lib/comparisons";
@@ -153,6 +157,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...comparisonPages.map((item) =>
       entry(item.path, new Date(`${item.verifiedOn ?? COMPARISON_VERIFIED_ON}T00:00:00.000Z`), 0.8),
     ),
+    ...buildAllDirectoryBestPages(listings).map((item) =>
+      entry(item.path, new Date(`${item.verifiedOn ?? COMPARISON_VERIFIED_ON}T00:00:00.000Z`), 0.75),
+    ),
+    entry("/use-cases", maxDate(listings.map((listing) => listing.lastVerified)), 0.6),
+    ...USE_CASE_HUBS.filter((hub) => useCaseHubIsIndexable(hub, listings)).map((hub) =>
+      entry(`/use-cases/${hub.slug}`, maxDate(listings.map((listing) => listing.lastVerified)), 0.65),
+    ),
     ...staticPaths.map((item) =>
       entry(item.path, undefined, item.priority, "changeFrequency" in item ? item.changeFrequency : undefined),
     ),
@@ -178,6 +189,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...glossary.map((term) => entry(`/glossary/${term.slug}`, undefined, 0.6)),
     ...indexableListings.map((listing) =>
       entry(`/directory/${listing.slug}`, new Date(listing.lastVerified), 0.7),
+    ),
+    ...compareStaticParams(
+      indexableListings.filter((listing) => listingIsSubstantial(listing)),
+      LISTING_COMPARE_PEER_LIMIT,
+    ).map((item) =>
+      entry(`/directory/compare/${item.slug}`, maxDate(indexableListings.map((listing) => listing.lastVerified)), 0.65),
     ),
     ...indexableStarPages().map((item) => entry(starPagePath(item.id), starUpdated, 0.6, "daily")),
     ...indexableDownloadPackages().map((item) => entry(downloadPagePath(item.id), downloadUpdated, 0.6, "daily")),
