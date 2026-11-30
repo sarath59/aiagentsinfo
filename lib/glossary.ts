@@ -32,8 +32,8 @@ export async function getGlossaryTerm(slug: string) {
   return terms.find((term) => term.slug === slug);
 }
 
-export function glossaryByLetter(terms: GlossaryTerm[]) {
-  const groups = new Map<string, GlossaryTerm[]>();
+export function glossaryByLetter<T extends { term: string }>(terms: T[]) {
+  const groups = new Map<string, T[]>();
   for (const term of terms) {
     const letter = term.term.charAt(0).toUpperCase();
     const list = groups.get(letter) ?? [];

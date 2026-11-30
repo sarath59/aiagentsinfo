@@ -17,7 +17,14 @@ import { path as frameworkGithubPath, retrievedDay as frameworkGithubDay } from 
 import { getResearchDocs } from "@/lib/research";
 import { COMPARISON_VERIFIED_ON, comparisonPages } from "@/lib/comparisons";
 import { MCP_UPDATED } from "@/lib/mcp";
+import { flagshipReport, publishedReports } from "@/lib/report-catalog";
 import { absoluteUrl, audiences, topics } from "@/lib/site";
+import {
+  listAllIndexableStoredPosts,
+  storedPostPath,
+  storedPostPublishedAt,
+  storedPostSitemapPriority,
+} from "@/lib/stored-post-page";
 import { verifiedRevenueChecked } from "@/lib/verified-revenue";
 import { downloadPagePath, releasePagePath, starPagePath } from "@/lib/trackers/entities";
 import { indexableDownloadPackages } from "@/lib/trackers/download-pages";
@@ -50,19 +57,47 @@ function entry(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, research, listings, glossary] = await Promise.all([
+  const [posts, research, listings, glossary, storedPosts] = await Promise.all([
     getBlogPosts(),
     getResearchDocs(),
     getDirectoryListings(),
     getGlossaryTerms(),
+    listAllIndexableStoredPosts(),
   ]);
 
   const contentDates = [
     ...posts.map((post) => post.updated ?? post.date),
     ...research.map((doc) => doc.updated ?? doc.date),
     ...listings.map((listing) => listing.lastVerified),
+    ...storedPosts.map((post) => post.updatedAt),
   ];
   const trustUpdated = new Date(`${trustDates.updated}T00:00:00.000Z`);
+  const directoryBestPages = buildAllDirectoryBestPages(listings);
+  const knownPaths = new Set<string>([
+    ...posts.map((post) => `/blog/${post.slug}`),
+    ...research.map((doc) => `/research/${doc.slug}`),
+    ...glossary.map((term) => `/glossary/${term.slug}`),
+    ...comparisonPages.map((item) => item.path),
+    ...directoryBestPages.map((item) => item.path),
+    ...publishedReports.map((item) => item.href),
+    ...(flagshipReport ? [flagshipReport.href] : []),
+  ]);
+  const storedSitemapEntries = storedPosts.flatMap((post) => {
+    const path = storedPostPath(post);
+    if (knownPaths.has(path)) return [];
+    const stamp = storedPostPublishedAt(post);
+    const lastModified = stamp ? new Date(stamp) : undefined;
+    return [entry(path, lastModified && !Number.isNaN(+lastModified) ? lastModified : undefined, storedPostSitemapPriority(post.type))];
+  });
+  const storedCompareDates = storedPosts
+    .filter((post) => post.type === "compare")
+    .map((post) => post.updatedAt);
+  const storedBlogDates = storedPosts
+    .filter((post) => post.type === "blog")
+    .map((post) => post.updatedAt);
+  const storedResearchDates = storedPosts
+    .filter((post) => post.type === "research")
+    .map((post) => post.updatedAt);
 
   const indexableTopics = topics.filter((topic) =>
     topicIsIndexable(topic.slug, { posts, research, glossary, listings }),
@@ -104,8 +139,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     entry("/", maxDate(contentDates), 1),
-    entry("/blog", maxDate(posts.map((post) => post.updated ?? post.date)), 0.8),
-    entry("/research", maxDate(research.map((doc) => doc.updated ?? doc.date)), 0.8),
+    entry(
+      "/blog",
+      maxDate([...posts.map((post) => post.updated ?? post.date), ...storedBlogDates]),
+      0.8,
+    ),
+    entry(
+      "/research",
+      maxDate([...research.map((doc) => doc.updated ?? doc.date), ...storedResearchDates]),
+      0.8,
+    ),
+    entry("/compare", maxDate(storedCompareDates), 0.7),
     entry(
       "/papers",
       maxDate(research.filter((doc) => doc.type === "paper-breakdown").map((doc) => doc.updated ?? doc.date)),
@@ -157,7 +201,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...comparisonPages.map((item) =>
       entry(item.path, new Date(`${item.verifiedOn ?? COMPARISON_VERIFIED_ON}T00:00:00.000Z`), 0.8),
     ),
-    ...buildAllDirectoryBestPages(listings).map((item) =>
+    ...directoryBestPages.map((item) =>
       entry(item.path, new Date(`${item.verifiedOn ?? COMPARISON_VERIFIED_ON}T00:00:00.000Z`), 0.75),
     ),
     entry("/use-cases", maxDate(listings.map((listing) => listing.lastVerified)), 0.6),
@@ -199,5 +243,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...indexableStarPages().map((item) => entry(starPagePath(item.id), starUpdated, 0.6, "daily")),
     ...indexableDownloadPackages().map((item) => entry(downloadPagePath(item.id), downloadUpdated, 0.6, "daily")),
     ...releaseStaticParams().map((item) => entry(releasePagePath(item.slug, item.month), releaseUpdated, 0.5, "weekly")),
+    ...storedSitemapEntries,
   ];
 }

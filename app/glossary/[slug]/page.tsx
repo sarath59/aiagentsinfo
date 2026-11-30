@@ -3,26 +3,42 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { BestOfLinks } from "@/components/BestOfLinks";
 import { MarkdownBody } from "@/components/MarkdownBody";
+import { StoredPostView } from "@/components/StoredPostView";
 import { comparisonsForGlossary, glossaryShowsBestOf } from "@/lib/comparisons";
 import { getGlossaryTerm, getGlossaryTerms } from "@/lib/glossary";
 import { JsonLd, defaultMetadata, definedTermJsonLd } from "@/lib/seo";
+import {
+  getPublishedPostSafe,
+  listPublishedPostsSafe,
+  storedPostMetadata,
+} from "@/lib/stored-post-page";
 
 export async function generateStaticParams() {
-  const terms = await getGlossaryTerms();
-  return terms.map((term) => ({ slug: term.slug }));
+  const [terms, stored] = await Promise.all([getGlossaryTerms(), listPublishedPostsSafe("glossary")]);
+  const slugs = new Set([...terms.map((term) => term.slug), ...stored.map((post) => post.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const term = await getGlossaryTerm(slug);
-  if (!term) return {};
-  return defaultMetadata(term.term, term.shortDefinition, `/glossary/${term.slug}`);
+  if (term) {
+    return defaultMetadata(term.term, term.shortDefinition, `/glossary/${term.slug}`);
+  }
+  const stored = await getPublishedPostSafe("glossary", slug);
+  if (!stored) return {};
+  return storedPostMetadata(stored);
 }
 
 export default async function GlossaryTermPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [term, all] = await Promise.all([getGlossaryTerm(slug), getGlossaryTerms()]);
-  if (!term) notFound();
+  const fileTerm = await getGlossaryTerm(slug);
+  if (!fileTerm) {
+    const stored = await getPublishedPostSafe("glossary", slug);
+    if (stored) return <StoredPostView post={stored} />;
+    notFound();
+  }
+  const [term, all] = await Promise.all([Promise.resolve(fileTerm), getGlossaryTerms()]);
   const related = all.filter((other) => term.related?.includes(other.slug));
 
   return (

@@ -7,6 +7,7 @@ import { ListYourAgent } from "@/components/ListYourAgent";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { NextRead, type NextReadItem } from "@/components/NextRead";
 import { RelatedDirectoryListings } from "@/components/RelatedDirectoryListings";
+import { StoredPostView } from "@/components/StoredPostView";
 import { ToolCtas } from "@/components/ToolCtas";
 import { categoryTitle, getBlogPost, getBlogPosts, relatedBlogPosts } from "@/lib/blog";
 import { getDirectoryListings } from "@/lib/directory";
@@ -17,30 +18,45 @@ import {
 } from "@/lib/related-listings";
 import { JsonLd, articleJsonLd, datasetJsonLd, defaultMetadata, faqPageJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+import {
+  getPublishedPostSafe,
+  listPublishedPostsSafe,
+  storedPostMetadata,
+} from "@/lib/stored-post-page";
 
 export async function generateStaticParams() {
-  const posts = await getBlogPosts();
-  return posts.map((post) => ({ slug: post.slug }));
+  const [posts, stored] = await Promise.all([getBlogPosts(), listPublishedPostsSafe("blog")]);
+  const slugs = new Set([...posts.map((post) => post.slug), ...stored.map((post) => post.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getBlogPost(slug);
-  if (!post) return {};
-  return defaultMetadata(post.title, post.metaDescription ?? post.description, `/blog/${post.slug}`, {
-    openGraphType: "article",
-    absoluteTitle: post.absoluteTitle === true,
-  });
+  if (post) {
+    return defaultMetadata(post.title, post.metaDescription ?? post.description, `/blog/${post.slug}`, {
+      openGraphType: "article",
+      absoluteTitle: post.absoluteTitle === true,
+    });
+  }
+  const stored = await getPublishedPostSafe("blog", slug);
+  if (!stored) return {};
+  return storedPostMetadata(stored);
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const filePost = await getBlogPost(slug);
+  if (!filePost) {
+    const stored = await getPublishedPostSafe("blog", slug);
+    if (stored) return <StoredPostView post={stored} />;
+    notFound();
+  }
   const [post, all, listings] = await Promise.all([
-    getBlogPost(slug),
+    Promise.resolve(filePost),
     getBlogPosts(),
     getDirectoryListings(),
   ]);
-  if (!post) notFound();
   const related = relatedBlogPosts(post, all);
   const topics = [...(post.topics ?? []), post.category].filter(Boolean);
   const directoryLinks = relatedDirectoryListings({ topics }, listings, 6);

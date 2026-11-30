@@ -9,6 +9,7 @@ import { DataSourceLine } from "@/components/DataSourceLine";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { NextRead, type NextReadItem } from "@/components/NextRead";
 import { RelatedDirectoryListings } from "@/components/RelatedDirectoryListings";
+import { StoredPostView } from "@/components/StoredPostView";
 import { ToolCtas } from "@/components/ToolCtas";
 import { companyForUrl } from "@/lib/companies";
 import { getDirectoryListings } from "@/lib/directory";
@@ -20,6 +21,11 @@ import {
 import { getResearchDoc, getResearchDocs, relatedResearchDocs, researchTypeTitle } from "@/lib/research";
 import { JsonLd, datasetJsonLd, defaultMetadata, faqPageJsonLd, researchArticleJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+import {
+  getPublishedPostSafe,
+  listPublishedPostsSafe,
+  storedPostMetadata,
+} from "@/lib/stored-post-page";
 
 function RichText({ text }: { text: string }) {
   const paragraphs = text
@@ -38,28 +44,38 @@ function RichText({ text }: { text: string }) {
 }
 
 export async function generateStaticParams() {
-  const docs = await getResearchDocs();
-  return docs.map((doc) => ({ slug: doc.slug }));
+  const [docs, stored] = await Promise.all([getResearchDocs(), listPublishedPostsSafe("research")]);
+  const slugs = new Set([...docs.map((doc) => doc.slug), ...stored.map((post) => post.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const doc = await getResearchDoc(slug);
-  if (!doc) return {};
-  return defaultMetadata(doc.title, doc.description, `/research/${doc.slug}`, {
-    openGraphType: "article",
-    absoluteTitle: doc.absoluteTitle === true,
-  });
+  if (doc) {
+    return defaultMetadata(doc.title, doc.description, `/research/${doc.slug}`, {
+      openGraphType: "article",
+      absoluteTitle: doc.absoluteTitle === true,
+    });
+  }
+  const stored = await getPublishedPostSafe("research", slug);
+  if (!stored) return {};
+  return storedPostMetadata(stored);
 }
 
 export default async function ResearchDocPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const fileDoc = await getResearchDoc(slug);
+  if (!fileDoc) {
+    const stored = await getPublishedPostSafe("research", slug);
+    if (stored) return <StoredPostView post={stored} />;
+    notFound();
+  }
   const [doc, all, listings] = await Promise.all([
-    getResearchDoc(slug),
+    Promise.resolve(fileDoc),
     getResearchDocs(),
     getDirectoryListings(),
   ]);
-  if (!doc) notFound();
   const paper = doc.paperUrl ? companyForUrl(doc.paperUrl) : undefined;
   const code = doc.codeUrl ? companyForUrl(doc.codeUrl) : undefined;
   const related = relatedResearchDocs(doc, all);

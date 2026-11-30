@@ -5,20 +5,39 @@ import { PageHeader } from "@/components/PageHeader";
 import { BestOfLinks } from "@/components/BestOfLinks";
 import { getGlossaryTerms, glossaryByLetter } from "@/lib/glossary";
 import { defaultMetadata } from "@/lib/seo";
+import { listIndexableStoredPosts } from "@/lib/stored-post-page";
 
 export async function generateMetadata() {
-  const terms = await getGlossaryTerms();
+  const [terms, stored] = await Promise.all([getGlossaryTerms(), listIndexableStoredPosts("glossary")]);
+  const fileSlugs = new Set(terms.map((term) => term.slug));
+  const count = terms.length + stored.filter((post) => !fileSlugs.has(post.slug)).length;
   return defaultMetadata(
-    `AI agent glossary: ${terms.length} definitions`,
-    `AI agent glossary of ${terms.length} terms, A to Z. Each entry defines one word this site uses, including agent, harness, and computer use.`,
+    `AI agent glossary: ${count} definitions`,
+    `AI agent glossary of ${count} terms, A to Z. Each entry defines one word this site uses, including agent, harness, and computer use.`,
     "/glossary",
     { absoluteTitle: true },
   );
 }
 
 export default async function GlossaryPage() {
-  const terms = await getGlossaryTerms();
-  const groups = glossaryByLetter(terms);
+  const [terms, stored] = await Promise.all([getGlossaryTerms(), listIndexableStoredPosts("glossary")]);
+  const fileSlugs = new Set(terms.map((term) => term.slug));
+  const storedTerms = stored
+    .filter((post) => !fileSlugs.has(post.slug))
+    .map((post) => ({
+      slug: post.slug,
+      term: post.h1.trim() || post.title,
+      shortDefinition: post.excerpt || post.metaDescription,
+    }));
+  const merged = [
+    ...terms.map((term) => ({
+      slug: term.slug,
+      term: term.term,
+      shortDefinition: term.shortDefinition,
+    })),
+    ...storedTerms,
+  ];
+  const groups = glossaryByLetter(merged);
 
   return (
     <>
@@ -26,7 +45,7 @@ export default async function GlossaryPage() {
       <PageHeader
         kicker="Glossary A–Z"
         title="What is in the AI agent glossary?"
-        summary={`${terms.length} plain definitions, A to Z. A word is listed when the definition is accurate.`}
+        summary={`${merged.length} plain definitions, A to Z. A word is listed when the definition is accurate.`}
       />
       <div className="mx-auto max-w-6xl px-4 pb-20">
         <BestOfLinks intro="Sourced comparisons of harnesses, computer use, evaluation tools, and consumer jobs such as shopping and writing. Last verified November 2026." />

@@ -7,9 +7,21 @@ import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { blogCategories, categoryTitle, getBlogPosts } from "@/lib/blog";
 import { defaultMetadata } from "@/lib/seo";
+import { listIndexableStoredPosts, storedPostCardProps } from "@/lib/stored-post-page";
 import { normalizeQuery, paginate } from "@/lib/utils";
 
 const PER_PAGE = 6;
+
+type HubPost = {
+  slug: string;
+  href: string;
+  kicker: string;
+  title: string;
+  description: string;
+  date: string;
+  readingMinutes: number;
+  category?: string;
+};
 
 export async function generateMetadata({
   searchParams,
@@ -36,8 +48,36 @@ export default async function BlogIndexPage({
   const params = await searchParams;
   const category = normalizeQuery(params.category);
   const page = Number(normalizeQuery(params.page) || "1");
-  const posts = await getBlogPosts();
-  const filtered = category ? posts.filter((post) => post.category === category) : posts;
+  const [posts, stored] = await Promise.all([getBlogPosts(), listIndexableStoredPosts("blog")]);
+  const fileSlugs = new Set(posts.map((post) => post.slug));
+  const hubPosts: HubPost[] = [
+    ...posts.map((post) => ({
+      slug: post.slug,
+      href: `/blog/${post.slug}`,
+      kicker: categoryTitle(post.category),
+      title: post.title,
+      description: post.description,
+      date: post.date,
+      readingMinutes: post.readingMinutes,
+      category: post.category,
+    })),
+    ...stored
+      .filter((post) => !fileSlugs.has(post.slug))
+      .map((post) => {
+        const card = storedPostCardProps(post);
+        return {
+          slug: post.slug,
+          href: card.href,
+          kicker: card.kicker,
+          title: card.title,
+          description: card.description,
+          date: card.date,
+          readingMinutes: card.readingMinutes,
+        };
+      }),
+  ].sort((a, b) => b.date.localeCompare(a.date));
+
+  const filtered = category ? hubPosts.filter((post) => post.category === category) : hubPosts;
   const result = paginate(filtered, page, PER_PAGE);
   const hrefFor = (next: number) => {
     const query = new URLSearchParams();
@@ -57,7 +97,7 @@ export default async function BlogIndexPage({
       />
       <div className="mx-auto max-w-6xl px-4 pb-20">
         <ContentDeskNav current="/blog" />
-        {posts.length ? (
+        {hubPosts.length ? (
           <div className="flex flex-wrap gap-2">
             <Link href="/blog" className={`chip ${!category ? "chip-active" : ""}`}>
               All
@@ -74,7 +114,7 @@ export default async function BlogIndexPage({
           </div>
         ) : null}
         <div className="content-grid mt-8">
-          {posts.length === 0 ? (
+          {hubPosts.length === 0 ? (
             <EmptyState
               title="First articles publishing soon"
               body="Explainers, news, and guides will appear here as they are published."
@@ -83,8 +123,8 @@ export default async function BlogIndexPage({
             result.items.map((post) => (
               <ContentCard
                 key={post.slug}
-                href={`/blog/${post.slug}`}
-                kicker={categoryTitle(post.category)}
+                href={post.href}
+                kicker={post.kicker}
                 title={post.title}
                 description={post.description}
                 date={post.date}

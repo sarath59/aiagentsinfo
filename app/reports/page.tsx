@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ContentCard } from "@/components/ContentCard";
 import { DataSourceLine } from "@/components/DataSourceLine";
 import { ContentDeskNav } from "@/components/ContentDeskNav";
 import { FlagshipCover, ReportCover } from "@/components/ReportCover";
@@ -7,6 +8,7 @@ import { ToolHub } from "@/components/ToolHub";
 import { getDirectoryStats } from "@/lib/directory-stats";
 import { flagshipReport, labInstruments, publishedReports, type ReportEntry } from "@/lib/report-catalog";
 import { defaultMetadata } from "@/lib/seo";
+import { listIndexableStoredPosts, storedPostCardProps, storedPostPath } from "@/lib/stored-post-page";
 
 export const metadata = defaultMetadata(
   "Reports",
@@ -15,14 +17,29 @@ export const metadata = defaultMetadata(
 );
 
 export default async function ReportsPage() {
-  const stats = await getDirectoryStats();
+  const [stats, storedReports] = await Promise.all([
+    getDirectoryStats(),
+    listIndexableStoredPosts("report"),
+  ]);
   const instruments: ReportEntry[] = labInstruments.map((item) =>
     item.href === "/directory/stats" ? { ...item, date: stats.updated } : item,
   );
   const briefs = publishedReports.filter((item) => item.kicker === "Daily brief");
   const reports = publishedReports.filter((item) => item.kicker !== "Daily brief");
+  const knownReportHrefs = new Set([
+    ...publishedReports.map((item) => item.href),
+    ...(flagshipReport ? [flagshipReport.href] : []),
+  ]);
+  const storedCards = storedReports
+    .filter((post) => !knownReportHrefs.has(storedPostPath(post)))
+    .map((post) => storedPostCardProps(post));
   const issueByHref = new Map(publishedReports.map((item, index) => [item.href, publishedReports.length - index]));
-  const latest = [flagshipReport, ...publishedReports, ...instruments]
+  const latest = [
+    flagshipReport,
+    ...publishedReports,
+    ...instruments,
+    ...storedCards.map((card) => ({ date: card.date })),
+  ]
     .map((item) => item?.date ?? "")
     .sort()
     .at(-1);
@@ -73,6 +90,32 @@ export default async function ReportsPage() {
 
         <LibrarySection id="library-reports" title="Reports" items={reports} issueByHref={issueByHref} />
         <LibrarySection id="library-briefs" title="Daily briefs" items={briefs} issueByHref={issueByHref} />
+
+        {storedCards.length ? (
+          <section className="library-section" aria-labelledby="library-desk-reports">
+            <div className="library-section-head">
+              <h2 id="library-desk-reports" className="library-section-title">
+                From the desk
+              </h2>
+              <span className="library-section-count">
+                {storedCards.length} {storedCards.length === 1 ? "issue" : "issues"}
+              </span>
+            </div>
+            <div className="content-grid">
+              {storedCards.map((card) => (
+                <ContentCard
+                  key={card.href}
+                  href={card.href}
+                  kicker={card.kicker}
+                  title={card.title}
+                  description={card.description}
+                  date={card.date}
+                  readingMinutes={card.readingMinutes}
+                />
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section className="library-section" aria-labelledby="library-instruments">
           <div className="library-section-head">

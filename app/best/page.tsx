@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ContentCard } from "@/components/ContentCard";
 import { ListYourAgent } from "@/components/ListYourAgent";
 import { PageHeader } from "@/components/PageHeader";
 import { ToolHub } from "@/components/ToolHub";
@@ -19,6 +20,7 @@ import {
   organizationJsonLd,
   webPageJsonLd,
 } from "@/lib/seo";
+import { listIndexableStoredPosts, storedPostCardProps, storedPostPath } from "@/lib/stored-post-page";
 import { formatDate } from "@/lib/utils";
 
 export const metadata = defaultMetadata(
@@ -29,8 +31,27 @@ export const metadata = defaultMetadata(
 );
 
 export default async function BestIndexPage() {
-  const directoryBest = buildAllDirectoryBestPages(await getDirectoryListings());
-  const hubPages = [...comparisonPages, ...directoryBest];
+  const [listings, storedBest] = await Promise.all([
+    getDirectoryListings(),
+    listIndexableStoredPosts("best"),
+  ]);
+  const directoryBest = buildAllDirectoryBestPages(listings);
+  const knownPaths = new Set([
+    ...comparisonPages.map((page) => page.path),
+    ...directoryBest.map((page) => page.path),
+  ]);
+  const storedCards = storedBest
+    .filter((post) => !knownPaths.has(storedPostPath(post)))
+    .map((post) => storedPostCardProps(post));
+  const hubPages = [
+    ...comparisonPages,
+    ...directoryBest,
+    ...storedCards.map((card) => ({
+      title: card.title,
+      path: card.href,
+      summary: card.description,
+    })),
+  ];
 
   return (
     <>
@@ -79,6 +100,24 @@ export default async function BestIndexPage() {
       />
       {directoryBest.length ? (
         <HubGroup heading="From the directory" pages={directoryBest} />
+      ) : null}
+      {storedCards.length ? (
+        <section className="mx-auto max-w-6xl px-4 pb-16">
+          <h2 className="text-2xl font-semibold tracking-tight">From the desk</h2>
+          <div className="content-grid mt-4">
+            {storedCards.map((card) => (
+              <ContentCard
+                key={card.href}
+                href={card.href}
+                kicker={card.kicker}
+                title={card.title}
+                description={card.description}
+                date={card.date}
+                readingMinutes={card.readingMinutes}
+              />
+            ))}
+          </div>
+        </section>
       ) : null}
       <div className="mx-auto max-w-6xl px-4 pb-16">
         <ListYourAgent />

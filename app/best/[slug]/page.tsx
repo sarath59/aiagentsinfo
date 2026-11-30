@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ComparisonGuide } from "@/components/ComparisonGuide";
 import { LinkedText } from "@/components/LinkedText";
+import { StoredPostView } from "@/components/StoredPostView";
 import { COMPARISON_HUB, comparisonBySlug, type ComparisonPage } from "@/lib/comparisons";
 import { consumerComparisons } from "@/lib/consumer-comparisons";
 import { getDirectoryListings } from "@/lib/directory";
@@ -11,8 +12,14 @@ import {
   directoryBestSpec,
 } from "@/lib/directory-best";
 import { defaultMetadata } from "@/lib/seo";
+import {
+  getPublishedPostSafe,
+  listPublishedPostsSafe,
+  storedPostMetadata,
+} from "@/lib/stored-post-page";
 
-export const dynamicParams = false;
+// Allow DB-published /best pages after revalidatePath without a full rebuild.
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const listings = await getDirectoryListings();
@@ -22,7 +29,13 @@ export async function generateStaticParams() {
   const consumers = consumerComparisons
     .filter((page) => page.slug !== "ai-agents-for-small-business")
     .map((page) => ({ slug: page.slug }));
-  return [...consumers, ...directory];
+  const stored = await listPublishedPostsSafe("best");
+  const slugs = new Set([
+    ...consumers.map((item) => item.slug),
+    ...directory.map((item) => item.slug),
+    ...stored.map((post) => post.slug),
+  ]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 async function resolvePage(slug: string): Promise<ComparisonPage | null> {
@@ -37,14 +50,22 @@ async function resolvePage(slug: string): Promise<ComparisonPage | null> {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const page = await resolvePage(slug);
-  if (!page || page.kind !== "consumer") return {};
-  return defaultMetadata(page.metaTitle, page.metaDescription, page.path, { absoluteTitle: true });
+  if (page && page.kind === "consumer") {
+    return defaultMetadata(page.metaTitle, page.metaDescription, page.path, { absoluteTitle: true });
+  }
+  const stored = await getPublishedPostSafe("best", slug);
+  if (!stored) return {};
+  return storedPostMetadata(stored);
 }
 
 export default async function ConsumerComparisonPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const page = await resolvePage(slug);
-  if (!page || page.kind !== "consumer") notFound();
+  if (!page || page.kind !== "consumer") {
+    const stored = await getPublishedPostSafe("best", slug);
+    if (stored) return <StoredPostView post={stored} />;
+    notFound();
+  }
 
   const toc = [
     ...(page.sections ?? []).map((section) => ({ id: section.id, text: section.heading, level: 2 as const })),

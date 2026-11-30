@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { getResearchDocs, researchTopics, researchTypeTitle, researchTypes } from "@/lib/research";
 import { defaultMetadata } from "@/lib/seo";
+import { listIndexableStoredPosts, storedPostCardProps } from "@/lib/stored-post-page";
 import { normalizeQuery } from "@/lib/utils";
 
 export async function generateMetadata({
@@ -33,14 +34,27 @@ export default async function ResearchIndexPage({
   const params = await searchParams;
   const topic = normalizeQuery(params.topic);
   const type = normalizeQuery(params.type);
-  const docs = await getResearchDocs();
-  const updated = docs.map((doc) => doc.updated ?? doc.date).sort().at(-1);
+  const [docs, stored] = await Promise.all([getResearchDocs(), listIndexableStoredPosts("research")]);
+  const fileSlugs = new Set(docs.map((doc) => doc.slug));
+  const storedCards = stored
+    .filter((post) => !fileSlugs.has(post.slug))
+    .map((post) => storedPostCardProps(post));
+  const updated = [
+    ...docs.map((doc) => doc.updated ?? doc.date),
+    ...stored.map((post) => post.updatedAt),
+  ]
+    .sort()
+    .at(-1);
   const topics = researchTopics(docs);
   const filtered = docs.filter((doc) => {
     if (topic && !doc.topics.includes(topic)) return false;
     if (type && doc.type !== type) return false;
     return true;
   });
+  // Stored research has no file topics/types — show it on the unfiltered hub only.
+  const showStored = !topic && !type;
+  const hasAny = docs.length > 0 || storedCards.length > 0;
+  const hasMatches = filtered.length > 0 || (showStored && storedCards.length > 0);
 
   const hrefFor = (next: { topic?: string; type?: string }) => {
     const query = new URLSearchParams();
@@ -88,7 +102,7 @@ export default async function ResearchIndexPage({
           ))}
         </div>
         <div className="content-grid mt-8">
-          {docs.length === 0 ? (
+          {!hasAny ? (
             <EmptyState
               title="Research notes publishing soon"
               body={
@@ -102,18 +116,33 @@ export default async function ResearchIndexPage({
                 </>
               }
             />
-          ) : filtered.length ? (
-            filtered.map((doc) => (
-              <ContentCard
-                key={doc.slug}
-                href={`/research/${doc.slug}`}
-                kicker={researchTypeTitle(doc.type)}
-                title={doc.title}
-                description={doc.description}
-                date={doc.date}
-                readingMinutes={doc.readingMinutes}
-              />
-            ))
+          ) : hasMatches ? (
+            <>
+              {filtered.map((doc) => (
+                <ContentCard
+                  key={doc.slug}
+                  href={`/research/${doc.slug}`}
+                  kicker={researchTypeTitle(doc.type)}
+                  title={doc.title}
+                  description={doc.description}
+                  date={doc.date}
+                  readingMinutes={doc.readingMinutes}
+                />
+              ))}
+              {showStored
+                ? storedCards.map((card) => (
+                    <ContentCard
+                      key={card.href}
+                      href={card.href}
+                      kicker={card.kicker}
+                      title={card.title}
+                      description={card.description}
+                      date={card.date}
+                      readingMinutes={card.readingMinutes}
+                    />
+                  ))
+                : null}
+            </>
           ) : (
             <EmptyState
               title="No research matches these filters"
