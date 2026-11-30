@@ -45,7 +45,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const topics = [...(post.topics ?? []), post.category].filter(Boolean);
   const directoryLinks = relatedDirectoryListings({ topics }, listings, 6);
   const hubs = relatedDirectoryHubs(topics);
-  const hubLinks = [...hubs.useCases, ...hubs.categories];
+  const hubLinks = [...hubs.useCases, ...hubs.categories, ...hubs.best];
   const nextRead = nextReadForPost(post.slug);
   const toc = [
     ...post.toc,

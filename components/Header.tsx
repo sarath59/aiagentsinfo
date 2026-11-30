@@ -52,6 +52,7 @@ const guidesMenu: NavMenu = {
         { href: "/glossary", label: "Glossary" },
         { href: "/topics", label: "Topics" },
         { href: "/best", label: "Best AI agents" },
+        { href: "/use-cases", label: "Use cases" },
       ],
     },
     {
@@ -239,6 +240,11 @@ export function Header() {
                   <li>
                     <Link href="/directory" className="mobile-link focus-ring">
                       Directory
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/use-cases" className="mobile-link focus-ring">
+                      Use cases
                     </Link>
                   </li>
                 </ul>

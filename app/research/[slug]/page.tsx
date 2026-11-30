@@ -65,7 +65,7 @@ export default async function ResearchDocPage({ params }: { params: Promise<{ sl
   const related = relatedResearchDocs(doc, all);
   const directoryLinks = relatedDirectoryListings({ topics: doc.topics }, listings, 6);
   const hubs = relatedDirectoryHubs(doc.topics);
-  const hubLinks = [...hubs.useCases, ...hubs.categories];
+  const hubLinks = [...hubs.useCases, ...hubs.categories, ...hubs.best];
   const nextRead = nextReadForDoc(doc.slug);
   const hasTable = /<table\b/i.test(doc.html);
   const source = {

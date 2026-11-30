@@ -1,6 +1,9 @@
 import type { DirectoryListing } from "@/lib/directory";
 import { communityListingIsIndexable } from "@/lib/indexing";
 import { listingIsSubstantial } from "@/lib/listing-scan";
+import {
+  directoryBestSpecsForCategory,
+} from "@/lib/directory-best";
 import { USE_CASE_HUBS } from "@/lib/use-cases";
 
 /** Map content topics / blog categories onto directory categories and use-case hubs. */
@@ -21,6 +24,17 @@ const TOPIC_CATEGORY: Record<string, string[]> = {
   sales: ["sales"],
   support: ["customer-support"],
   "customer-support": ["customer-support"],
+  guide: ["ai-agents", "productivity"],
+  guides: ["ai-agents", "productivity"],
+  eval: ["agent-frameworks", "developer-tools"],
+  evaluation: ["agent-frameworks", "developer-tools"],
+  mcp: ["agent-frameworks", "developer-tools"],
+  frameworks: ["agent-frameworks"],
+  image: ["image", "image-video"],
+  design: ["design", "image"],
+  social: ["social-media", "marketing"],
+  productivity: ["productivity"],
+  writing: ["writing", "productivity"],
 };
 
 const TOPIC_USE_CASE: Record<string, string[]> = {
@@ -31,6 +45,11 @@ const TOPIC_USE_CASE: Record<string, string[]> = {
   video: ["video"],
   marketing: ["marketing"],
   "tools-saas": ["coding", "marketing"],
+  frameworks: ["coding"],
+  mcp: ["coding"],
+  social: ["marketing"],
+  image: ["video"],
+  guide: ["coding"],
 };
 
 export type RelatedListingLink = {
@@ -98,16 +117,20 @@ export function relatedDirectoryListings(
     }));
 }
 
-/** Hub links (use-case + category) that match the same topic cluster. */
+/** Hub links (use-case + category + best) that match the same topic cluster. */
 export function relatedDirectoryHubs(topics: string[] = []) {
   const categoryHrefs = new Map<string, { href: string; title: string }>();
   const useCaseHrefs = new Map<string, { href: string; title: string }>();
+  const bestHrefs = new Map<string, { href: string; title: string }>();
   for (const topic of topics) {
     for (const category of TOPIC_CATEGORY[topic] ?? []) {
       categoryHrefs.set(category, {
         href: `/directory/category/${category}`,
         title: category.replace(/-/g, " "),
       });
+      for (const spec of directoryBestSpecsForCategory(category)) {
+        bestHrefs.set(spec.slug, { href: `/best/${spec.slug}`, title: spec.title });
+      }
     }
     for (const slug of TOPIC_USE_CASE[topic] ?? []) {
       const hub = USE_CASE_HUBS.find((item) => item.slug === slug);
@@ -119,6 +142,7 @@ export function relatedDirectoryHubs(topics: string[] = []) {
   return {
     categories: [...categoryHrefs.values()],
     useCases: [...useCaseHrefs.values()],
+    best: [...bestHrefs.values()],
   };
 }
 

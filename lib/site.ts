@@ -363,6 +363,7 @@ export const footerNav = [
     title: "Explore",
     links: [
       { href: "/directory", label: "Directory" },
+      { href: "/use-cases", label: "Use cases" },
       { href: "/best", label: "Best AI agents" },
       { href: "/reports", label: "Reports" },
       { href: "/trackers", label: "Trackers" },

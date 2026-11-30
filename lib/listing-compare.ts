@@ -14,8 +14,10 @@ import {
   listingIsSubstantial,
   listingPeerOverlap,
 } from "@/lib/listing-scan";
+import { directoryBestSpecsForCategory } from "@/lib/directory-best";
 import { audiences } from "@/lib/site";
 import { buildListingTemplate, type ListingTemplate } from "@/lib/listing-template";
+import { useCaseHubsForListing } from "@/lib/use-cases";
 
 export type ComparePair = {
   slug: string;
@@ -54,6 +56,7 @@ export type ComparePageModel = {
   faqHeading: string;
   faqs: CompareFaq[];
   footerHeading: string;
+  hubLinks: { href: string; label: string }[];
   leftT: ListingTemplate;
   rightT: ListingTemplate;
   sections: CompareSection[];
@@ -302,6 +305,8 @@ export function buildComparePage(
   if (hasFeatures) sections.push({ id: "features", label: "Features" });
   sections.push({ id: "faq", label: "FAQ" });
 
+  const hubLinks = compareHubLinks(left, right, all);
+
   return {
     title,
     summary,
@@ -337,8 +342,27 @@ export function buildComparePage(
     faqHeading: `${left.name} vs ${right.name} FAQ`,
     faqs,
     footerHeading: "Read the full listings",
+    hubLinks,
     leftT,
     rightT,
     sections,
   };
+}
+
+function compareHubLinks(left: DirectoryListing, right: DirectoryListing, all: DirectoryListing[]) {
+  const links = new Map<string, { href: string; label: string }>();
+  links.set("/directory", { href: "/directory", label: "AI agent directory" });
+  for (const listing of [left, right]) {
+    links.set(`/directory/category/${listing.category}`, {
+      href: `/directory/category/${listing.category}`,
+      label: categoryTitle(listing.category),
+    });
+    for (const hub of useCaseHubsForListing(listing, all)) {
+      links.set(`/use-cases/${hub.slug}`, { href: `/use-cases/${hub.slug}`, label: hub.title });
+    }
+    for (const spec of directoryBestSpecsForCategory(listing.category)) {
+      links.set(`/best/${spec.slug}`, { href: `/best/${spec.slug}`, label: spec.title });
+    }
+  }
+  return [...links.values()];
 }

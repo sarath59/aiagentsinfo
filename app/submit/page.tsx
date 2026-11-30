@@ -15,11 +15,22 @@ import { rankByCategory } from "@/lib/listing-rank";
 import { defaultMetadata } from "@/lib/seo";
 import { absoluteUrl, site } from "@/lib/site";
 
-export const metadata = defaultMetadata(
-  "Submit your AI tool free — no account, live right away",
-  "Submit an AI tool, SaaS product, app, or agent to the directory. No login and no fee. A valid submission goes live as soon as it is saved.",
-  "/submit",
-);
+const SUBMIT_TITLE = "Submit your AI tool free — no account, live right away";
+const SUBMIT_DESCRIPTION =
+  "Submit an AI tool, SaaS product, app, or agent to the directory. No login and no fee. A valid submission goes live as soon as it is saved.";
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ claim?: string; need?: string }>;
+}) {
+  const { claim, need } = await searchParams;
+  const parameterized = Boolean(claim?.trim() || need?.trim());
+  return defaultMetadata(SUBMIT_TITLE, SUBMIT_DESCRIPTION, "/submit", {
+    index: !parameterized,
+    canonicalPath: "/submit",
+  });
+}
 
 export default async function SubmitPage({
   searchParams,

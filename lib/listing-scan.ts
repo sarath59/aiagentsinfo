@@ -55,9 +55,13 @@ export function conciseText(value: string, max = 280) {
   return out;
 }
 
+/**
+ * Strong enough to feed compares, alternatives, and directory-best tables.
+ * Community and editorial share the same bar so a 50-word indexable blurb
+ * cannot alone unlock an X-vs-Y page.
+ */
 export function listingIsSubstantial(listing: DirectoryListing) {
   if (!communityListingIsIndexable(listing)) return false;
-  if (listing.communitySubmitted) return true;
   const words = wordCount(visibleText(listing.html));
   return words >= 40 || listing.features.length >= 2 || listing.pricingSummary.trim().length > 80;
 }

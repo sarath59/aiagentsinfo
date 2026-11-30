@@ -121,6 +121,18 @@ export function useCaseHub(slug: string) {
   return USE_CASE_HUBS.find((item) => item.slug === slug) ?? null;
 }
 
+/** Indexable use-case hubs that match a listing’s category or useCases. */
+export function useCaseHubsForListing(
+  listing: { category: string; useCases: string[] },
+  all: DirectoryListing[],
+) {
+  return USE_CASE_HUBS.filter((hub) => {
+    const catHit = hub.categories.includes(listing.category);
+    const useHit = listing.useCases.some((item) => hub.useCases.includes(item));
+    return (catHit || useHit) && useCaseHubIsIndexable(hub, all);
+  });
+}
+
 export function listingsForUseCase(hub: UseCaseHub, all: DirectoryListing[]) {
   const bySlug = new Map<string, DirectoryListing>();
   for (const listing of all) {

@@ -9,6 +9,7 @@ import {
 } from "@/lib/directory-meta";
 import { inferPlatforms, platformTitle } from "@/lib/listing-platforms";
 import { conciseText, listingIsSubstantial } from "@/lib/listing-scan";
+import { USE_CASE_HUBS } from "@/lib/use-cases";
 
 export type DirectoryBestSpec = {
   slug: string;
@@ -221,6 +222,12 @@ export function buildDirectoryBestPage(
         description: `All directory listings in ${categoryLabel.toLowerCase()}.`,
         kicker: "Category",
       },
+      ...USE_CASE_HUBS.filter((hub) => hub.categories.includes(spec.category)).map((hub) => ({
+        href: `/use-cases/${hub.slug}`,
+        title: hub.title,
+        description: hub.summary,
+        kicker: "Use case",
+      })),
       {
         href: "/best",
         title: "Best AI agents",

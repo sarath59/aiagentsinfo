@@ -64,7 +64,6 @@ export default async function DirectoryComparePage({
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Directory", path: "/directory" },
-            { name: "Compare", path: "/directory" },
             { name: page.h1, path },
           ]),
           ...(indexable ? [faqPageJsonLd(page.faqs)] : []),
@@ -240,6 +239,20 @@ export default async function DirectoryComparePage({
               </Link>
             </li>
           </ul>
+          {page.hubLinks.length ? (
+            <>
+              <h3 className="mt-6 font-semibold tracking-tight text-xl">Related hubs</h3>
+              <ul className="mt-3 grid gap-2 text-sm">
+                {page.hubLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link className="text-[var(--link)] underline" href={link.href}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
         </section>
       </article>
     </>

@@ -78,7 +78,12 @@ export function ListingCard({
       ) : null}
       {rest ? <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{rest}</p> : null}
       <div className="mt-4 flex flex-wrap gap-1.5">
-        <span className="chip text-[11px]">{categoryTitle(listing.category)}</span>
+        <Link
+          href={`/directory/category/${listing.category}`}
+          className="chip relative z-10 text-[11px] text-[var(--link)]"
+        >
+          {categoryTitle(listing.category)}
+        </Link>
         {listing.pricing.map((item) => (
           <span key={item} className="chip text-[11px]">
             {pricingTitle(item)}

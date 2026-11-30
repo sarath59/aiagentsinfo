@@ -21,6 +21,7 @@ import { listingReading } from "@/lib/listing-reading";
 import { buildListingTemplate, withTemplateNav } from "@/lib/listing-template";
 import { listingSupplement } from "@/lib/listing-supplements";
 import { websiteDomain } from "@/lib/submissions";
+import { useCaseHubsForListing } from "@/lib/use-cases";
 import { formatDate } from "@/lib/utils";
 
 /** Universal tool listing template — every current and future directory tool page. */
@@ -35,6 +36,7 @@ export async function ListingProfile({
   const reading = await listingReading(listing);
   const checklist = listingChecklist(listing);
   const rank = listingRankView(listing, listings);
+  const useCaseHubs = useCaseHubsForListing(listing, listings);
   const supplement = listingSupplement(listing.slug);
   const socials = listingSocialLinks(listing);
   const relatedTools = (supplement?.relatedSlugs ?? []).flatMap((slug) => {
@@ -129,8 +131,25 @@ export async function ListingProfile({
             {categoryTitle(listing.category)}
           </Link>
         </div>
+        {useCaseHubs.length ? (
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            Use cases:{" "}
+            {useCaseHubs.map((hub, index) => (
+              <span key={hub.slug}>
+                {index > 0 ? ", " : null}
+                <Link className="text-[var(--link)] underline" href={`/use-cases/${hub.slug}`}>
+                  {hub.title}
+                </Link>
+              </span>
+            ))}
+          </p>
+        ) : null}
         <p className="mt-4 text-sm">
-          <Link href={`/submit?claim=${listing.slug}`} className="text-[var(--link)] underline">
+          <Link
+            href={`/submit?claim=${listing.slug}`}
+            className="text-[var(--link)] underline"
+            rel="nofollow"
+          >
             Is this your tool? Claim / update this listing
           </Link>
         </p>

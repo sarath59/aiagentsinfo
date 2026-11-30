@@ -122,6 +122,29 @@ export default async function DirectoryPage({
           </Link>
         </div>
 
+        <section className="mt-8" aria-labelledby="directory-categories-heading">
+          <h2 id="directory-categories-heading" className="font-semibold tracking-tight text-2xl">
+            Categories
+          </h2>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Crawlable category hubs — not the filter dropdown above.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+            {directoryCategories
+              .filter((category) => listings.some((listing) => listing.category === category.slug))
+              .map((category) => (
+                <li key={category.slug}>
+                  <Link
+                    className="chip text-[var(--link)]"
+                    href={`/directory/category/${category.slug}`}
+                  >
+                    {category.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
+
         {useCaseHubs.length ? (
           <section className="mt-8" aria-labelledby="directory-use-cases-heading">
             <h2 id="directory-use-cases-heading" className="font-semibold tracking-tight text-2xl">
