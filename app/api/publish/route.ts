@@ -8,6 +8,7 @@ import {
   POST_TYPES,
   postHubPath,
   postPublicPath,
+  type PostStatus,
   type PostType,
   unpublishPost,
   upsertPost,
@@ -24,14 +25,14 @@ const slugSchema = z
   .max(160)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug must be lowercase kebab-case");
 
-const faqSchema = z.object({
+const faqSchema = z.strictObject({
   question: z.string().trim().min(1).max(300),
   answer: z.string().trim().min(1).max(4000),
 });
 
 const typeSchema = z.enum(POST_TYPES);
 
-const publishOrUpdateSchema = z.object({
+const publishOrUpdateSchema = z.strictObject({
   action: z.enum(["publish", "update"]),
   type: typeSchema,
   slug: slugSchema,
@@ -45,9 +46,11 @@ const publishOrUpdateSchema = z.object({
   heroImageUrl: z.string().trim().max(500).optional(),
   author: z.string().trim().max(120).optional(),
   noindex: z.boolean().optional(),
+  /** Omit or `published` to go live; `draft` saves without indexing or public render. */
+  status: z.enum(["draft", "published"]).optional(),
 });
 
-const unpublishSchema = z.object({
+const unpublishSchema = z.strictObject({
   action: z.literal("unpublish"),
   type: typeSchema,
   slug: slugSchema,
@@ -163,6 +166,8 @@ export async function POST(request: Request) {
     }
   }
 
+  const status: PostStatus = body.status === "draft" ? "draft" : "published";
+
   const result = await upsertPost({
     type: body.type,
     slug: body.slug,
@@ -176,7 +181,7 @@ export async function POST(request: Request) {
     heroImageUrl: body.heroImageUrl,
     author: body.author,
     noindex: body.noindex,
-    status: "published",
+    status,
   });
 
   if (!result.ok) {
