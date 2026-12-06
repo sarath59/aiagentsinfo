@@ -1,13 +1,13 @@
 {
-  "retrievedAt": "2026-12-05T15:37:32.017529Z",
-  "retrievedDay": "2026-12-05",
+  "retrievedAt": "2026-12-06T15:39:12.333878Z",
+  "retrievedDay": "2026-12-06",
   "source": "GitHub REST API https://api.github.com/repos/{owner}/{repo}/releases?per_page=100&page=1",
   "repos": [
     {
       "id": "langchain",
       "name": "LangChain",
       "repo": "langchain-ai/langchain",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -816,7 +816,7 @@
       "id": "autogen",
       "name": "AutoGen",
       "repo": "microsoft/autogen",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": false,
       "releases": [
         {
@@ -1609,7 +1609,7 @@
       "id": "crewai",
       "name": "CrewAI",
       "repo": "crewAIInc/crewAI",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -2418,7 +2418,7 @@
       "id": "llama-index",
       "name": "LlamaIndex",
       "repo": "run-llama/llama_index",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -3227,7 +3227,7 @@
       "id": "langgraph",
       "name": "LangGraph",
       "repo": "langchain-ai/langgraph",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -4036,7 +4036,7 @@
       "id": "openai-agents",
       "name": "OpenAI Agents SDK",
       "repo": "openai/openai-agents-python",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -4845,7 +4845,7 @@
       "id": "smolagents",
       "name": "smolagents",
       "repo": "huggingface/smolagents",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": false,
       "releases": [
         {
@@ -5142,7 +5142,7 @@
       "id": "mastra",
       "name": "Mastra",
       "repo": "mastra-ai/mastra",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -5951,7 +5951,7 @@
       "id": "ai-sdk",
       "name": "Vercel AI SDK",
       "repo": "vercel/ai",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -6760,7 +6760,7 @@
       "id": "google-adk",
       "name": "Google ADK",
       "repo": "google/adk-python",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": false,
       "releases": [
         {
@@ -7537,7 +7537,7 @@
       "id": "claude-code",
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
         {
@@ -9155,9 +9155,17 @@
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "repo": "google-gemini/gemini-cli",
-      "retrievedAt": "2026-12-05T15:37:32.017529Z",
+      "retrievedAt": "2026-12-06T15:39:12.333878Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "v0.73.0-nightly.20261206.g8ba1fdb29",
+          "name": "Release v0.73.0-nightly.20261206.g8ba1fdb29",
+          "body": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.73.0-nightly.20261205.g8ba1fdb29...v0.73.0-nightly.20261206.g8ba1fdb29",
+          "publishedAt": "2026-12-06T01:17:42Z",
+          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261206.g8ba1fdb29",
+          "prerelease": true
+        },
         {
           "tag": "v0.73.0-nightly.20261205.g8ba1fdb29",
           "name": "Release v0.73.0-nightly.20261205.g8ba1fdb29",
@@ -9948,14 +9956,6 @@
           "body": "## What's Changed\n* fix(core): improve destination validation and connection routing in web fetch utilities by @diegogodinezr in https://github.com/google-gemini/gemini-cli/pull/29120\n\n## New Contributors\n* @diegogodinezr made their first contribution in https://github.com/google-gemini/gemini-cli/pull/29120\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.59.0-nightly.20260901.g0bd1d4397...v0.59.0-nightly.20260902.g4963a4456",
           "publishedAt": "2026-09-02T01:29:10Z",
           "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.59.0-nightly.20260902.g4963a4456",
-          "prerelease": true
-        },
-        {
-          "tag": "v0.59.0-preview.0",
-          "name": "Release v0.59.0-preview.0",
-          "body": "## What's Changed\n* Changelog for v0.58.0-preview.0 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29082\n* chore(release): bump version to 0.59.0-nightly.20260825.g812f7a2bc by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29083\n* fix(core): prevent SSRF in MCP OAuth metadata discovery and authentication by @josebalius in https://github.com/google-gemini/gemini-cli/pull/29081\n* fix(core): enforce fail-closed workspace trust and filter mcpServers in restricted mode by @luisfelipe-alt in https://github.com/google-gemini/gemini-cli/pull/29099\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.58.0-preview.0...v0.59.0-preview.0",
-          "publishedAt": "2026-09-01T20:19:07Z",
-          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.59.0-preview.0",
           "prerelease": true
         }
       ]
