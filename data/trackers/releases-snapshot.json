@@ -1,15 +1,39 @@
 {
-  "retrievedAt": "2026-12-06T15:39:12.333878Z",
-  "retrievedDay": "2026-12-06",
+  "retrievedAt": "2026-12-08T18:23:54.587190Z",
+  "retrievedDay": "2026-12-08",
   "source": "GitHub REST API https://api.github.com/repos/{owner}/{repo}/releases?per_page=100&page=1",
   "repos": [
     {
       "id": "langchain",
       "name": "LangChain",
       "repo": "langchain-ai/langchain",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "langchain==1.5.3.dev2",
+          "name": "langchain==1.5.3.dev2",
+          "body": "Changes since langchain==1.5.2\n\nrelease(langchain): 1.5.3.dev2\nMerge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native\nMerge byhow/langchain/tool-search-4-search-only into byhow/langchain/tool-search-5-per-user-tools\nMerge byhow/langchain/tool-search-3-dispatch into byhow/langchain/tool-search-4-search-only\nMerge byhow/langchain/tool-search-2-embeddings into byhow/langchain/tool-search-3-dispatch\nMerge byhow/langchain/tool-search-1-core into byhow/langchain/tool-search-2-embeddings\nMerge master into byhow/langchain/tool-search-1-core\ndocs(langchain): clarify empty catalog in `prepare_request` by mode\nfeat(langchain): add `prepare_request` hook to `ToolSearchMiddleware`\nfix(langchain): pass native tool search through when nothing is deferred",
+          "publishedAt": "2026-12-08T15:52:37Z",
+          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2",
+          "prerelease": false
+        },
+        {
+          "tag": "langchain-openai==1.8.8",
+          "name": "langchain-openai==1.8.8",
+          "body": "Changes since langchain-openai==1.8.7\n\nrelease(openai): 1.8.8 (#42313)\nfix(openai): send `strict: false` on Responses tools when `strict` is unset (#42311)",
+          "publishedAt": "2026-12-07T18:27:36Z",
+          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.8",
+          "prerelease": false
+        },
+        {
+          "tag": "langchain-core==1.9.2",
+          "name": "langchain-core==1.9.2",
+          "body": "Changes since langchain-core==1.9.1\n\nrelease(core): 1.9.2 (#42297)\ntest(core): wait for every batch run to end in the abatch cancellation test (#42298)\nfix(core): end chat model runs when `ainvoke` is cancelled (#42294)",
+          "publishedAt": "2026-12-07T02:05:32Z",
+          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.2",
+          "prerelease": false
+        },
         {
           "tag": "langchain==1.5.3.dev1",
           "name": "langchain==1.5.3.dev1",
@@ -785,30 +809,6 @@
           "publishedAt": "2026-09-22T22:37:09Z",
           "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.6.4",
           "prerelease": false
-        },
-        {
-          "tag": "langchain-fireworks==1.6.2",
-          "name": "langchain-fireworks==1.6.2",
-          "body": "Changes since langchain-fireworks==1.6.1\n\nfix(fireworks): use current completions model in LLM tests (#40740)\nhotfix(fireworks): use available model in LLM tests (#40737)\nrelease(fireworks): 1.6.2 (#40735)\nchore(model-profiles): refresh model profile data (#40665)\nchore(deps): bump anyio from 4.11.0 to 4.14.2 in /libs/partners/fireworks (#40639)\nchore(deps): bump urllib3 from 2.7.0 to 2.8.0 in /libs/partners/fireworks (#40587)\nchore(deps): bump langsmith from 0.12.1 to 0.12.6 in /libs/partners/fireworks (#40586)\nchore(deps): bump pygments from 2.20.0 to 2.21.0 in /libs/partners/fireworks (#40585)\nchore(deps): bump idna from 3.19 to 3.20 in /libs/partners/fireworks (#40584)\nchore(model-profiles): refresh model profile data (#40541)",
-          "publishedAt": "2026-09-22T04:44:04Z",
-          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D1.6.2",
-          "prerelease": false
-        },
-        {
-          "tag": "langchain-deepseek==1.1.1",
-          "name": "langchain-deepseek==1.1.1",
-          "body": "Changes since langchain-deepseek==1.1.0\n\nfix(deepseek,infra): resolve compatible minimum OpenAI dependencies, bump min ver (#40738)\nrelease(deepseek): 1.1.1 (#40734)\nchore(deps): bump anyio from 4.11.0 to 4.14.2 in /libs/partners/deepseek (#40641)\nchore(model-profiles): refresh model profile data (#40399)\nfix(deepseek): route strict mode to the beta endpoint (#40249)\nchore(model-profiles): refresh model profile data (#39906)\nchore(model-profiles): refresh model profile data (#39844)\nfix(deepseek): map prompt_cache_hit_tokens to cache_read (#39668)\nchore(model-profiles): refresh model profile data (#39625)\nchore(model-profiles): refresh model profile data (#39166)",
-          "publishedAt": "2026-09-22T04:30:11Z",
-          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-deepseek%3D%3D1.1.1",
-          "prerelease": false
-        },
-        {
-          "tag": "langchain-anthropic==1.7.3",
-          "name": "langchain-anthropic==1.7.3",
-          "body": "Changes since langchain-anthropic==1.7.2\n\nrelease(anthropic): 1.7.3 (#40773)\nchore(model-profiles): refresh anthropic model profile data (#40772)\nfix(anthropic): auto-route `with_structured_output` to `method=\"json_schema\"` for fable and opus 5.5 (#40766)\nchore(anthropic): update docs for Opus 5.5 (#40765)\nfeat(anthropic): send mid-conversation `SystemMessage`s in place (#40622)\nchore(deps): bump anyio from 4.11.0 to 4.14.2 in /libs/partners/anthropic (#40643)",
-          "publishedAt": "2026-09-22T22:08:13Z",
-          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.7.3",
-          "prerelease": false
         }
       ]
     },
@@ -816,7 +816,7 @@
       "id": "autogen",
       "name": "AutoGen",
       "repo": "microsoft/autogen",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": false,
       "releases": [
         {
@@ -1609,7 +1609,7 @@
       "id": "crewai",
       "name": "CrewAI",
       "repo": "crewAIInc/crewAI",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
         {
@@ -2418,7 +2418,7 @@
       "id": "llama-index",
       "name": "LlamaIndex",
       "repo": "run-llama/llama_index",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
         {
@@ -3227,9 +3227,17 @@
       "id": "langgraph",
       "name": "LangGraph",
       "repo": "langchain-ai/langgraph",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "cli==0.5.0",
+          "name": "langgraph-cli==0.5.0",
+          "body": "Changes since cli==0.4.45\n\n* release(cli): 0.5.0 (#10027)\n* chore(deps): bump the minor-and-patch group across 1 directory with 9 updates (#9988)\n* chore(deps): bump filelock from 4.3.0 to 4.3.3 in /libs/cli (#10042)\n* chore(deps): bump minimatch from 11.0.8 to 11.0.10 in /libs/cli/js-monorepo-example (#10041)\n* chore(deps): bump filelock from 4.2.9 to 4.3.0 in /libs/cli (#10028)\n* fix(cli): avoid Hadolint warnings for local Python packages (#10006)\n* chore(deps): bump the minor-and-patch group across 1 directory with 9 updates (#9958)\n* chore(deps): bump the minor-and-patch group in /libs/cli/js-examples with 9 updates (#9957)\n* chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-examples (#9969)\n* chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /libs/cli/js-monorepo-example (#9970)",
+          "publishedAt": "2026-12-07T14:57:46Z",
+          "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.0",
+          "prerelease": false
+        },
         {
           "tag": "1.2.25",
           "name": "langgraph==1.2.25",
@@ -4021,14 +4029,6 @@
           "publishedAt": "2026-04-30T01:48:28Z",
           "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.0.13",
           "prerelease": false
-        },
-        {
-          "tag": "checkpointpostgres==3.1.0a1",
-          "name": "langgraph-checkpoint-postgres==3.1.0a1",
-          "body": "Changes since checkpointpostgres==3.0.5\n\n* release(checkpoint-postgres): pin to checkpoint 4.1.0a1 (#7648)\n* release: alpha for timers (#7647)\n* feat(langgraph): `DeltaChannel`: store sentinel in blobs, reconstruct from checkpoint_writes (#7586)\n* chore: update x links to langchain_oss (#7645)\n* release(checkpoint): 4.0.3 (#7625)\n* chore(deps): bump langsmith from 0.6.4 to 0.7.31 in /libs/checkpoint-postgres (#7527)\n* release(checkpoint): 4.0.2 (#7518)\n* docs: document LANGGRAPH_STRICT_MSGPACK for checkpoint security (#7517)\n* chore(deps): bump pytest from 9.0.2 to 9.0.3 in /libs/checkpoint-postgres (#7503)\n* chore(deps): bump langchain-core from 1.2.22 to 1.2.28 in /libs/checkpoint-postgres (#7454)",
-          "publishedAt": "2026-04-30T18:05:09Z",
-          "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.1.0a1",
-          "prerelease": false
         }
       ]
     },
@@ -4036,9 +4036,17 @@
       "id": "openai-agents",
       "name": "OpenAI Agents SDK",
       "repo": "openai/openai-agents-python",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "v1.0.0-alpha.5",
+          "name": "OpenAI Agents SDK v1.0.0-alpha.5",
+          "body": "# OpenAI Agents SDK v1.0.0-alpha.5\n\nSandbox commands and command hooks can now read variables such as `DOCKER_HOST` from the executor. Set `inherit_env=\"all\"` on `Sandbox` when you create or restore a session. The default, `\"core\"`, still limits which variables commands inherit.\n\nUse `\"all\"` only if commands the model runs may read the executor's tool credentials. The SDK excludes reserved SDK and runtime variables. Stdio MCP servers use separate environment settings.\n\n## Highlights\n\n- Pass a Pydantic model as `output_type` to validate the answer and read the typed value from `result.final_output`. Use `result.output_text` for the original text.\n- Hand off a conversation to a named agent or register native subagent roles. Use `usage.turn_with_subagents` to include native subagent tokens in the turn total.\n- Check user input, tool calls, and final answers with guardrails. Use `RunHooks` to observe model requests, responses, and tool calls.\n- Steer an active turn by ID or stop after the current tools finish. You can also detach the stream reader and keep the event loop running until the turn ends.",
+          "publishedAt": "2026-12-07T19:05:24Z",
+          "htmlUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
+          "prerelease": true
+        },
         {
           "tag": "v1.0.0-alpha.4",
           "name": "OpenAI Agents SDK v1.0.0-alpha.4",
@@ -4830,14 +4838,6 @@
           "publishedAt": "2025-10-22T00:46:39Z",
           "htmlUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.4.1",
           "prerelease": false
-        },
-        {
-          "tag": "v0.4.0",
-          "name": "v0.4.0",
-          "body": "## Key Changes\nIn this version, [openai](https://pypi.org/project/openai/) package v1.x versions are no longer supported. Please use openai v2.x along with this SDK.\n\n## What's Changed\n* fix: making input_file's filename optional in code for supporting non-OpenAI models by @ant31 in https://github.com/openai/openai-agents-python/pull/1839\n* feat: #1829 add httpx_client_factory to MCPServerStreamableHttp initialization options by @jjcampana in https://github.com/openai/openai-agents-python/pull/1833\n* fix: #1789 Fix multi-turn handling for conversation_id and previous_response_id: only send new items by @ihower in https://github.com/openai/openai-agents-python/pull/1827\n* Update all translated document pages by @github-actions[bot] in https://github.com/openai/openai-agents-python/pull/1842\n* docs: improve formatting consistency in tools documentation by @AbdulSamad94 in https://github.com/openai/openai-agents-python/pull/1856\n* Update all translated document pages by @github-actions[bot] in https://github.com/openai/openai-agents-python/pull/1858\n* docs: add documentation for extension feature EncryptedSession by @maxmekiska in https://github.com/openai/openai-agents-python/pull/1872\n* Update all translated document pages by @github-actions[bot] in https://github.com/openai/openai-agents-python/pull/1873",
-          "publishedAt": "2025-10-17T23:21:47Z",
-          "htmlUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.4.0",
-          "prerelease": false
         }
       ]
     },
@@ -4845,7 +4845,7 @@
       "id": "smolagents",
       "name": "smolagents",
       "repo": "huggingface/smolagents",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": false,
       "releases": [
         {
@@ -5142,7 +5142,7 @@
       "id": "mastra",
       "name": "Mastra",
       "repo": "mastra-ai/mastra",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
         {
@@ -5951,7 +5951,7 @@
       "id": "ai-sdk",
       "name": "Vercel AI SDK",
       "repo": "vercel/ai",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
         {
@@ -6760,7 +6760,7 @@
       "id": "google-adk",
       "name": "Google ADK",
       "repo": "google/adk-python",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": false,
       "releases": [
         {
@@ -7537,9 +7537,17 @@
       "id": "claude-code",
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "v2.1.339",
+          "name": "v2.1.339",
+          "body": "## What's changed\n\n- Added Haiku 5.5 to `/model` on Bedrock, Vertex and Foundry\n- Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy\n- Added a \"don't ask again\" choice to the \"This session belongs to another account\" dialog, and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` to turn the dialog off (anthropics/claude-code#113656)\n- Added Remote Control, `/background` and `/fork` to Code Mode\n- Added View live output to running commands in Remote Control sessions\n- Added a warning that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it\n- Added a warning about what will change for hooks that edit tool input after auto mode's built-in safety check ends, for sessions that connect to Anthropic directly or through a gateway\n- Mods: Added messages, tools and a `from` option to `$.model.complete` and `$.model.stream`; `from` continues a conversation from its cached prefix\n- Self-hosted runner: Added a startup warning when the host config can't be copied; fix the cause before you next update\n- Fixed worktrees being removed although work had just been saved in them, a workflow was running in them, or the session was launched in them",
+          "publishedAt": "2026-12-07T21:23:46Z",
+          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+          "prerelease": false
+        },
         {
           "tag": "v2.1.337",
           "name": "v2.1.337",
@@ -8331,14 +8339,6 @@
           "publishedAt": "2026-08-04T00:14:23Z",
           "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.221",
           "prerelease": false
-        },
-        {
-          "tag": "v2.1.220",
-          "name": "v2.1.220",
-          "body": "## What's changed\n\n- Bug fixes and reliability improvements",
-          "publishedAt": "2026-07-25T01:35:55Z",
-          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.220",
-          "prerelease": false
         }
       ]
     },
@@ -8346,807 +8346,807 @@
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
-      "retrievedAt": "2026-11-14T13:30:23.688140Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
         {
-          "tag": "rust-v0.169.0",
-          "name": "0.169.0",
-          "body": "## New Features\n\n- The opt-in terminal workspace supports multiple side-chat tabs. Switch between them with the keyboard or mouse, and reopen saved local side chats after restarting Codex. (#59784, #60152, #60181)\n- Search older tasks from the agent command center by name, prompt preview, or working directory. (#60286)\n- Turn on **Collapse turn details** in the full-screen transcript to fold completed activity beneath each prompt while keeping answers visible and tool output searchable. (#60554, #60555, #60556, #60557)\n- Add or edit custom model providers from the terminal. With custom gateway onboarding enabled, you can create a provider during sign-in and use a device code for supported gateways over SSH or without a local browser. (#59779, #60009, #60186, #60486, #60662)\n- Press `Ctrl+S` in the terminal report editor to save a diagnostic ZIP locally, even when uploads are disabled. (#60542)\n- With the opt-in Cloud connection on macOS and Linux, send images, choose a model and reasoning effort, and archive or restore Cloud conversations from the terminal. (#59828, #60061, #60635, #60651)\n\n## Bug Fixes\n\n- `codex exec` keeps project configuration and MCP servers disabled in untrusted directories, even with `--sandbox workspace-write`. Use `--trust` with `codex exec` or `codex review` to explicitly save project trust. (#60041)",
-          "publishedAt": "2026-11-13T08:37:05Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0",
+          "tag": "rust-v0.176.0-alpha.43",
+          "name": "0.176.0-alpha.43",
+          "body": "Release 0.176.0-alpha.43",
+          "publishedAt": "2026-12-08T16:45:47Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.43",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.42",
+          "name": "0.176.0-alpha.42",
+          "body": "Release 0.176.0-alpha.42",
+          "publishedAt": "2026-12-08T14:00:05Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.42",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.41",
+          "name": "0.176.0-alpha.41",
+          "body": "Release 0.176.0-alpha.41",
+          "publishedAt": "2026-12-08T12:09:01Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.41",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.40",
+          "name": "0.176.0-alpha.40",
+          "body": "Release 0.176.0-alpha.40",
+          "publishedAt": "2026-12-08T08:06:30Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.40",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.39",
+          "name": "0.176.0-alpha.39",
+          "body": "Release 0.176.0-alpha.39",
+          "publishedAt": "2026-12-08T04:11:42Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.39",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.38",
+          "name": "0.176.0-alpha.38",
+          "body": "Release 0.176.0-alpha.38",
+          "publishedAt": "2026-12-08T01:13:03Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.38",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.37",
+          "name": "0.176.0-alpha.37",
+          "body": "Release 0.176.0-alpha.37",
+          "publishedAt": "2026-12-07T22:36:11Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.37",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.36",
+          "name": "0.176.0-alpha.36",
+          "body": "Release 0.176.0-alpha.36",
+          "publishedAt": "2026-12-07T20:20:11Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.36",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.35",
+          "name": "0.176.0-alpha.35",
+          "body": "Release 0.176.0-alpha.35",
+          "publishedAt": "2026-12-07T14:10:42Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.35",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.34",
+          "name": "0.176.0-alpha.34",
+          "body": "Release 0.176.0-alpha.34",
+          "publishedAt": "2026-12-07T13:00:12Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.34",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.33",
+          "name": "0.176.0-alpha.33",
+          "body": "Release 0.176.0-alpha.33",
+          "publishedAt": "2026-12-07T10:51:27Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.33",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.32",
+          "name": "0.176.0-alpha.32",
+          "body": "Release 0.176.0-alpha.32",
+          "publishedAt": "2026-12-07T08:34:42Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.32",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.31",
+          "name": "0.176.0-alpha.31",
+          "body": "Release 0.176.0-alpha.31",
+          "publishedAt": "2026-12-07T07:06:03Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.31",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.30",
+          "name": "0.176.0-alpha.30",
+          "body": "Release 0.176.0-alpha.30",
+          "publishedAt": "2026-12-07T04:22:11Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.30",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.29",
+          "name": "0.176.0-alpha.29",
+          "body": "Release 0.176.0-alpha.29",
+          "publishedAt": "2026-12-07T02:09:12Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.28",
+          "name": "0.176.0-alpha.28",
+          "body": "Release 0.176.0-alpha.28",
+          "publishedAt": "2026-12-07T00:00:07Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.28",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.27",
+          "name": "0.176.0-alpha.27",
+          "body": "Release 0.176.0-alpha.27",
+          "publishedAt": "2026-12-06T21:49:58Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.27",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.26",
+          "name": "0.176.0-alpha.26",
+          "body": "Release 0.176.0-alpha.26",
+          "publishedAt": "2026-12-06T18:30:13Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.26",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.25",
+          "name": "0.176.0-alpha.25",
+          "body": "Release 0.176.0-alpha.25",
+          "publishedAt": "2026-12-06T07:32:11Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.24",
+          "name": "0.176.0-alpha.24",
+          "body": "Release 0.176.0-alpha.24",
+          "publishedAt": "2026-12-06T04:45:04Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.24",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.23",
+          "name": "0.176.0-alpha.23",
+          "body": "Release 0.176.0-alpha.23",
+          "publishedAt": "2026-12-06T02:32:13Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.23",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.22",
+          "name": "0.176.0-alpha.22",
+          "body": "Release 0.176.0-alpha.22",
+          "publishedAt": "2026-12-06T00:56:11Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.22",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.21",
+          "name": "0.176.0-alpha.21",
+          "body": "Release 0.176.0-alpha.21",
+          "publishedAt": "2026-12-05T20:46:36Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.21",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.20",
+          "name": "0.176.0-alpha.20",
+          "body": "Release 0.176.0-alpha.20",
+          "publishedAt": "2026-12-05T17:35:50Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.20",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.19",
+          "name": "0.176.0-alpha.19",
+          "body": "Release 0.176.0-alpha.19",
+          "publishedAt": "2026-12-05T17:07:45Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.18",
+          "name": "0.176.0-alpha.18",
+          "body": "Release 0.176.0-alpha.18",
+          "publishedAt": "2026-12-05T14:29:44Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.18",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.17",
+          "name": "0.176.0-alpha.17",
+          "body": "Release 0.176.0-alpha.17",
+          "publishedAt": "2026-12-05T12:14:51Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.17",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.16",
+          "name": "0.176.0-alpha.16",
+          "body": "Release 0.176.0-alpha.16",
+          "publishedAt": "2026-12-05T06:07:03Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.15",
+          "name": "0.176.0-alpha.15",
+          "body": "Release 0.176.0-alpha.15",
+          "publishedAt": "2026-12-05T03:57:10Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.15",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.14",
+          "name": "0.176.0-alpha.14",
+          "body": "Release 0.176.0-alpha.14",
+          "publishedAt": "2026-12-05T02:30:04Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.14",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0",
+          "name": "0.174.0",
+          "body": "## New Features\n\n- Start a Cloud chat with `codex --cloud`, or reopen one with `codex resume --cloud`. Use `--env <ENV_ID>` to choose an environment for a new chat. The terminal also remembers the environment you select for each project. (#65063, #65033)\n- Browse local and connected Cloud tasks together in the Agent Command Center. With `features.tui_workspace` enabled, you can dock and resize the task list beside a full-screen conversation on wide terminals. (#64930, #62986, #62990)\n- Review `/diff` beside your chat and open file citations with the entire cited line range highlighted. Supported terminals also preview local Markdown images directly in replies. (#64258, #64211, #64254)\n- Choose Auto, Concise, Detailed, or None for reasoning summaries in new chats under **Sessions** in `/config`. OpenAI models default to Auto in the terminal. (#62904, #62905)\n- Terminal sign-in now offers guided setup for Google Cloud Vertex AI and custom gateways by default. Compatible HTTPS gateways can populate the model picker from their `/models` endpoint. (#64795, #64791, #63807)\n- `/status` opens a tabbed report with live usage, rate limits, and the active chat\u2019s confirmed permissions. Copy an individual field or the whole report. (#64772, #64396)\n\n## Bug Fixes\n\n- After a Cloud disconnect, the terminal can recover missed replies even in long chats, preserve your draft, and wait to send queued messages until history catches up. Press `Ctrl+R` if automatic reconnection fails. (#64770, #64932, #63599)",
+          "publishedAt": "2026-12-04T02:05:06Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
           "prerelease": false
         },
         {
-          "tag": "rust-v0.171.0-alpha.5",
-          "name": "0.171.0-alpha.5",
-          "body": "Release 0.171.0-alpha.5",
-          "publishedAt": "2026-11-14T01:20:37Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.5",
+          "tag": "rust-v0.176.0-alpha.9",
+          "name": "0.176.0-alpha.9",
+          "body": "Release 0.176.0-alpha.9",
+          "publishedAt": "2026-12-04T18:11:15Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.9",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.171.0-alpha.4",
-          "name": "0.171.0-alpha.4",
-          "body": "Release 0.171.0-alpha.4",
-          "publishedAt": "2026-11-13T18:52:02Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.4",
+          "tag": "rust-v0.176.0-alpha.8",
+          "name": "0.176.0-alpha.8",
+          "body": "Release 0.176.0-alpha.8",
+          "publishedAt": "2026-12-04T16:38:36Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.8",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.171.0-alpha.2",
-          "name": "0.171.0-alpha.2",
-          "body": "Release 0.171.0-alpha.2",
-          "publishedAt": "2026-11-13T07:59:06Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.2",
+          "tag": "rust-v0.176.0-alpha.7",
+          "name": "0.176.0-alpha.7",
+          "body": "Release 0.176.0-alpha.7",
+          "publishedAt": "2026-12-04T13:06:41Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.7",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.168.0",
-          "name": "0.168.0",
-          "body": "## New Features\n\n- Browse model providers under Sessions \u2192 Model providers and choose the default for new chats. (#59541, #59722)\n- Enable `features.tui_workspace` to view a side conversation beside the main chat. Drag the divider to resize the panes or press `leader z` to zoom the focused pane. (#58992, #59527, #59595)\n- Attach recordings when using an audio-capable model. Codex skips confirmed rejected recordings on later turns and uses clip duration to keep more short recordings in context. (#59234, #59268)\n- Enable `features.image_generation_animation` to generate or edit animated GIFs with optional frame count and timing controls. (#59073)\n- Fullscreen Codex displays image previews and pets in tmux on Ghostty and Kitty with `allow-passthrough all`. (#59579, #59580)\n- Set `tui.notification_method = \"osc777\"` for terminal notifications. Approval notifications show longer command previews and distinguish terminal input from network access requests. (#59256)\n\n## Bug Fixes\n\n- Local TUI history and resume pickers filter newly created threads by the signed-in ChatGPT account. (#58918)",
-          "publishedAt": "2026-11-13T03:54:29Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.168.0",
+          "tag": "rust-v0.176.0-alpha.6",
+          "name": "0.176.0-alpha.6",
+          "body": "Release 0.176.0-alpha.6",
+          "publishedAt": "2026-12-04T11:36:26Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.6",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.5",
+          "name": "0.176.0-alpha.5",
+          "body": "Release 0.176.0-alpha.5",
+          "publishedAt": "2026-12-04T09:53:31Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.5",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.4",
+          "name": "0.176.0-alpha.4",
+          "body": "Release 0.176.0-alpha.4",
+          "publishedAt": "2026-12-04T08:29:35Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.3",
+          "name": "0.176.0-alpha.3",
+          "body": "Release 0.176.0-alpha.3",
+          "publishedAt": "2026-12-04T06:55:13Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.3",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.2",
+          "name": "0.176.0-alpha.2",
+          "body": "Release 0.176.0-alpha.2",
+          "publishedAt": "2026-12-04T05:23:40Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.2",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.13",
+          "name": "0.176.0-alpha.13",
+          "body": "Release 0.176.0-alpha.13",
+          "publishedAt": "2026-12-05T00:22:51Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.13",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.12",
+          "name": "0.176.0-alpha.12",
+          "body": "Release 0.176.0-alpha.12",
+          "publishedAt": "2026-12-04T22:55:51Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.12",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.11",
+          "name": "0.176.0-alpha.11",
+          "body": "Release 0.176.0-alpha.11",
+          "publishedAt": "2026-12-04T21:32:47Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.11",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.10",
+          "name": "0.176.0-alpha.10",
+          "body": "Release 0.176.0-alpha.10",
+          "publishedAt": "2026-12-04T19:50:11Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.10",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.176.0-alpha.1",
+          "name": "0.176.0-alpha.1",
+          "body": "Release 0.176.0-alpha.1",
+          "publishedAt": "2026-12-04T01:51:46Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.1",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.28",
+          "name": "0.175.0-alpha.28",
+          "body": "Release 0.175.0-alpha.28",
+          "publishedAt": "2026-12-04T00:58:44Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.28",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.27",
+          "name": "0.175.0-alpha.27",
+          "body": "Release 0.175.0-alpha.27",
+          "publishedAt": "2026-12-03T22:46:05Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.26",
+          "name": "0.175.0-alpha.26",
+          "body": "Release 0.175.0-alpha.26",
+          "publishedAt": "2026-12-03T21:02:12Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.26",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.25",
+          "name": "0.175.0-alpha.25",
+          "body": "Release 0.175.0-alpha.25",
+          "publishedAt": "2026-12-03T19:14:33Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.25",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.24",
+          "name": "0.175.0-alpha.24",
+          "body": "Release 0.175.0-alpha.24",
+          "publishedAt": "2026-12-03T17:43:56Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.24",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.23",
+          "name": "0.175.0-alpha.23",
+          "body": "Release 0.175.0-alpha.23",
+          "publishedAt": "2026-12-03T15:52:42Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.23",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.22",
+          "name": "0.175.0-alpha.22",
+          "body": "Release 0.175.0-alpha.22",
+          "publishedAt": "2026-12-03T14:10:16Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.22",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.21",
+          "name": "0.175.0-alpha.21",
+          "body": "Release 0.175.0-alpha.21",
+          "publishedAt": "2026-12-03T12:46:17Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.21",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.20",
+          "name": "0.175.0-alpha.20",
+          "body": "Release 0.175.0-alpha.20",
+          "publishedAt": "2026-12-03T11:21:06Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.20",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.19",
+          "name": "0.175.0-alpha.19",
+          "body": "Release 0.175.0-alpha.19",
+          "publishedAt": "2026-12-03T10:27:27Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.19",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.18",
+          "name": "0.175.0-alpha.18",
+          "body": "Release 0.175.0-alpha.18",
+          "publishedAt": "2026-12-03T09:00:21Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.18",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.17",
+          "name": "0.175.0-alpha.17",
+          "body": "Release 0.175.0-alpha.17",
+          "publishedAt": "2026-12-03T07:23:48Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.17",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.16",
+          "name": "0.175.0-alpha.16",
+          "body": "Release 0.175.0-alpha.16",
+          "publishedAt": "2026-12-03T05:51:10Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.16",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.15",
+          "name": "0.175.0-alpha.15",
+          "body": "Release 0.175.0-alpha.15",
+          "publishedAt": "2026-12-03T04:15:00Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.15",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.14",
+          "name": "0.175.0-alpha.14",
+          "body": "Release 0.175.0-alpha.14",
+          "publishedAt": "2026-12-03T02:43:33Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.14",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.173.0",
+          "name": "0.173.0",
+          "body": "## New Features\n\n- Custom status lines can align items left, center, or right, or spread them across the terminal width. (#62569, #62637)\n- Terminal Markdown now renders multiline labels on Mermaid flowchart arrows, labeled underbraces in display equations, and `\\widetilde` over a single character. (#62550, #62554, #62577)\n- Codex shares MCP connections by default and supports older local servers that require `initialize` as their first request. (#62552)\n- Supported synchronous command and MCP tool hooks can set `onFailure` to `block`. A failed `PreToolUse` check then prevents the tool from running. (#62831)\n- Administrators can block both scheduled and manual daemon updates by setting `features.daemon_updates = false` in managed `requirements.toml` or local MDM policy. (#62690)\n- Codex automatically discovers OAuth endpoints published by a config server when `config_server.oauth` is omitted. (#62824)\n\n## Bug Fixes\n\n- Open sidebar previews refresh when files change on disk, even when an editor replaces the file on save. (#62583)",
+          "publishedAt": "2026-12-02T02:16:28Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
           "prerelease": false
         },
         {
-          "tag": "rust-v0.171.0-alpha.1",
-          "name": "0.171.0-alpha.1",
-          "body": "Release 0.171.0-alpha.1",
-          "publishedAt": "2026-11-13T04:15:28Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.1",
+          "tag": "rust-v0.175.0-alpha.9",
+          "name": "0.175.0-alpha.9",
+          "body": "Release 0.175.0-alpha.9",
+          "publishedAt": "2026-12-02T16:46:45Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.9",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.170.0-alpha.4",
-          "name": "0.170.0-alpha.4",
-          "body": "Release 0.170.0-alpha.4",
-          "publishedAt": "2026-11-12T22:59:08Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.170.0-alpha.4",
+          "tag": "rust-v0.175.0-alpha.8",
+          "name": "0.175.0-alpha.8",
+          "body": "Release 0.175.0-alpha.8",
+          "publishedAt": "2026-12-02T15:15:20Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.8",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.170.0-alpha.3",
-          "name": "0.170.0-alpha.3",
-          "body": "Release 0.170.0-alpha.3",
-          "publishedAt": "2026-11-12T19:32:20Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.170.0-alpha.3",
+          "tag": "rust-v0.175.0-alpha.7",
+          "name": "0.175.0-alpha.7",
+          "body": "Release 0.175.0-alpha.7",
+          "publishedAt": "2026-12-02T13:45:49Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.7",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.170.0-alpha.2",
-          "name": "0.170.0-alpha.2",
-          "body": "Release 0.170.0-alpha.2",
-          "publishedAt": "2026-11-12T01:30:28Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.170.0-alpha.2",
+          "tag": "rust-v0.175.0-alpha.6",
+          "name": "0.175.0-alpha.6",
+          "body": "Release 0.175.0-alpha.6",
+          "publishedAt": "2026-12-02T12:28:27Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.6",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.167.2",
-          "name": "0.167.2",
-          "body": "## New Features\n\n- Codex now sends tool updates incrementally by default on Google Cloud Vertex AI. To opt out, set `incremental_tools_legacy_gcp = false` under `[features]` in `config.toml`. ([#60617](https://github.com/openai/codex/pull/60617), [#60848](https://github.com/openai/codex/pull/60848))\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.167.1...rust-v0.167.2",
-          "publishedAt": "2026-11-11T22:44:46Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.2",
+          "tag": "rust-v0.175.0-alpha.5",
+          "name": "0.175.0-alpha.5",
+          "body": "Release 0.175.0-alpha.5",
+          "publishedAt": "2026-12-02T11:47:00Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.5",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.4",
+          "name": "0.175.0-alpha.4",
+          "body": "Release 0.175.0-alpha.4",
+          "publishedAt": "2026-12-02T10:24:39Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.4",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.3",
+          "name": "0.175.0-alpha.3",
+          "body": "Release 0.175.0-alpha.3",
+          "publishedAt": "2026-12-02T09:06:04Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.3",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.2",
+          "name": "0.175.0-alpha.2",
+          "body": "Release 0.175.0-alpha.2",
+          "publishedAt": "2026-12-02T07:47:58Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.2",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.13",
+          "name": "0.175.0-alpha.13",
+          "body": "Release 0.175.0-alpha.13",
+          "publishedAt": "2026-12-03T01:18:37Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.13",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.12",
+          "name": "0.175.0-alpha.12",
+          "body": "Release 0.175.0-alpha.12",
+          "publishedAt": "2026-12-02T23:02:55Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.12",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.10",
+          "name": "0.175.0-alpha.10",
+          "body": "Release 0.175.0-alpha.10",
+          "publishedAt": "2026-12-02T18:05:50Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.10",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.175.0-alpha.1",
+          "name": "0.175.0-alpha.1",
+          "body": "Release 0.175.0-alpha.1",
+          "publishedAt": "2026-12-02T06:22:10Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.1",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.17",
+          "name": "0.174.0-alpha.17",
+          "body": "Release 0.174.0-alpha.17",
+          "publishedAt": "2026-12-01T21:58:37Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.17",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.16",
+          "name": "0.174.0-alpha.16",
+          "body": "Release 0.174.0-alpha.16",
+          "publishedAt": "2026-12-01T19:28:23Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.16",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.15",
+          "name": "0.174.0-alpha.15",
+          "body": "Release 0.174.0-alpha.15",
+          "publishedAt": "2026-12-01T17:24:17Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.15",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.14",
+          "name": "0.174.0-alpha.14",
+          "body": "Release 0.174.0-alpha.14",
+          "publishedAt": "2026-12-01T08:10:00Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.14",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.13",
+          "name": "0.174.0-alpha.13",
+          "body": "Release 0.174.0-alpha.13",
+          "publishedAt": "2026-12-01T05:42:11Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.13",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.12",
+          "name": "0.174.0-alpha.12",
+          "body": "Release 0.174.0-alpha.12",
+          "publishedAt": "2026-12-01T03:32:04Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.12",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.11",
+          "name": "0.174.0-alpha.11",
+          "body": "Release 0.174.0-alpha.11",
+          "publishedAt": "2026-12-01T01:20:41Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.11",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.173.0-alpha.4.1",
+          "name": "0.173.0-alpha.4.1",
+          "body": "Release 0.173.0-alpha.4.1",
+          "publishedAt": "2026-12-01T16:41:06Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.4.1",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.10",
+          "name": "0.174.0-alpha.10",
+          "body": "Release 0.174.0-alpha.10",
+          "publishedAt": "2026-11-30T23:02:56Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.10",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.9",
+          "name": "0.174.0-alpha.9",
+          "body": "Release 0.174.0-alpha.9",
+          "publishedAt": "2026-11-27T16:56:00Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.9",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.8",
+          "name": "0.174.0-alpha.8",
+          "body": "Release 0.174.0-alpha.8",
+          "publishedAt": "2026-11-26T21:56:07Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.8",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.7",
+          "name": "0.174.0-alpha.7",
+          "body": "Release 0.174.0-alpha.7",
+          "publishedAt": "2026-11-26T04:36:47Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.7",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.6",
+          "name": "0.174.0-alpha.6",
+          "body": "Release 0.174.0-alpha.6",
+          "publishedAt": "2026-11-25T19:35:37Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.6",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.5",
+          "name": "0.174.0-alpha.5",
+          "body": "Release 0.174.0-alpha.5",
+          "publishedAt": "2026-11-25T01:11:35Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.5",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.4",
+          "name": "0.174.0-alpha.4",
+          "body": "Release 0.174.0-alpha.4",
+          "publishedAt": "2026-11-24T23:01:51Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.4",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.3",
+          "name": "0.174.0-alpha.3",
+          "body": "Release 0.174.0-alpha.3",
+          "publishedAt": "2026-11-24T20:14:27Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.3",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.2",
+          "name": "0.174.0-alpha.2",
+          "body": "Release 0.174.0-alpha.2",
+          "publishedAt": "2026-11-24T16:14:14Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.2",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.174.0-alpha.1",
+          "name": "0.174.0-alpha.1",
+          "body": "Release 0.174.0-alpha.1",
+          "publishedAt": "2026-11-24T01:46:17Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.1",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.172.0",
+          "name": "0.172.0",
+          "body": "## New Features\n\n- Follow thread links from search results and transcripts to open saved conversations and nested agents in the terminal. (#62332)\n- Press `Tab` to complete arguments for supported slash commands. For example, `/mcp lo` completes to `/mcp login`. (#62343)\n- Jump between task groups in the agent command center with `Shift+Up` and `Shift+Down`. (#62200)\n- Optional stdio MCP servers with cached tool lists now start on their first tool call by default. (#62366)\n- Set an approval reviewer for individual connected app tools in `config.toml`. (#62360)\n- App-server clients can select Amazon Bedrock Runtime during setup or sign-in. (#62222)\n\n## Bug Fixes\n\n- `codex exec resume` restores saved sandbox permissions, the working directory, and workspace roots unless explicitly overridden. (#62194)",
+          "publishedAt": "2026-11-24T00:03:55Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.172.0",
           "prerelease": false
         },
         {
-          "tag": "rust-v0.170.0-alpha.1",
-          "name": "0.170.0-alpha.1",
-          "body": "Release 0.170.0-alpha.1",
-          "publishedAt": "2026-11-11T20:06:13Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.170.0-alpha.1",
+          "tag": "rust-v0.173.0-alpha.5",
+          "name": "0.173.0-alpha.5",
+          "body": "Release 0.173.0-alpha.5",
+          "publishedAt": "2026-11-24T06:44:18Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.5",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.169.0-alpha.11.1",
-          "name": "0.169.0-alpha.11.1",
-          "body": "Release 0.169.0-alpha.11.1",
-          "publishedAt": "2026-11-11T22:22:11Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.11.1",
+          "tag": "rust-v0.172.0-alpha.2.1",
+          "name": "0.172.0-alpha.2.1",
+          "body": "Release 0.172.0-alpha.2.1",
+          "publishedAt": "2026-11-23T18:02:51Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.172.0-alpha.2.1",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.169.0-alpha.11",
-          "name": "0.169.0-alpha.11",
-          "body": "Release 0.169.0-alpha.11",
-          "publishedAt": "2026-11-11T10:11:06Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.11",
+          "tag": "rust-v0.171.0-alpha.13.2",
+          "name": "0.171.0-alpha.13.2",
+          "body": "Release 0.171.0-alpha.13.2",
+          "publishedAt": "2026-11-23T19:38:30Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.171.0-alpha.13.2",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.167.0-alpha.4.3",
-          "name": "0.167.0-alpha.4.3",
-          "body": "Release 0.167.0-alpha.4.3",
-          "publishedAt": "2026-11-11T23:54:59Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.4.3",
+          "tag": "rust-v0.173.0-alpha.4",
+          "name": "0.173.0-alpha.4",
+          "body": "Release 0.173.0-alpha.4",
+          "publishedAt": "2026-11-21T00:35:19Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.4",
           "prerelease": true
         },
         {
-          "tag": "rust-v0.167.1",
-          "name": "0.167.1",
-          "body": "## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.167.0...rust-v0.167.1",
-          "publishedAt": "2026-11-10T21:32:01Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.1",
+          "tag": "rust-v0.173.0-alpha.3",
+          "name": "0.173.0-alpha.3",
+          "body": "Release 0.173.0-alpha.3",
+          "publishedAt": "2026-11-20T22:23:53Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.3",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.173.0-alpha.2",
+          "name": "0.173.0-alpha.2",
+          "body": "Release 0.173.0-alpha.2",
+          "publishedAt": "2026-11-20T20:44:46Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.2",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.173.0-alpha.1",
+          "name": "0.173.0-alpha.1",
+          "body": "Release 0.173.0-alpha.1",
+          "publishedAt": "2026-11-20T02:50:37Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.1",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.171.0",
+          "name": "0.171.0",
+          "body": "## New Features\n\n- Added GPT-6.2 Sol and Astra to model catalogs, with Sol as the default catalog selection. (#62106)\n- Enabled the TUI workspace by default, with searchable document previews, image previews, and subagent transcripts alongside the main conversation. (#61352, #61888, #61889, #61919, #62157)\n- Added configurable undo and redo shortcuts to the non-Vim prompt composer, including restoration of attachments and large pastes. (#61954)\n- Added `codex exec --remote <ADDR>` to start or resume noninteractive sessions on an existing app server. (#61707)\n- Added `/rc` and `/remote` to manage local remote control and display device pairing codes from the TUI. (#62121)\n- Added custom MCP status line selection and authoring through `/statusline` when `tui_extensions_statusline` is enabled. (#61979, #61988, #62037)\n\n## Bug Fixes\n\n- Preserved drafts, queued follow-ups, and interrupted input with their original threads when switching or resuming sessions. (#61216)",
+          "publishedAt": "2026-11-20T00:44:47Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.171.0",
           "prerelease": false
         },
         {
-          "tag": "rust-v0.169.0-alpha.9",
-          "name": "0.169.0-alpha.9",
-          "body": "Release 0.169.0-alpha.9",
-          "publishedAt": "2026-11-10T22:09:09Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.9",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.169.0-alpha.10",
-          "name": "0.169.0-alpha.10",
-          "body": "Release 0.169.0-alpha.10",
-          "publishedAt": "2026-11-11T03:33:09Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.10",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.4.2",
-          "name": "0.167.0-alpha.4.2",
-          "body": "Release 0.167.0-alpha.4.2",
-          "publishedAt": "2026-11-11T01:29:15Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.4.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.169.0-alpha.7",
-          "name": "0.169.0-alpha.7",
-          "body": "Release 0.169.0-alpha.7",
-          "publishedAt": "2026-11-09T21:55:10Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.7",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.169.0-alpha.6",
-          "name": "0.169.0-alpha.6",
-          "body": "Release 0.169.0-alpha.6",
-          "publishedAt": "2026-11-09T19:25:26Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.6",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.4.1",
-          "name": "0.167.0-alpha.4.1",
-          "body": "Release 0.167.0-alpha.4.1",
-          "publishedAt": "2026-11-09T23:45:38Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.4.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.169.0-alpha.3",
-          "name": "0.169.0-alpha.3",
-          "body": "Release 0.169.0-alpha.3",
-          "publishedAt": "2026-11-07T19:31:41Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.3",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.169.0-alpha.2",
-          "name": "0.169.0-alpha.2",
-          "body": "Release 0.169.0-alpha.2",
-          "publishedAt": "2026-11-06T22:13:30Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0-alpha.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0",
-          "name": "0.167.0",
-          "body": "## New Features\n\n- Open the agent command center with `codex agents --no-daemon`. The command center and session picker now mark unread results (#58238, #58239, #58263, #58264).\n- Switch between connected backends from the terminal session picker and keep your drafts when switching (#58280, #58457).\n- Preview local image attachments while composing on supported terminals, and open viewed local images from clickable transcript paths (#58261, #58446).\n- Find API key and cloud provider options under \u201cSign in another way.\u201d Enable `gcp_setup_wizard` to set up Google Cloud Vertex AI with Application Default Credentials or a credential file (#57857, #58427).\n- Opt into macOS or Windows system proxy settings from `/experimental` (#58157).\n- Expand patch details directly in the transcript while an approval prompt is open (#58281).\n\n## Bug Fixes\n\n- Saved chats stay visible after you switch model providers. If a chat can\u2019t resume, you can read its transcript and prepare an editable prompt to continue in a new chat (#58202).",
-          "publishedAt": "2026-11-06T01:40:00Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.168.0-alpha.7",
-          "name": "0.168.0-alpha.7",
-          "body": "Release 0.168.0-alpha.7",
-          "publishedAt": "2026-11-05T22:55:03Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.168.0-alpha.7",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.168.0-alpha.6",
-          "name": "0.168.0-alpha.6",
-          "body": "Release 0.168.0-alpha.6",
-          "publishedAt": "2026-11-05T19:52:28Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.168.0-alpha.6",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.168.0-alpha.3",
-          "name": "0.168.0-alpha.3",
-          "body": "Release 0.168.0-alpha.3",
-          "publishedAt": "2026-11-05T02:34:18Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.168.0-alpha.3",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.3.2",
-          "name": "0.167.0-alpha.3.2",
-          "body": "Release 0.167.0-alpha.3.2",
-          "publishedAt": "2026-11-05T13:16:05Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.3.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.168.0-alpha.2",
-          "name": "0.168.0-alpha.2",
-          "body": "Release 0.168.0-alpha.2",
-          "publishedAt": "2026-11-04T20:47:50Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.168.0-alpha.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.168.0-alpha.1",
-          "name": "0.168.0-alpha.1",
-          "body": "Release 0.168.0-alpha.1",
-          "publishedAt": "2026-11-04T02:54:53Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.168.0-alpha.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.5",
-          "name": "0.167.0-alpha.5",
-          "body": "Release 0.167.0-alpha.5",
-          "publishedAt": "2026-11-04T18:09:02Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.5",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.3.1",
-          "name": "0.167.0-alpha.3.1",
-          "body": "Release 0.167.0-alpha.3.1",
-          "publishedAt": "2026-11-04T19:05:21Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.3.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.4",
-          "name": "0.167.0-alpha.4",
-          "body": "Release 0.167.0-alpha.4",
-          "publishedAt": "2026-11-03T02:24:00Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.4",
-          "prerelease": true
-        },
-        {
-          "tag": "libcap-v2.75",
-          "name": "libcap 2.75 source archive",
-          "body": "Mirror of the unmodified libcap 2.75 source archive used to build Bubblewrap for Codex's Linux musl packages.\n\n- [Upstream archive](https://mirrors.edge.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.75.tar.xz)\n- SHA-256 for `libcap-2.75.tar.xz` is `de4e7e064c9ba451d5234dd46e897d7c71c96a9ebf9a0c445bc04f4742d83632`.",
-          "publishedAt": "2026-11-03T23:04:31Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/libcap-v2.75",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.3",
-          "name": "0.167.0-alpha.3",
-          "body": "Release 0.167.0-alpha.3",
-          "publishedAt": "2026-11-01T22:26:17Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.3",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.167.0-alpha.2",
-          "name": "0.167.0-alpha.2",
-          "body": "Release 0.167.0-alpha.2",
-          "publishedAt": "2026-11-01T19:00:13Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.0-alpha.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.166.0",
-          "name": "0.166.0",
-          "body": "## New Features\n\n- Added keyboard-driven transcript selection with word, line, and page motions, integrated search, and configurable shortcuts. (#57221, #57222, #57223, #57224)\n- Rendered Markdown consistently in async questions, choices, answers, and transcript replies. (#57259, #57292)\n- Added GPT-6.1 Terra to the bundled, Vertex AI, and Amazon Bedrock model catalogs. (#57293)\n- Added `codex queue --resume` to resume unloaded threads after queueing a message. (#57232)\n- Added clearer safety-block explanations and selectable safer follow-up prompts in the TUI. (#57363, #57365)\n- Added `codex doctor --network-only` for focused configuration, connectivity, and WebSocket diagnostics. (#57606)\n\n## Bug Fixes\n\n- Preserved acknowledged approval and permission settings when resuming or forking threads. (#57227)",
-          "publishedAt": "2026-10-29T19:47:53Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.166.0-alpha.6",
-          "name": "0.166.0-alpha.6",
-          "body": "Release 0.166.0-alpha.6",
-          "publishedAt": "2026-10-29T01:41:25Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0-alpha.6",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.166.0-alpha.5.1",
-          "name": "0.166.0-alpha.5.1",
-          "body": "Release 0.166.0-alpha.5.1",
-          "publishedAt": "2026-10-28T19:17:02Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0-alpha.5.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.166.0-alpha.5",
-          "name": "0.166.0-alpha.5",
-          "body": "Release 0.166.0-alpha.5",
-          "publishedAt": "2026-10-28T04:43:10Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0-alpha.5",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.165.0",
-          "name": "0.165.0",
-          "body": "## New Features\n\n- Added a built-in Google Cloud Vertex AI provider, configured with `model_provider = \"gcp\"`. (#56265)\n- Added GPT-6.1 Terra to the model catalogs. (#57337)\n- Added a repository filter to the session picker and directory grouping to the agent command center, making it easier to navigate sessions across linked worktrees. (#56308)\n- Added experimental attached thread forks to the app-server API. (#56351)\n- Enabled reasoning effort changes during a conversation by default for supported models. (#56163)\n- Enabled memory v2 by default for fresh profiles and added support for importing external-agent memories into it. (#56211, #56414)\n\n## Bug Fixes\n\n- Fixed fresh TUI sessions to honor the server\u2019s default approval reviewer when no explicit override is provided. (#56090)",
-          "publishedAt": "2026-10-27T20:09:38Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.165.0",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.166.0-alpha.4",
-          "name": "0.166.0-alpha.4",
-          "body": "Release 0.166.0-alpha.4",
-          "publishedAt": "2026-10-28T01:22:03Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0-alpha.4",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.166.0-alpha.3",
-          "name": "0.166.0-alpha.3",
-          "body": "Release 0.166.0-alpha.3",
-          "publishedAt": "2026-10-27T19:23:16Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0-alpha.3",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.166.0-alpha.2",
-          "name": "0.166.0-alpha.2",
-          "body": "Release 0.166.0-alpha.2",
-          "publishedAt": "2026-10-27T11:54:48Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0-alpha.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.166.0-alpha.1",
-          "name": "0.166.0-alpha.1",
-          "body": "Release 0.166.0-alpha.1",
-          "publishedAt": "2026-10-27T01:33:18Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.166.0-alpha.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.165.0-alpha.1.2",
-          "name": "0.165.0-alpha.1.2",
-          "body": "Release 0.165.0-alpha.1.2",
-          "publishedAt": "2026-10-27T04:57:39Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.165.0-alpha.1.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.165.0-alpha.3",
-          "name": "0.165.0-alpha.3",
-          "body": "Release 0.165.0-alpha.3",
-          "publishedAt": "2026-10-26T21:54:06Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.165.0-alpha.3",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.165.0-alpha.1.1",
-          "name": "0.165.0-alpha.1.1",
-          "body": "Release 0.165.0-alpha.1.1",
-          "publishedAt": "2026-10-27T00:36:33Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.165.0-alpha.1.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0",
-          "name": "0.164.0",
-          "body": "## New Features\n\n- Save reusable prompts and slash commands in ten numbered `/presets` slots, with a keyboard menu for quick access. (#54380, #54381)\n- Set model, reasoning effort, speed, and permission profiles directly with inline `/model` and `/permissions` arguments. (#54378, #54383)\n- Preview viewed and generated images in the fullscreen transcript on terminals supporting Kitty or Sixel graphics. (#54216)\n- Authenticate enterprise MCP connections using eligible Codex account grants or dedicated sign-in, including OAuth clients requiring secrets. (#55334, #55859, #56001)\n- Mask credentials during supported remote Bash commands and Zsh snapshot sessions, including credentials from custom providers. (#54309, #54432, #56049)\n- The Amazon Bedrock setup wizard is now enabled by default, with API key entry grouped alongside other AWS sign-in methods when credentials are detected. (#56033, #56023)\n\n## Bug Fixes\n\n- Failed compaction no longer leaves partial summaries in conversation history, and background compaction failures fall back without panicking. (#53932, #55581)",
-          "publishedAt": "2026-10-23T04:48:10Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.165.0-alpha.1",
-          "name": "0.165.0-alpha.1",
-          "body": "Release 0.165.0-alpha.1",
-          "publishedAt": "2026-10-23T14:09:53Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.165.0-alpha.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.12",
-          "name": "0.164.0-alpha.12",
-          "body": "Release 0.164.0-alpha.12",
-          "publishedAt": "2026-10-22T11:11:51Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.12",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.11.1",
-          "name": "0.164.0-alpha.11.1",
-          "body": "Release 0.164.0-alpha.11.1",
-          "publishedAt": "2026-10-23T01:58:13Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.11.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.11",
-          "name": "0.164.0-alpha.11",
-          "body": "Release 0.164.0-alpha.11",
-          "publishedAt": "2026-10-22T04:22:12Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.11",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.11.2",
-          "name": "0.163.0-alpha.11.2",
-          "body": "Release 0.163.0-alpha.11.2",
-          "publishedAt": "2026-10-22T06:41:14Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.11.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.9",
-          "name": "0.164.0-alpha.9",
-          "body": "Release 0.164.0-alpha.9",
-          "publishedAt": "2026-10-21T14:12:01Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.9",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.10",
-          "name": "0.164.0-alpha.10",
-          "body": "Release 0.164.0-alpha.10",
-          "publishedAt": "2026-10-22T00:04:24Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.10",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.11.1",
-          "name": "0.163.0-alpha.11.1",
-          "body": "Release 0.163.0-alpha.11.1",
-          "publishedAt": "2026-10-21T22:18:14Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.11.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.8",
-          "name": "0.164.0-alpha.8",
-          "body": "Release 0.164.0-alpha.8",
-          "publishedAt": "2026-10-20T22:15:45Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.8",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.7",
-          "name": "0.164.0-alpha.7",
-          "body": "Release 0.164.0-alpha.7",
-          "publishedAt": "2026-10-20T13:47:31Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.7",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.6",
-          "name": "0.164.0-alpha.6",
-          "body": "Release 0.164.0-alpha.6",
-          "publishedAt": "2026-10-19T22:48:51Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.6",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.5",
-          "name": "0.164.0-alpha.5",
-          "body": "Release 0.164.0-alpha.5",
-          "publishedAt": "2026-10-19T14:23:35Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.5",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.4",
-          "name": "0.164.0-alpha.4",
-          "body": "Release 0.164.0-alpha.4",
-          "publishedAt": "2026-10-19T10:42:34Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.4",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.3",
-          "name": "0.164.0-alpha.3",
-          "body": "Release 0.164.0-alpha.3",
-          "publishedAt": "2026-10-17T04:03:25Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.3",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.2",
-          "name": "0.164.0-alpha.2",
-          "body": "Release 0.164.0-alpha.2",
-          "publishedAt": "2026-10-16T17:37:51Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.164.0-alpha.1",
-          "name": "0.164.0-alpha.1",
-          "body": "Release 0.164.0-alpha.1",
-          "publishedAt": "2026-10-16T14:49:55Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.164.0-alpha.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0",
-          "name": "0.163.0",
-          "body": "## New Features\n\n- Open `/config` to search preferences across categories, change supported settings immediately, and see which changes require a restart. (#52990, #53429)\n- Send a follow-up while Codex is responding to steer it immediately. Interrupting a turn also stops active Code Mode cells and their nested tool calls. (#51812, #51835)\n- Configure a leader key in `/keymap`. The default is `Ctrl+X`, shortcut hints stay open until you choose or cancel, and voice mute moves to `F9`. (#52273)\n- Restart a managed background server from `/daemon`. Codex warns about work the restart could interrupt, then reconnects automatically. (#53173)\n- Codex can run independent read-only tools in parallel, including skill, memory, and conversation-history lookups. (#52245)\n- Daybreak is enabled by default for eligible accounts. `codex exec` can also select it with an OpenAI API key when the server offers access. (#53701, #53717)\n\n## Bug Fixes\n\n- Resuming a saved thread restores its permissions and network approvals, while respecting explicit overrides and current managed policy. (#53150, #53419, #53424)",
-          "publishedAt": "2026-10-15T21:30:38Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.10.2",
-          "name": "0.163.0-alpha.10.2",
-          "body": "Release 0.163.0-alpha.10.2",
-          "publishedAt": "2026-10-15T18:26:31Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.10.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.11",
-          "name": "0.163.0-alpha.11",
-          "body": "Release 0.163.0-alpha.11",
-          "publishedAt": "2026-10-14T03:27:29Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.11",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.10.1",
-          "name": "0.163.0-alpha.10.1",
-          "body": "Release 0.163.0-alpha.10.1",
-          "publishedAt": "2026-10-14T20:45:55Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.10.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.9",
-          "name": "0.163.0-alpha.9",
-          "body": "Release 0.163.0-alpha.9",
-          "publishedAt": "2026-10-13T15:47:20Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.9",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.8",
-          "name": "0.163.0-alpha.8",
-          "body": "Release 0.163.0-alpha.8",
-          "publishedAt": "2026-10-13T13:14:41Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.8",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.10",
-          "name": "0.163.0-alpha.10",
-          "body": "Release 0.163.0-alpha.10",
-          "publishedAt": "2026-10-13T19:04:12Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.10",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.1",
-          "name": "0.162.1",
-          "body": "## Bug Fixes\n\n- Fixed a TUI crash when asynchronous questions contain multiple lines, preserving line breaks and complete hyperlink destinations. (#51866)\n- Fixed startup failures caused by differences between a running background server's feature settings and CLI defaults. Compatibility checks now apply only to explicit command-line feature overrides. (#52648)\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.162.0...rust-v0.162.1",
-          "publishedAt": "2026-10-09T19:44:51Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.1",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.5",
-          "name": "0.163.0-alpha.5",
-          "body": "Release 0.163.0-alpha.5",
-          "publishedAt": "2026-10-10T00:26:59Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.5",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.4",
-          "name": "0.163.0-alpha.4",
-          "body": "Release 0.163.0-alpha.4",
-          "publishedAt": "2026-10-09T13:21:04Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.4",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.2",
-          "name": "0.163.0-alpha.2",
-          "body": "Release 0.163.0-alpha.2",
-          "publishedAt": "2026-10-09T01:47:21Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0",
-          "name": "0.162.0",
-          "body": "## New Features\n\n- Add tools for creating and listing managed Git worktrees from trusted local projects when the worktrees feature is enabled. (#50148)\n- Pin tasks in the agent Command Center with `p` and keep them in a shared Pinned group when supported by the server. (#51500)\n- Navigate and copy transcript blocks with `/copy`, use `Ctrl+Insert` to copy selections, and tune mouse-wheel scrolling with `tui.mouse_scroll_speed`. (#50434, #50215, #50209)\n- Make URLs clickable in approval headers, questions, MCP prompts, warnings, banners, and verification prompts, including when links wrap across lines. (#51439, #51449, #51450, #51451, #51452, #51458)\n- Configure live web access and remote compaction capabilities for custom Responses-compatible model providers. (#50459)\n- Add JavaScript helpers for streaming promise results as they settle, plus opt-in ranked tool search in Code Mode. (#51126, #51209)\n\n## Bug Fixes\n\n- Respect server model and reasoning-summary defaults for new TUI threads while retaining explicit launch overrides. (#50013, #50811, #50913)",
-          "publishedAt": "2026-10-08T18:55:59Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.163.0-alpha.1",
-          "name": "0.163.0-alpha.1",
-          "body": "Release 0.163.0-alpha.1",
-          "publishedAt": "2026-10-08T21:07:13Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.163.0-alpha.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.20",
-          "name": "0.162.0-alpha.20",
-          "body": "Release 0.162.0-alpha.20",
-          "publishedAt": "2026-10-08T02:25:14Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.20",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.18.1",
-          "name": "0.162.0-alpha.18.1",
-          "body": "Release 0.162.0-alpha.18.1",
-          "publishedAt": "2026-10-08T02:47:34Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.18.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.17.2",
-          "name": "0.162.0-alpha.17.2",
-          "body": "Release 0.162.0-alpha.17.2",
-          "publishedAt": "2026-10-08T07:30:45Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.17.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.18",
-          "name": "0.162.0-alpha.18",
-          "body": "Release 0.162.0-alpha.18",
-          "publishedAt": "2026-10-07T02:04:32Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.18",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.17.1",
-          "name": "0.162.0-alpha.17.1",
-          "body": "Release 0.162.0-alpha.17.1",
-          "publishedAt": "2026-10-07T23:56:43Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.17.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.161.0",
-          "name": "0.161.0",
-          "body": "## New Features\n\n- GPT-6.1 Sol is now the default model in the bundled and Amazon Bedrock catalogs. (#49318, #49339)\n- Amazon Bedrock supports multi-agent V2 and Ultra reasoning on compatible models; Bedrock Mantle also accepts AWS GovCloud regions. (#49345, #49813)\n- Sign in to MCP servers from an active terminal session with `/mcp login <name>`. (#49290)\n- Choose your microphone, speaker, and microphone input channels for voice conversations, with preferences saved locally. (#49437, #49836)\n- Daybreak is opt-in through `--enable cli_daybreak` or `features.cli_daybreak=true`; `daybreak=true` alone is insufficient. By default, controls and indicators are hidden, `/daybreak` is unavailable, and automatic Cyber routing is omitted\u2014even for saved Daybreak threads. Saved preferences remain intact. Opt-in routing requires eligible ChatGPT sign-in, the OpenAI provider, and advertised model/p\u2026\n- Select a Cyber access program per turn with `codex exec --cyber-access-program` or the TypeScript SDK\u2019s `cyberAccessProgram` option. The explicit exec override remains available with `cli_daybreak` disabled and leaves the saved choice unchanged. (#49939, #51207)\n\n## Bug Fixes\n\n- Approved filesystem escalation can now grant broader write access while preserving denied reads and network restrictions. Background tasks retain their originating turn\u2019s permissions. (#49353, #49880)",
-          "publishedAt": "2026-10-07T15:58:45Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.161.0",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.17",
-          "name": "0.162.0-alpha.17",
-          "body": "Release 0.162.0-alpha.17",
-          "publishedAt": "2026-10-06T21:58:26Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.17",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.161.0-alpha.13.1",
-          "name": "0.161.0-alpha.13.1",
-          "body": "Release 0.161.0-alpha.13.1",
-          "publishedAt": "2026-10-06T05:27:02Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.161.0-alpha.13.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.160.1",
-          "name": "0.160.1",
-          "body": "## Bug Fixes\n\n- Preserve `SYSTEMROOT`, `TEMP`, and `TMP` when launching remote stdio MCP servers with explicitly configured remote environment variables, allowing Unix hosts to retain the Windows executor's startup environment.\n\n## Changelog\n\n- [#51121](https://github.com/openai/codex/pull/51121): Backport Windows remote MCP environment preservation to 0.160.",
-          "publishedAt": "2026-10-05T18:29:37Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.160.1",
-          "prerelease": false
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.16",
-          "name": "0.162.0-alpha.16",
-          "body": "Release 0.162.0-alpha.16",
-          "publishedAt": "2026-10-05T21:37:19Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.16",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.15",
-          "name": "0.162.0-alpha.15",
-          "body": "Release 0.162.0-alpha.15",
-          "publishedAt": "2026-10-05T13:10:52Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.15",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.14",
-          "name": "0.162.0-alpha.14",
-          "body": "Release 0.162.0-alpha.14",
-          "publishedAt": "2026-10-05T02:05:59Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.14",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.13",
-          "name": "0.162.0-alpha.13",
-          "body": "Release 0.162.0-alpha.13",
-          "publishedAt": "2026-10-04T15:42:32Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.13",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.12",
-          "name": "0.162.0-alpha.12",
-          "body": "Release 0.162.0-alpha.12",
-          "publishedAt": "2026-10-04T05:48:25Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.12",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.9",
-          "name": "0.162.0-alpha.9",
-          "body": "Release 0.162.0-alpha.9",
-          "publishedAt": "2026-10-03T01:24:32Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.9",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.11",
-          "name": "0.162.0-alpha.11",
-          "body": "Release 0.162.0-alpha.11",
-          "publishedAt": "2026-10-03T20:09:12Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.11",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.10",
-          "name": "0.162.0-alpha.10",
-          "body": "Release 0.162.0-alpha.10",
-          "publishedAt": "2026-10-03T09:55:41Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.10",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.8",
-          "name": "0.162.0-alpha.8",
-          "body": "Release 0.162.0-alpha.8",
-          "publishedAt": "2026-10-02T22:37:58Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.8",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.7",
-          "name": "0.162.0-alpha.7",
-          "body": "Release 0.162.0-alpha.7",
-          "publishedAt": "2026-10-02T13:48:03Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.7",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.6",
-          "name": "0.162.0-alpha.6",
-          "body": "Release 0.162.0-alpha.6",
-          "publishedAt": "2026-10-02T11:45:43Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.6",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.5",
-          "name": "0.162.0-alpha.5",
-          "body": "Release 0.162.0-alpha.5",
-          "publishedAt": "2026-10-02T08:11:11Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.5",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.162.0-alpha.4",
-          "name": "0.162.0-alpha.4",
-          "body": "Release 0.162.0-alpha.4",
-          "publishedAt": "2026-10-02T05:44:28Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.162.0-alpha.4",
+          "tag": "rust-v0.172.0-alpha.2",
+          "name": "0.172.0-alpha.2",
+          "body": "Release 0.172.0-alpha.2",
+          "publishedAt": "2026-11-19T15:40:25Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.172.0-alpha.2",
           "prerelease": true
         }
       ]
@@ -9155,9 +9155,33 @@
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "repo": "google-gemini/gemini-cli",
-      "retrievedAt": "2026-12-06T15:39:12.333878Z",
+      "retrievedAt": "2026-12-08T18:23:54.587190Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "v0.73.0-nightly.20261208.g1de1add13",
+          "name": "Release v0.73.0-nightly.20261208.g1de1add13",
+          "body": "## What's Changed\n* chore(gcp): tag superseded sandbox images with update-available lifecycle tags by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30629\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.73.0-nightly.20261207.g8ba1fdb29...v0.73.0-nightly.20261208.g1de1add13",
+          "publishedAt": "2026-12-08T01:25:09Z",
+          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261208.g1de1add13",
+          "prerelease": true
+        },
+        {
+          "tag": "v0.73.0-nightly.20261207.g8ba1fdb29",
+          "name": "Release v0.73.0-nightly.20261207.g8ba1fdb29",
+          "body": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.73.0-nightly.20261206.g8ba1fdb29...v0.73.0-nightly.20261207.g8ba1fdb29",
+          "publishedAt": "2026-12-07T01:17:52Z",
+          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261207.g8ba1fdb29",
+          "prerelease": true
+        },
+        {
+          "tag": "v0.72.1",
+          "name": "Release v0.72.1",
+          "body": "## What's Changed\n* fix(patch): cherry-pick d2d10b9 to release/v0.72.0-pr-30415 to patch version v0.72.0 and create version 0.72.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30593\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.72.0...v0.72.1",
+          "publishedAt": "2026-12-07T09:17:40Z",
+          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1",
+          "prerelease": false
+        },
         {
           "tag": "v0.73.0-nightly.20261206.g8ba1fdb29",
           "name": "Release v0.73.0-nightly.20261206.g8ba1fdb29",
@@ -9932,30 +9956,6 @@
           "body": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.60.0-nightly.20260905.g85aca163f...v0.60.0-nightly.20260906.g85aca163f",
           "publishedAt": "2026-09-06T01:28:09Z",
           "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.60.0-nightly.20260906.g85aca163f",
-          "prerelease": true
-        },
-        {
-          "tag": "v0.60.0-nightly.20260905.g85aca163f",
-          "name": "Release v0.60.0-nightly.20260905.g85aca163f",
-          "body": "## What's Changed\n* fix(extensions): prompt for consent on environment changes and sanitize runtime-altering environment variables by @amelidev in https://github.com/google-gemini/gemini-cli/pull/28863\n* fix(core): enhance workspace path boundary checks and symlink resolution in command safety and file discovery by @jesussamuel-byte in https://github.com/google-gemini/gemini-cli/pull/29170\n* fix(config): enforce strict permission and ownership checks on system-wide configuration paths by @jesussamuel-byte in https://github.com/google-gemini/gemini-cli/pull/29115\n\n## New Contributors\n* @jesussamuel-byte made their first contribution in https://github.com/google-gemini/gemini-cli/pull/29170\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.60.0-nightly.20260904.g87a9c71d5...v0.60.0-nightly.20260905.g85aca163f",
-          "publishedAt": "2026-09-05T01:26:55Z",
-          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.60.0-nightly.20260905.g85aca163f",
-          "prerelease": true
-        },
-        {
-          "tag": "v0.60.0-nightly.20260904.g87a9c71d5",
-          "name": "Release v0.60.0-nightly.20260904.g87a9c71d5",
-          "body": "## What's Changed\n* fix(core): enforce RFC 9207 issuer identification in MCP OAuth flow by @jvargassanchez-dot in https://github.com/google-gemini/gemini-cli/pull/29117\n* chore(release): bump version to 0.60.0-nightly.20260901.g0bd1d4397 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29162\n* Changelog for v0.58.0 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29161\n* fix(cli): isolate temporary directory for macOS Seatbelt sandbox by @jvargassanchez-dot in https://github.com/google-gemini/gemini-cli/pull/29171\n* feat(extensions): harden path resolution and boundary validation in extension loader by @diegogodinezr in https://github.com/google-gemini/gemini-cli/pull/29169\n* Changelog for v0.59.0-preview.0 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29159\n* fix(core): sanitize and remove hardcoded Google CrUX API key in chrome-devtools-mcp by @amelidev in https://github.com/google-gemini/gemini-cli/pull/29158\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.59.0-nightly.20260902.g4963a4456...v0.60.0-nightly.20260904.g87a9c71d5",
-          "publishedAt": "2026-09-04T01:40:22Z",
-          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.60.0-nightly.20260904.g87a9c71d5",
-          "prerelease": true
-        },
-        {
-          "tag": "v0.59.0-nightly.20260902.g4963a4456",
-          "name": "Release v0.59.0-nightly.20260902.g4963a4456",
-          "body": "## What's Changed\n* fix(core): improve destination validation and connection routing in web fetch utilities by @diegogodinezr in https://github.com/google-gemini/gemini-cli/pull/29120\n\n## New Contributors\n* @diegogodinezr made their first contribution in https://github.com/google-gemini/gemini-cli/pull/29120\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.59.0-nightly.20260901.g0bd1d4397...v0.59.0-nightly.20260902.g4963a4456",
-          "publishedAt": "2026-09-02T01:29:10Z",
-          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.59.0-nightly.20260902.g4963a4456",
           "prerelease": true
         }
       ]
