@@ -14,7 +14,7 @@ export type HomeHeroTool = {
   tile?: LogoTile;
 };
 
-/** First viewport: vertical tool list + AI-answers CTA. */
+/** First viewport: community logo wall + paid traffic CTA. */
 export function HomeToolsHero({ tools, toolCount }: { tools: HomeHeroTool[]; toolCount: string }) {
   const router = useRouter();
 
@@ -28,7 +28,7 @@ export function HomeToolsHero({ tools, toolCount }: { tools: HomeHeroTool[]; too
   return (
     <section
       className="home-tools-hero"
-      aria-label="AI agent tools in the directory"
+      aria-label="Community tools in the directory"
       onClick={onWallClick}
     >
       <div className="home-tools-hero-fx" aria-hidden="true" />
@@ -38,32 +38,42 @@ export function HomeToolsHero({ tools, toolCount }: { tools: HomeHeroTool[]; too
 
       <div className="home-tools-hero-cta-wrap" data-hero-stop>
         <Link href={LIST_TOOL_PATH} className="btn-primary focus-ring home-tools-hero-big-cta">
-          Put your tool in AI answers
+          Get AI traffic to your tool
         </Link>
         <p className="home-tools-hero-count">
           <Link href="/directory" className="focus-ring">
             {toolCount} tools live
           </Link>
         </p>
+        <p className="home-tools-hero-sub">
+          Logos rotate weekly from maker submissions
+        </p>
       </div>
 
-      <ol className="home-tools-list">
-        {tools.map((tool, index) => (
-          <li key={tool.slug}>
-            <Link href={`/directory/${tool.slug}`} className="home-tools-row focus-ring">
-              <span className="home-tools-index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <CompanyLogo name={tool.name} src={tool.logo || undefined} tile={tool.tile} size="sm" />
-              <span className="home-tools-name">{tool.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {tools.length ? (
+        <ul className="home-tools-logo-wall" aria-label="This week’s community tools">
+          {tools.map((tool) => (
+            <li key={tool.slug}>
+              <Link
+                href={`/directory/${tool.slug}`}
+                className="home-tools-logo-tile focus-ring"
+                title={tool.name}
+                aria-label={tool.name}
+              >
+                <CompanyLogo name={tool.name} src={tool.logo || undefined} tile={tool.tile} size="lg" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <p className="home-tools-hero-hint" data-hero-stop>
         <Link href="/directory" className="focus-ring">
           Open the full directory
+        </Link>
+        {" · "}
+        <Link href="/submit" className="focus-ring">
+          Submit free
         </Link>
       </p>
     </section>

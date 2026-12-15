@@ -224,53 +224,48 @@
   color: var(--gold);
 }
 
-.home-tools-list {
+.home-tools-hero-sub {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.home-tools-logo-wall {
   position: relative;
   z-index: 1;
-  max-width: 36rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 42rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--stroke);
 }
 
-.home-tools-list > li {
-  border-bottom: 1px solid var(--stroke);
+.home-tools-logo-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--stroke);
+  border-radius: 1.1rem;
+  background: color-mix(in oklab, white 72%, transparent);
+  transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
 }
 
-.home-tools-row {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.95rem 0.15rem;
-  color: inherit;
-  text-decoration: none;
-  transition: background 180ms ease, padding-left 180ms ease;
+.home-tools-logo-tile:hover {
+  border-color: color-mix(in oklab, var(--gold) 55%, var(--stroke));
+  background: color-mix(in oklab, var(--gold-soft) 50%, white);
+  transform: translateY(-2px);
 }
 
-.home-tools-row:hover {
-  padding-left: 0.45rem;
-  background: color-mix(in oklab, var(--gold-soft) 40%, transparent);
-}
-
-.home-tools-index {
-  flex: none;
-  width: 1.6rem;
-  color: var(--sage);
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-}
-
-.home-tools-name {
-  min-width: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: var(--ink);
+@media (max-width: 640px) {
+  .home-tools-logo-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 22rem;
+    gap: 0.55rem;
+  }
 }
 
 .home-tools-hero-hint {

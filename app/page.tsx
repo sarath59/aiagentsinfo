@@ -16,9 +16,17 @@ import { flagshipReport, labInstruments, publishedReports } from "@/lib/report-c
 import { getResearchDocs, researchTypeTitle, type ResearchDoc } from "@/lib/research";
 import { indexRobots } from "@/lib/seo";
 import { LIST_TOOL_PATH } from "@/lib/paid-listings/offer";
+import {
+  HOME_HERO_LOGO_COUNT,
+  HOME_SECTION_LOGO_COUNT,
+  weeklyCommunityLogoTools,
+} from "@/lib/home-community-tools";
 import { liveTrackers } from "@/lib/trackers";
 import { absoluteUrl, comparisons, site } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
+
+/** Daily ISR so the ISO-week logo rotation flips without a redeploy. */
+export const revalidate = 86400;
 
 const socialTitle = `${site.name} — ${site.tagline}`;
 
@@ -42,7 +50,6 @@ export const metadata = {
   robots: indexRobots,
 };
 
-const spotlightSlugs = ["cursor", "devin", "crewai", "claude-code", "langgraph", "openai-codex"] as const;
 const instrumentHrefs = [
   "/tools/mcp-config-generator",
   "/tools/ai-crawler-robots-txt-checker",
@@ -53,19 +60,6 @@ const instrumentHrefs = [
   "/verified-revenue",
   "/directory/stats",
 ] as const;
-
-function previewTools(listings: DirectoryListing[], count: number) {
-  const picked: DirectoryListing[] = [];
-  for (const slug of spotlightSlugs) {
-    const listing = listings.find((item) => item.slug === slug);
-    if (listing) picked.push(listing);
-  }
-  for (const listing of listings) {
-    if (picked.length >= count) break;
-    if (!picked.some((item) => item.slug === listing.slug)) picked.push(listing);
-  }
-  return picked.slice(0, count);
-}
 
 const agentCategories = ["ai-agents", "coding-agents", "agent-frameworks", "developer-tools", "voice", "research"];
 
@@ -101,7 +95,7 @@ export default async function HomePage() {
       : guidePosts
   ).slice(0, 4);
   const papers = research.slice(0, 4);
-  const tools = previewTools(listings, 10);
+  const tools = weeklyCommunityLogoTools(listings, HOME_HERO_LOGO_COUNT);
   const heroTools = tools.map((listing) => {
     const brand = companyForName(listing.name);
     return {
@@ -111,7 +105,7 @@ export default async function HomePage() {
       tile: brand?.tile,
     };
   });
-  const sectionTools = tools.slice(0, 6);
+  const sectionTools = tools.slice(0, HOME_SECTION_LOGO_COUNT);
   const categories = topCategories(listings, 10);
   const reportGrid = publishedReports.slice(0, 6);
   const reportCount = publishedReports.length + (flagshipReport ? 1 : 0);
@@ -236,7 +230,7 @@ export default async function HomePage() {
             </Link>
           </p>
           {sectionTools.length ? (
-            <div className="lab-tool-logo-grid" aria-label="Sample tools from the directory">
+            <div className="lab-tool-logo-grid" aria-label="Community tools from the directory">
               {sectionTools.map((listing) => (
                 <ToolLogoCard key={listing.slug} listing={listing} />
               ))}
@@ -253,12 +247,12 @@ export default async function HomePage() {
             <div>
               <p className="lab-list-cta-title">Building an AI agent tool?</p>
               <p className="lab-list-cta-body">
-                Featured 30-day listing for AI answer traffic, or submit free for a basic page.
+                Get AI traffic to your tool with a featured listing, or submit free for a basic page.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Link href={LIST_TOOL_PATH} className="btn-primary focus-ring inline-flex px-5 py-2.5 text-sm">
-                List your tool
+                Get AI traffic to your tool
               </Link>
               <SubmitToolButton />
             </div>

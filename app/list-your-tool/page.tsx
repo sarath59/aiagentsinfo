@@ -12,7 +12,7 @@ import {
 import { JsonLd, defaultMetadata, faqPageJsonLd, webPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, operator, site } from "@/lib/site";
 
-const title = "Put your tool in AI answers";
+const title = "Get AI traffic to your tool";
 const description = `Featured ${FEATURED_DAYS}-day listing on AI Agents Info for ${FEATURED_PRICE_LABEL}. Details first, then Stripe.`;
 
 export const metadata = defaultMetadata(title, description, LIST_TOOL_PATH);
@@ -78,7 +78,7 @@ export default async function ListYourToolPage() {
             {FEATURED_PRICE_LABEL} · {FEATURED_DAYS}-day featured · {toolCount} tools live
           </p>
           <h1 className="buy-title">
-            Put your tool in <em>AI answers</em>
+            Get AI traffic to <em>your tool</em>
           </h1>
           <p className="buy-lede">
             Answer bots, training crawlers, and search agents hit this directory every day.{" "}
@@ -86,7 +86,7 @@ export default async function ListYourToolPage() {
             days.
           </p>
           <div className="buy-hero-actions">
-            <ListToolBuyButton label={`Get featured · ${FEATURED_PRICE_LABEL}`} />
+            <ListToolBuyButton label={`Get AI traffic to your tool · ${FEATURED_PRICE_LABEL}`} />
             <a className="buy-link" href={`mailto:${operator.email}`}>
               Contact if needed · {operator.email}
             </a>
@@ -166,7 +166,7 @@ export default async function ListYourToolPage() {
 
         <section className="buy-close">
           <div className="buy-hero-actions">
-            <ListToolBuyButton placement="footer" label={`Get featured · ${FEATURED_PRICE_LABEL}`} />
+            <ListToolBuyButton placement="footer" label={`Get AI traffic to your tool · ${FEATURED_PRICE_LABEL}`} />
             <Link href="/submit" className="buy-link">
               Or submit free
             </Link>
