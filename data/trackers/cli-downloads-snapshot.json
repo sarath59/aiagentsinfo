@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-12-16T02:19:48.799049Z",
+  "retrievedAt": "2026-12-16T17:14:11.276074Z",
   "retrievedDay": "2026-12-16",
   "packages": [
     {
@@ -9,17 +9,13 @@
       "registry": "npm",
       "repo": "anthropics/claude-code",
       "directory": "claude-code",
-      "windowStart": "2026-11-15",
-      "windowEnd": "2026-12-14",
-      "windowDownloads": 63701941,
-      "lastDay": 2474452,
-      "lastWeek": 12873268,
-      "lastMonth": 63701941,
+      "windowStart": "2026-11-16",
+      "windowEnd": "2026-12-15",
+      "windowDownloads": 64982448,
+      "lastDay": 2463674,
+      "lastWeek": 13526262,
+      "lastMonth": 64982448,
       "daily": [
-        {
-          "date": "2026-09-16",
-          "downloads": 2273952
-        },
         {
           "date": "2026-09-17",
           "downloads": 2586085
@@ -375,6 +371,10 @@
         {
           "date": "2026-12-14",
           "downloads": 2474452
+        },
+        {
+          "date": "2026-12-15",
+          "downloads": 2463674
         }
       ],
       "monthly": [
@@ -404,7 +404,7 @@
         },
         {
           "month": "2026-12",
-          "downloads": 26460334
+          "downloads": 28924008
         }
       ],
       "sourceUrl": "https://api.npmjs.org/downloads/range/2026-06-19:2026-12-16/@anthropic-ai/claude-code"
@@ -416,17 +416,13 @@
       "registry": "npm",
       "repo": "openai/codex",
       "directory": "codex",
-      "windowStart": "2026-11-15",
-      "windowEnd": "2026-12-14",
-      "windowDownloads": 122678959,
-      "lastDay": 5110316,
-      "lastWeek": 32211609,
-      "lastMonth": 122678959,
+      "windowStart": "2026-11-16",
+      "windowEnd": "2026-12-15",
+      "windowDownloads": 125402792,
+      "lastDay": 5187536,
+      "lastWeek": 32896462,
+      "lastMonth": 125402792,
       "daily": [
-        {
-          "date": "2026-09-16",
-          "downloads": 3623929
-        },
         {
           "date": "2026-09-17",
           "downloads": 3400084
@@ -782,6 +778,10 @@
         {
           "date": "2026-12-14",
           "downloads": 5110316
+        },
+        {
+          "date": "2026-12-15",
+          "downloads": 5187536
         }
       ],
       "monthly": [
@@ -811,7 +811,7 @@
         },
         {
           "month": "2026-12",
-          "downloads": 61766515
+          "downloads": 66954051
         }
       ],
       "sourceUrl": "https://api.npmjs.org/downloads/range/2026-06-19:2026-12-16/@openai/codex"
@@ -823,17 +823,13 @@
       "registry": "npm",
       "repo": "google-gemini/gemini-cli",
       "directory": "gemini",
-      "windowStart": "2026-11-15",
-      "windowEnd": "2026-12-14",
-      "windowDownloads": 2399026,
-      "lastDay": 88788,
-      "lastWeek": 621409,
-      "lastMonth": 2399026,
+      "windowStart": "2026-11-16",
+      "windowEnd": "2026-12-15",
+      "windowDownloads": 2445073,
+      "lastDay": 95722,
+      "lastWeek": 613200,
+      "lastMonth": 2445073,
       "daily": [
-        {
-          "date": "2026-09-16",
-          "downloads": 78050
-        },
         {
           "date": "2026-09-17",
           "downloads": 69593
@@ -1189,6 +1185,10 @@
         {
           "date": "2026-12-14",
           "downloads": 88788
+        },
+        {
+          "date": "2026-12-15",
+          "downloads": 95722
         }
       ],
       "monthly": [
@@ -1218,7 +1218,7 @@
         },
         {
           "month": "2026-12",
-          "downloads": 1182159
+          "downloads": 1277881
         }
       ],
       "sourceUrl": "https://api.npmjs.org/downloads/range/2026-06-19:2026-12-16/@google/gemini-cli"
