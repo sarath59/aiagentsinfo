@@ -1,15 +1,23 @@
 {
-  "retrievedAt": "2026-12-17T13:01:54.111533Z",
-  "retrievedDay": "2026-12-17",
+  "retrievedAt": "2026-12-18T12:43:58.674759Z",
+  "retrievedDay": "2026-12-18",
   "source": "GitHub REST API https://api.github.com/repos/{owner}/{repo}/releases?per_page=100&page=1",
   "repos": [
     {
       "id": "langchain",
       "name": "LangChain",
       "repo": "langchain-ai/langchain",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "langchain-openai==1.8.11",
+          "name": "langchain-openai==1.8.11",
+          "body": "Changes since langchain-openai==1.8.10\n\nrelease(openai): 1.8.11 (#42522)\nfeat(openai): stream Responses API custom tool call input deltas (#42388)\nfeat(openai): support persistent reasoning output items (#42490)\nchore(model-profiles): refresh model profile data (#42479)\nfix(model-profiles,openai,anthropic,fireworks): drop profiles for models removed from models.dev (#42467)\nfix(model-profiles): preserve reasoning effort levels from models.dev (#42476)\nfix(openai): add reasoning effort levels for GPT-6.3 Astra and GPT-6.1 Sol (#42473)",
+          "publishedAt": "2026-12-17T23:52:08Z",
+          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.11",
+          "prerelease": false
+        },
         {
           "tag": "langchain==1.7.0",
           "name": "langchain==1.7.0",
@@ -801,14 +809,6 @@
           "publishedAt": "2026-10-02T15:46:49Z",
           "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-text-splitters%3D%3D1.1.3",
           "prerelease": false
-        },
-        {
-          "tag": "langchain-openai==1.6.7",
-          "name": "langchain-openai==1.6.7",
-          "body": "Changes since langchain-openai==1.6.6\n\nrelease(openai): 1.6.7 (#40933)\nchore(model-profiles): refresh model profile data (#40924)\ntest(openai): drop retired completions live tests (#40910)\nchore(model-profiles): refresh model profile data (#40869)\nfeat(openai): discover Azure workload identity (#40532)",
-          "publishedAt": "2026-09-30T15:12:17Z",
-          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.6.7",
-          "prerelease": false
         }
       ]
     },
@@ -816,7 +816,7 @@
       "id": "autogen",
       "name": "AutoGen",
       "repo": "microsoft/autogen",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": false,
       "releases": [
         {
@@ -1609,7 +1609,7 @@
       "id": "crewai",
       "name": "CrewAI",
       "repo": "crewAIInc/crewAI",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
         {
@@ -2418,7 +2418,7 @@
       "id": "llama-index",
       "name": "LlamaIndex",
       "repo": "run-llama/llama_index",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
         {
@@ -3227,7 +3227,7 @@
       "id": "langgraph",
       "name": "LangGraph",
       "repo": "langchain-ai/langgraph",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
         {
@@ -4036,7 +4036,7 @@
       "id": "openai-agents",
       "name": "OpenAI Agents SDK",
       "repo": "openai/openai-agents-python",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
         {
@@ -4845,7 +4845,7 @@
       "id": "smolagents",
       "name": "smolagents",
       "repo": "huggingface/smolagents",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": false,
       "releases": [
         {
@@ -5150,9 +5150,25 @@
       "id": "mastra",
       "name": "Mastra",
       "repo": "mastra-ai/mastra",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "@mastra/core@1.91.0",
+          "name": "December 18, 2026",
+          "body": "## Highlights\n\n### Desktop Automation via Accessibility Tree (SandboxComputer + PlatformSandbox Desktop)\nAgents can now operate a real Linux desktop using an accessibility control tree (read/act/setText by ref) instead of brittle pixel-based automation in `SandboxComputer` (core), with an experimental `PlatformSandbox` desktop template (`Template().desktop()` + `computer: true`) that also provides screenshots, input control, and a noVNC viewer link.\n\n### Knowledge Importers Can Read Back Their Own Writes (and Detect Human Edits)\nKnowledge importer contexts gain optional read APIs: `ctx.items.lookup(sourceIds)` to retrieve stored item metadata (including whether content was edited by a person) and `ctx.knowledge` to read pages/activity under the binding\u2019s target\u2014backed by new body-hash columns in `@mastra/pg` and `@mastra/libsql`.\n\n### Safer Multi-Replica Binding Token Handling\nTrusted brokers running multiple replicas can use `vault.recoverBindingToken()` to reuse the current session token without renewing/rotating it, preventing replicas that share storage from invalidating each other\u2019s tokens.\n\n### More Reliable Eventing + PubSub for High-Volume Workflows (Valkey/Redis Streams)",
+          "publishedAt": "2026-12-18T11:00:05Z",
+          "htmlUrl": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.91.0",
+          "prerelease": false
+        },
+        {
+          "tag": "@mastra/core@1.90.0",
+          "name": "December 17, 2026",
+          "body": "## Highlights\n\n### Enterprise Vault: Sessions, Grants, Bindings + Persistent Storage Domains\nVault is now a first-class capability in core (`@mastra/core/vault/ee`) with a dedicated `vault` storage domain, expiring sessions, scoped grant revocation, and server/sandbox bindings (`vault.bind()`, `getBinding()`, `renew()`). PostgreSQL and LibSQL add persistent Vault storage (`store.getStore('vault')`), enabling durable grant/session management across workers and deployments.\n\n### AgentIdentity (EE) + WorkOS Provider for Short-Lived Agent Tokens\nMastra adds `AgentIdentity` for issuing/verifying short-lived agent tokens and authenticating inbound agent requests (`AgentIdentityAuth`), with OAuth discovery helpers. `@mastra/auth-workos` ships `WorkOSAgentIdentity` for autonomous and user-delegated tokens plus session revocation\u2014Enterprise-licensed for production.\n\n### Knowledge: Host Semantic Search + Stronger Scope Isolation + Safer Deletes/Writes\nHosts can now use `knowledge.searchPages()` with optional semantic ranking (vector store + embedder) and automatic fallback to keyword search. Knowledge gains stronger guardrails for multi-scope access (`role: 'none'` denials, `exclusive` scope groups), host-only scope deletion with expected page counts, timeline sorting via `occurredAt`, and expanded storage capabilities (atomic/hosted chunked s\u2026\n\n### Reliable Cross-Process Notifications with `idempotencyKey`",
+          "publishedAt": "2026-12-17T23:00:04Z",
+          "htmlUrl": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.90.0",
+          "prerelease": false
+        },
         {
           "tag": "@mastra/core@1.89.0",
           "name": "December 9, 2026",
@@ -5936,22 +5952,6 @@
           "publishedAt": "2026-01-10T17:00:15Z",
           "htmlUrl": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.0.0-beta.7",
           "prerelease": false
-        },
-        {
-          "tag": "@mastra/core@0.24.7-alpha.1",
-          "name": "December 4, 2025",
-          "body": "# Changelog\n\n## Summary\n\n- **Total packages with changes**: 28\n- **Packages with major changes**: 0\n- **Packages with minor changes**: 1\n- **Packages with patch changes**: 22\n\n---\n\n## @mastra/agent-builder@0.2.6-alpha.0",
-          "publishedAt": "2026-01-10T16:59:12Z",
-          "htmlUrl": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%400.24.7-alpha.1",
-          "prerelease": false
-        },
-        {
-          "tag": "@mastra/core@1.0.0-beta.6",
-          "name": "December 3, 2025",
-          "body": "# Changelog\n\n## Summary\n\n- **Total packages with changes**: 47\n- **Packages with major changes**: 1\n- **Packages with minor changes**: 18\n- **Packages with patch changes**: 31\n\n---\n\n## @mastra/agent-builder@1.0.0-beta.3",
-          "publishedAt": "2026-01-10T16:48:49Z",
-          "htmlUrl": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.0.0-beta.6",
-          "prerelease": false
         }
       ]
     },
@@ -5959,15 +5959,55 @@
       "id": "ai-sdk",
       "name": "Vercel AI SDK",
       "repo": "vercel/ai",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "ai@7.1.14",
+          "name": "ai@7.1.14",
+          "body": "### Patch Changes\n\n- 808ed47: refactor(ai): deduplicate provider and tool metadata handling in `toUIMessageChunk`\n- d4d07c1: perf(ai): decouple runtime schema validation from JSON Schema converters and drop `zodSchema()` wrapper on internal UI Mini validators, reducing `DefaultChatTransport` / `WebSocketChatTransport` browser bundles by ~38 KiB\n- 85e5691: fix(ai): avoid re-entrant `pipeTo` abort during early `fullStream` cancellation on Node.js 26.15.1+\n- 94e47c0: fix(ai): prevent a circular import when loading `DefaultChatTransport` in webpack development builds and preserve asynchronous validation with classic Zod errors for UI messages and stream chunks\n- 74b142e: perf(ai): lazily initialize internal Zod Mini schemas, remove leaked Zod imports from `.d.ts`, and harden `uiMessageChunkSchema` with single-pass `normalizeJsonValue`\n- 81bdf5a: perf(ai): avoid redundant passthrough `TransformStream` in freshly owned `streamText` and `createAgentUIStream` projections\n- 38a108e: perf(ai): emit a pure re-export `dist/index.js` barrel with split runtime chunks so bundlers tree-shake unused Zod schemas without `@__PURE__` annotations, and lazily initialize `generateId`\n- 298c5ff: perf(ai): combine UI SSE serialization and UTF-8 encoding\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]",
+          "publishedAt": "2026-12-17T22:59:03Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.14",
+          "prerelease": false
+        },
+        {
+          "tag": "ai@7.1.13",
+          "name": "ai@7.1.13",
+          "body": "### Patch Changes\n\n- 24f345b: Start realtime sessions with an empty configuration when `experimental_connectRealtime` is called without `sessionConfig`. If you send the startup event manually, pass `sessionConfig: false` to avoid sending it twice.",
+          "publishedAt": "2026-12-17T18:55:51Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.13",
+          "prerelease": false
+        },
+        {
+          "tag": "ai@7.1.12",
+          "name": "ai@7.1.12",
+          "body": "### Patch Changes\n\n- 56dde4b: feat(ai): add `experimental_connectRealtime` for server-owned realtime connections\n\n  Opens a server-side WebSocket connection to a realtime model, sends the startup event, and returns `send()`, `close()` and an async iterable of normalized server events.\n\n- 56dde4b: Report realtime connection failures and aborts through the event iterator, reject new sends during shutdown, include queued sends in the close timeout, and settle overlapping event reads.\n- Updated dependencies [ec3590a]\n- Updated dependencies [8918723]\n  - @ai-sdk/gateway@4.0.174",
+          "publishedAt": "2026-12-17T18:23:55Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.12",
+          "prerelease": false
+        },
+        {
+          "tag": "ai@7.1.11",
+          "name": "ai@7.1.11",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/gateway@4.0.173\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:46:13Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.11",
+          "prerelease": false
+        },
         {
           "tag": "ai@7.1.10",
           "name": "ai@7.1.10",
           "body": "### Patch Changes\n\n- Updated dependencies [a4d3a8c]\n- Updated dependencies [799c600]\n- Updated dependencies [e531299]\n  - @ai-sdk/gateway@4.0.172",
           "publishedAt": "2026-12-17T04:59:40Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.10",
+          "prerelease": false
+        },
+        {
+          "tag": "ai@6.0.350",
+          "name": "ai@6.0.350",
+          "body": "### Patch Changes\n\n- Updated dependencies [fd93597]\n  - @ai-sdk/gateway@3.0.255",
+          "publishedAt": "2026-12-17T18:22:09Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%406.0.350",
           "prerelease": false
         },
         {
@@ -5979,11 +6019,115 @@
           "prerelease": false
         },
         {
+          "tag": "ai@5.0.301",
+          "name": "ai@5.0.301",
+          "body": "### Patch Changes\n\n- Updated dependencies [71caf08]\n  - @ai-sdk/gateway@2.0.192",
+          "publishedAt": "2026-12-17T18:23:18Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%405.0.301",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/zai@3.0.73",
+          "name": "@ai-sdk/zai@3.0.73",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96\n  - @ai-sdk/openai-compatible@3.0.109",
+          "publishedAt": "2026-12-17T23:03:27Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/zai%403.0.73",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/zai@3.0.72",
+          "name": "@ai-sdk/zai@3.0.72",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/openai-compatible@3.0.108\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:40Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/zai%403.0.72",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/xai@5.0.67",
+          "name": "@ai-sdk/xai@5.0.67",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:03:24Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/xai%405.0.67",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/xai@5.0.66",
+          "name": "@ai-sdk/xai@5.0.66",
+          "body": "### Patch Changes\n\n- afb8e01: feat(realtime): add `input-video-append` client event for streaming video frames to realtime models\n\n  The Google realtime model sends frames as Gemini Live realtime video input. OpenAI and xAI realtime models drop video frames, and other realtime models reject them as unsupported.\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:37Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/xai%405.0.66",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow@2.0.136",
+          "name": "@ai-sdk/workflow@2.0.136",
+          "body": "### Patch Changes\n\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:03:18Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.136",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow@2.0.135",
+          "name": "@ai-sdk/workflow@2.0.135",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:57:21Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.135",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow@2.0.134",
+          "name": "@ai-sdk/workflow@2.0.134",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:34Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.134",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow@2.0.133",
+          "name": "@ai-sdk/workflow@2.0.133",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - ai@7.1.11\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:31Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.133",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/workflow@2.0.132",
           "name": "@ai-sdk/workflow@2.0.132",
           "body": "### Patch Changes\n\n- ai@7.1.10",
           "publishedAt": "2026-12-17T05:01:40Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.132",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow-harness@1.0.218",
+          "name": "@ai-sdk/workflow-harness@1.0.218",
+          "body": "### Patch Changes\n\n- Updated dependencies [13b0b61]\n- Updated dependencies [20df747]\n  - @ai-sdk/harness@2.0.6",
+          "publishedAt": "2026-12-17T23:03:22Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow-harness%401.0.218",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow-harness@1.0.217",
+          "name": "@ai-sdk/workflow-harness@1.0.217",
+          "body": "### Patch Changes\n\n- Updated dependencies [4ed66cc]\n  - @ai-sdk/harness@2.0.5",
+          "publishedAt": "2026-12-17T18:57:24Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow-harness%401.0.217",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow-harness@1.0.216",
+          "name": "@ai-sdk/workflow-harness@1.0.216",
+          "body": "### Patch Changes\n\n- Updated dependencies [af18c7a]\n  - @ai-sdk/harness@2.0.4",
+          "publishedAt": "2026-12-17T18:25:37Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow-harness%401.0.216",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow-harness@1.0.215",
+          "name": "@ai-sdk/workflow-harness@1.0.215",
+          "body": "### Patch Changes\n\n- @ai-sdk/harness@2.0.3",
+          "publishedAt": "2026-12-17T16:50:34Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow-harness%401.0.215",
           "prerelease": false
         },
         {
@@ -5995,11 +6139,51 @@
           "prerelease": false
         },
         {
+          "tag": "@ai-sdk/vue@4.0.204",
+          "name": "@ai-sdk/vue@4.0.204",
+          "body": "### Patch Changes\n\n- dd5a84c: fix(vue): avoid mutating caller-owned `messages` arrays in `useChat` and `Chat`\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14",
+          "publishedAt": "2026-12-17T23:03:15Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.204",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/vue@4.0.203",
+          "name": "@ai-sdk/vue@4.0.203",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:57:18Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.203",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/vue@4.0.202",
+          "name": "@ai-sdk/vue@4.0.202",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:31Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.202",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/vue@4.0.201",
+          "name": "@ai-sdk/vue@4.0.201",
+          "body": "### Patch Changes\n\n- ai@7.1.11\n- @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:25Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.201",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/vue@4.0.200",
           "name": "@ai-sdk/vue@4.0.200",
           "body": "### Patch Changes\n\n- ai@7.1.10",
           "publishedAt": "2026-12-17T05:01:37Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.200",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/vue@3.0.350",
+          "name": "@ai-sdk/vue@3.0.350",
+          "body": "### Patch Changes\n\n- ai@6.0.350",
+          "publishedAt": "2026-12-17T18:22:36Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%403.0.350",
           "prerelease": false
         },
         {
@@ -6011,11 +6195,99 @@
           "prerelease": false
         },
         {
+          "tag": "@ai-sdk/vue@2.0.301",
+          "name": "@ai-sdk/vue@2.0.301",
+          "body": "### Patch Changes\n\n- ai@5.0.301",
+          "publishedAt": "2026-12-17T18:23:42Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%402.0.301",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/voyage@2.0.98",
+          "name": "@ai-sdk/voyage@2.0.98",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:03:12Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/voyage%402.0.98",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/voyage@2.0.97",
+          "name": "@ai-sdk/voyage@2.0.97",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:22Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/voyage%402.0.97",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/valibot@3.0.96",
+          "name": "@ai-sdk/valibot@3.0.96",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:03:09Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/valibot%403.0.96",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/valibot@3.0.95",
+          "name": "@ai-sdk/valibot@3.0.95",
+          "body": "### Patch Changes\n\n- @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:28Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/valibot%403.0.95",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/typesafe-ai@3.0.56",
+          "name": "@ai-sdk/typesafe-ai@3.0.56",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:03:06Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/typesafe-ai%403.0.56",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/typesafe-ai@3.0.55",
+          "name": "@ai-sdk/typesafe-ai@3.0.55",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:19Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/typesafe-ai%403.0.55",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/typesafe-ai@3.0.54",
           "name": "@ai-sdk/typesafe-ai@3.0.54",
           "body": "### Patch Changes\n\n- a4d3a8c: feat(provider/typesafe-ai,gateway): add Jev 1.16.0 to the TypeSafe AI and AI Gateway decision model catalogs",
           "publishedAt": "2026-12-17T05:01:34Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/typesafe-ai%403.0.54",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tui@1.0.205",
+          "name": "@ai-sdk/tui@1.0.205",
+          "body": "### Patch Changes\n\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14",
+          "publishedAt": "2026-12-17T23:03:03Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tui%401.0.205",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tui@1.0.204",
+          "name": "@ai-sdk/tui@1.0.204",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:57:15Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tui%401.0.204",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tui@1.0.203",
+          "name": "@ai-sdk/tui@1.0.203",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:28Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tui%401.0.203",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tui@1.0.202",
+          "name": "@ai-sdk/tui@1.0.202",
+          "body": "### Patch Changes\n\n- ai@7.1.11",
+          "publishedAt": "2026-12-17T16:50:16Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tui%401.0.202",
           "prerelease": false
         },
         {
@@ -6027,11 +6299,91 @@
           "prerelease": false
         },
         {
+          "tag": "@ai-sdk/topaz@3.0.43",
+          "name": "@ai-sdk/topaz@3.0.43",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:03:00Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/topaz%403.0.43",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/topaz@3.0.42",
+          "name": "@ai-sdk/topaz@3.0.42",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:13Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/topaz%403.0.42",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-web-fetch@2.0.14",
+          "name": "@ai-sdk/tool-web-fetch@2.0.14",
+          "body": "### Patch Changes\n\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:02:57Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.14",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-web-fetch@2.0.13",
+          "name": "@ai-sdk/tool-web-fetch@2.0.13",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:57:12Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.13",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-web-fetch@2.0.12",
+          "name": "@ai-sdk/tool-web-fetch@2.0.12",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:25Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-web-fetch@2.0.11",
+          "name": "@ai-sdk/tool-web-fetch@2.0.11",
+          "body": "### Patch Changes\n\n- ai@7.1.11\n- @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:10Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.11",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/tool-web-fetch@2.0.10",
           "name": "@ai-sdk/tool-web-fetch@2.0.10",
           "body": "### Patch Changes\n\n- ai@7.1.10",
           "publishedAt": "2026-12-17T05:01:28Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.10",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-bash@2.0.14",
+          "name": "@ai-sdk/tool-bash@2.0.14",
+          "body": "### Patch Changes\n\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14",
+          "publishedAt": "2026-12-17T23:02:54Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-bash%402.0.14",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-bash@2.0.13",
+          "name": "@ai-sdk/tool-bash@2.0.13",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:57:09Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-bash%402.0.13",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-bash@2.0.12",
+          "name": "@ai-sdk/tool-bash@2.0.12",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:22Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-bash%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-bash@2.0.11",
+          "name": "@ai-sdk/tool-bash@2.0.11",
+          "body": "### Patch Changes\n\n- ai@7.1.11",
+          "publishedAt": "2026-12-17T16:50:07Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-bash%402.0.11",
           "prerelease": false
         },
         {
@@ -6043,11 +6395,83 @@
           "prerelease": false
         },
         {
+          "tag": "@ai-sdk/togetherai@3.0.112",
+          "name": "@ai-sdk/togetherai@3.0.112",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96\n  - @ai-sdk/openai-compatible@3.0.109",
+          "publishedAt": "2026-12-17T23:02:51Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/togetherai%403.0.112",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/togetherai@3.0.111",
+          "name": "@ai-sdk/togetherai@3.0.111",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/openai-compatible@3.0.108\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:04Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/togetherai%403.0.111",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tencent@3.0.20",
+          "name": "@ai-sdk/tencent@3.0.20",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96\n  - @ai-sdk/openai-compatible@3.0.109",
+          "publishedAt": "2026-12-17T23:02:48Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tencent%403.0.20",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tencent@3.0.19",
+          "name": "@ai-sdk/tencent@3.0.19",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/openai-compatible@3.0.108\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:50:01Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tencent%403.0.19",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/svelte@5.0.204",
+          "name": "@ai-sdk/svelte@5.0.204",
+          "body": "### Patch Changes\n\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:02:45Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.204",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/svelte@5.0.203",
+          "name": "@ai-sdk/svelte@5.0.203",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:57:06Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.203",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/svelte@5.0.202",
+          "name": "@ai-sdk/svelte@5.0.202",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:19Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.202",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/svelte@5.0.201",
+          "name": "@ai-sdk/svelte@5.0.201",
+          "body": "### Patch Changes\n\n- ai@7.1.11\n- @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:58Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.201",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/svelte@5.0.200",
           "name": "@ai-sdk/svelte@5.0.200",
           "body": "### Patch Changes\n\n- ai@7.1.10",
           "publishedAt": "2026-12-17T05:01:22Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.200",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/svelte@4.0.350",
+          "name": "@ai-sdk/svelte@4.0.350",
+          "body": "### Patch Changes\n\n- ai@6.0.350",
+          "publishedAt": "2026-12-17T18:22:33Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%404.0.350",
           "prerelease": false
         },
         {
@@ -6059,11 +6483,115 @@
           "prerelease": false
         },
         {
+          "tag": "@ai-sdk/svelte@3.0.301",
+          "name": "@ai-sdk/svelte@3.0.301",
+          "body": "### Patch Changes\n\n- ai@5.0.301",
+          "publishedAt": "2026-12-17T18:23:39Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%403.0.301",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/subquadratic@3.0.11",
+          "name": "@ai-sdk/subquadratic@3.0.11",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96\n  - @ai-sdk/openai-compatible@3.0.109",
+          "publishedAt": "2026-12-17T23:02:42Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/subquadratic%403.0.11",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/subquadratic@3.0.10",
+          "name": "@ai-sdk/subquadratic@3.0.10",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/openai-compatible@3.0.108\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:55Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/subquadratic%403.0.10",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/scaledown@3.0.16",
+          "name": "@ai-sdk/scaledown@3.0.16",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:02:40Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/scaledown%403.0.16",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/scaledown@3.0.15",
+          "name": "@ai-sdk/scaledown@3.0.15",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:52Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/scaledown%403.0.15",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-vercel@1.0.218",
+          "name": "@ai-sdk/sandbox-vercel@1.0.218",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [13b0b61]\n- Updated dependencies [38a108e]\n- Updated dependencies [20df747]\n  - @ai-sdk/provider-utils@5.0.96\n  - @ai-sdk/harness@2.0.6",
+          "publishedAt": "2026-12-17T23:02:36Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.218",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-vercel@1.0.217",
+          "name": "@ai-sdk/sandbox-vercel@1.0.217",
+          "body": "### Patch Changes\n\n- Updated dependencies [4ed66cc]\n  - @ai-sdk/harness@2.0.5",
+          "publishedAt": "2026-12-17T18:57:03Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.217",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-vercel@1.0.216",
+          "name": "@ai-sdk/sandbox-vercel@1.0.216",
+          "body": "### Patch Changes\n\n- Updated dependencies [af18c7a]\n  - @ai-sdk/harness@2.0.4",
+          "publishedAt": "2026-12-17T18:25:16Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.216",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-vercel@1.0.215",
+          "name": "@ai-sdk/sandbox-vercel@1.0.215",
+          "body": "### Patch Changes\n\n- @ai-sdk/harness@2.0.3\n- @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:49Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.215",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/sandbox-vercel@1.0.214",
           "name": "@ai-sdk/sandbox-vercel@1.0.214",
           "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
           "publishedAt": "2026-12-17T05:01:19Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.214",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-just-bash@1.0.218",
+          "name": "@ai-sdk/sandbox-just-bash@1.0.218",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [13b0b61]\n- Updated dependencies [38a108e]\n- Updated dependencies [20df747]\n  - @ai-sdk/provider-utils@5.0.96\n  - @ai-sdk/harness@2.0.6",
+          "publishedAt": "2026-12-17T23:02:33Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-just-bash%401.0.218",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-just-bash@1.0.217",
+          "name": "@ai-sdk/sandbox-just-bash@1.0.217",
+          "body": "### Patch Changes\n\n- Updated dependencies [4ed66cc]\n  - @ai-sdk/harness@2.0.5",
+          "publishedAt": "2026-12-17T18:57:00Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-just-bash%401.0.217",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-just-bash@1.0.216",
+          "name": "@ai-sdk/sandbox-just-bash@1.0.216",
+          "body": "### Patch Changes\n\n- Updated dependencies [af18c7a]\n  - @ai-sdk/harness@2.0.4",
+          "publishedAt": "2026-12-17T18:25:13Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-just-bash%401.0.216",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-just-bash@1.0.215",
+          "name": "@ai-sdk/sandbox-just-bash@1.0.215",
+          "body": "### Patch Changes\n\n- @ai-sdk/harness@2.0.3\n- @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:46Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-just-bash%401.0.215",
           "prerelease": false
         },
         {
@@ -6075,11 +6603,51 @@
           "prerelease": false
         },
         {
+          "tag": "@ai-sdk/rsc@3.0.205",
+          "name": "@ai-sdk/rsc@3.0.205",
+          "body": "### Patch Changes\n\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:02:30Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.205",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/rsc@3.0.204",
+          "name": "@ai-sdk/rsc@3.0.204",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:56:57Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.204",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/rsc@3.0.203",
+          "name": "@ai-sdk/rsc@3.0.203",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:10Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.203",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/rsc@3.0.202",
+          "name": "@ai-sdk/rsc@3.0.202",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - ai@7.1.11\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:43Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.202",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/rsc@3.0.201",
           "name": "@ai-sdk/rsc@3.0.201",
           "body": "### Patch Changes\n\n- ai@7.1.10",
           "publishedAt": "2026-12-17T05:01:13Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.201",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/rsc@2.0.350",
+          "name": "@ai-sdk/rsc@2.0.350",
+          "body": "### Patch Changes\n\n- ai@6.0.350",
+          "publishedAt": "2026-12-17T18:22:30Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%402.0.350",
           "prerelease": false
         },
         {
@@ -6091,11 +6659,91 @@
           "prerelease": false
         },
         {
+          "tag": "@ai-sdk/rsc@1.0.303",
+          "name": "@ai-sdk/rsc@1.0.303",
+          "body": "### Patch Changes\n\n- ai@5.0.301",
+          "publishedAt": "2026-12-17T18:23:36Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%401.0.303",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/revai@3.0.96",
+          "name": "@ai-sdk/revai@3.0.96",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:02:27Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/revai%403.0.96",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/revai@3.0.95",
+          "name": "@ai-sdk/revai@3.0.95",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:40Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/revai%403.0.95",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/replicate@3.0.99",
+          "name": "@ai-sdk/replicate@3.0.99",
+          "body": "### Patch Changes\n\n- Updated dependencies [d4d07c1]\n- Updated dependencies [38a108e]\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:02:24Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/replicate%403.0.99",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/replicate@3.0.98",
+          "name": "@ai-sdk/replicate@3.0.98",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:37Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/replicate%403.0.98",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/react@4.0.210",
+          "name": "@ai-sdk/react@4.0.210",
+          "body": "### Patch Changes\n\n- Updated dependencies [808ed47]\n- Updated dependencies [d4d07c1]\n- Updated dependencies [85e5691]\n- Updated dependencies [94e47c0]\n- Updated dependencies [74b142e]\n- Updated dependencies [81bdf5a]\n- Updated dependencies [38a108e]\n- Updated dependencies [298c5ff]\n  - ai@7.1.14\n  - @ai-sdk/provider-utils@5.0.96",
+          "publishedAt": "2026-12-17T23:02:21Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.210",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/react@4.0.209",
+          "name": "@ai-sdk/react@4.0.209",
+          "body": "### Patch Changes\n\n- Updated dependencies [24f345b]\n  - ai@7.1.13",
+          "publishedAt": "2026-12-17T18:56:54Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.209",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/react@4.0.208",
+          "name": "@ai-sdk/react@4.0.208",
+          "body": "### Patch Changes\n\n- Updated dependencies [56dde4b]\n- Updated dependencies [56dde4b]\n  - ai@7.1.12",
+          "publishedAt": "2026-12-17T18:25:07Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.208",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/react@4.0.207",
+          "name": "@ai-sdk/react@4.0.207",
+          "body": "### Patch Changes\n\n- Updated dependencies [afb8e01]\n  - @ai-sdk/provider@4.0.43\n  - ai@7.1.11\n  - @ai-sdk/mcp@2.0.118\n  - @ai-sdk/provider-utils@5.0.95",
+          "publishedAt": "2026-12-17T16:49:34Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.207",
+          "prerelease": false
+        },
+        {
           "tag": "@ai-sdk/react@4.0.206",
           "name": "@ai-sdk/react@4.0.206",
           "body": "### Patch Changes\n\n- ai@7.1.10",
           "publishedAt": "2026-12-17T05:01:10Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.206",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/react@3.0.353",
+          "name": "@ai-sdk/react@3.0.353",
+          "body": "### Patch Changes\n\n- ai@6.0.350",
+          "publishedAt": "2026-12-17T18:22:27Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%403.0.353",
           "prerelease": false
         },
         {
@@ -6107,659 +6755,11 @@
           "prerelease": false
         },
         {
-          "tag": "@ai-sdk/policy-opa@2.0.10",
-          "name": "@ai-sdk/policy-opa@2.0.10",
-          "body": "### Patch Changes\n\n- ai@7.1.10",
-          "publishedAt": "2026-12-17T05:01:07Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/policy-opa%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/otel@1.0.201",
-          "name": "@ai-sdk/otel@1.0.201",
-          "body": "### Patch Changes\n\n- ai@7.1.10",
-          "publishedAt": "2026-12-17T05:01:04Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/otel%401.0.201",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/openai@4.0.138",
-          "name": "@ai-sdk/openai@4.0.138",
-          "body": "### Patch Changes\n\n- 9d97319: feat(openai): support `outputFormat: 'svg'` for GPT Image 2.6 generation",
-          "publishedAt": "2026-12-17T05:01:01Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/openai%404.0.138",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/minimax@3.0.100",
-          "name": "@ai-sdk/minimax@3.0.100",
-          "body": "### Patch Changes\n\n- Updated dependencies [799c600]\n  - @ai-sdk/anthropic@4.0.123",
-          "publishedAt": "2026-12-17T05:00:58Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/minimax%403.0.100",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/meta@3.0.4",
-          "name": "@ai-sdk/meta@3.0.4",
-          "body": "### Patch Changes\n\n- 78da9a2: feat(meta): add Muse Video 2 (`muse-video-2.0`) video generation model support\n- Updated dependencies [9d97319]\n  - @ai-sdk/openai@4.0.138",
-          "publishedAt": "2026-12-17T05:00:55Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/meta%403.0.4",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/meta@2.0.0",
-          "name": "@ai-sdk/meta@2.0.0",
-          "body": "### Major Changes\n\n- b9c4ff6: feat(meta): add Meta provider with Muse Video 2 (`muse-video-2.0`) video generation model support",
-          "publishedAt": "2026-12-17T05:04:37Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/meta%402.0.0",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/llamaindex@3.0.200",
-          "name": "@ai-sdk/llamaindex@3.0.200",
-          "body": "### Patch Changes\n\n- ai@7.1.10",
-          "publishedAt": "2026-12-17T05:00:52Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/llamaindex%403.0.200",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/llamaindex@2.0.349",
-          "name": "@ai-sdk/llamaindex@2.0.349",
-          "body": "### Patch Changes\n\n- ai@6.0.349",
-          "publishedAt": "2026-12-17T05:04:40Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/llamaindex%402.0.349",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/langchain@3.0.201",
-          "name": "@ai-sdk/langchain@3.0.201",
-          "body": "### Patch Changes\n\n- ai@7.1.10",
-          "publishedAt": "2026-12-17T05:00:49Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/langchain%403.0.201",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/langchain@2.0.357",
-          "name": "@ai-sdk/langchain@2.0.357",
-          "body": "### Patch Changes\n\n- ai@6.0.349",
-          "publishedAt": "2026-12-17T05:04:34Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/langchain%402.0.357",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness@2.0.2",
-          "name": "@ai-sdk/harness@2.0.2",
-          "body": "### Patch Changes\n\n- a31efcf: fix(harness): bound local stream tap replay buffer\n- 35f1d45: fix(harness): reduce World RPCs and add in-process stream tap for local drives\n- e531299: Update `@vercel/oidc` to 6.0.3 so Gateway and Harness can refresh local project tokens through the Vercel CLI with a DPoP login.\n  - ai@7.1.10",
-          "publishedAt": "2026-12-17T05:00:10Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness%402.0.2",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-pi@2.0.2",
-          "name": "@ai-sdk/harness-pi@2.0.2",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:46Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-pi%402.0.2",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-opencode@2.0.2",
-          "name": "@ai-sdk/harness-opencode@2.0.2",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:43Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.2",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-grok-build@1.0.153",
-          "name": "@ai-sdk/harness-grok-build@1.0.153",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2\n  - @ai-sdk/harness-acp@1.0.154",
-          "publishedAt": "2026-12-17T05:00:40Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-grok-build%401.0.153",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-github-copilot@1.0.111",
-          "name": "@ai-sdk/harness-github-copilot@1.0.111",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2\n  - @ai-sdk/harness-acp@1.0.154",
-          "publishedAt": "2026-12-17T05:00:37Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-github-copilot%401.0.111",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-fx@2.0.2",
-          "name": "@ai-sdk/harness-fx@2.0.2",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:34Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-fx%402.0.2",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-deepagents@1.0.214",
-          "name": "@ai-sdk/harness-deepagents@1.0.214",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:31Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-deepagents%401.0.214",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-cursor@1.0.129",
-          "name": "@ai-sdk/harness-cursor@1.0.129",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2\n  - @ai-sdk/harness-acp@1.0.154",
-          "publishedAt": "2026-12-17T05:00:28Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cursor%401.0.129",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-codex@2.0.2",
-          "name": "@ai-sdk/harness-codex@2.0.2",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:25Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-codex%402.0.2",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-cline@1.0.142",
-          "name": "@ai-sdk/harness-cline@1.0.142",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:22Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cline%401.0.142",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-claude-code@2.0.2",
-          "name": "@ai-sdk/harness-claude-code@2.0.2",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:19Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-claude-code%402.0.2",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-ai-sdk@1.0.2",
-          "name": "@ai-sdk/harness-ai-sdk@1.0.2",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2\n  - ai@7.1.10\n  - @ai-sdk/tool-bash@2.0.10",
-          "publishedAt": "2026-12-17T05:00:16Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-ai-sdk%401.0.2",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-acp@1.0.154",
-          "name": "@ai-sdk/harness-acp@1.0.154",
-          "body": "### Patch Changes\n\n- Updated dependencies [a31efcf]\n- Updated dependencies [35f1d45]\n- Updated dependencies [e531299]\n  - @ai-sdk/harness@2.0.2",
-          "publishedAt": "2026-12-17T05:00:13Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-acp%401.0.154",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/google-vertex@5.0.166",
-          "name": "@ai-sdk/google-vertex@5.0.166",
-          "body": "### Patch Changes\n\n- Updated dependencies [799c600]\n  - @ai-sdk/anthropic@4.0.123",
-          "publishedAt": "2026-12-17T05:00:07Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/google-vertex%405.0.166",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/gateway@4.0.172",
-          "name": "@ai-sdk/gateway@4.0.172",
-          "body": "### Patch Changes\n\n- a4d3a8c: feat(provider/typesafe-ai,gateway): add Jev 1.16.0 to the TypeSafe AI and AI Gateway decision model catalogs\n- 799c600: fix(provider/anthropic,gateway): redact Anthropic MCP server authorization tokens in telemetry copies of request and batch bodies\n- e531299: Update `@vercel/oidc` to 6.0.3 so Gateway and Harness can refresh local project tokens through the Vercel CLI with a DPoP login.",
-          "publishedAt": "2026-12-17T05:00:04Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/gateway%404.0.172",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/gateway@3.0.254",
-          "name": "@ai-sdk/gateway@3.0.254",
-          "body": "### Patch Changes\n\n- d54e919: Backport: chore(provider/gateway): update gateway model settings files",
-          "publishedAt": "2026-12-17T05:04:31Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/gateway%403.0.254",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/devtools@1.0.104",
-          "name": "@ai-sdk/devtools@1.0.104",
-          "body": "### Patch Changes\n\n- ai@7.1.10",
-          "publishedAt": "2026-12-17T05:00:01Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/devtools%401.0.104",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/code-mode@2.0.10",
-          "name": "@ai-sdk/code-mode@2.0.10",
-          "body": "### Patch Changes\n\n- ai@7.1.10",
-          "publishedAt": "2026-12-17T04:59:58Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/code-mode%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/azure@4.0.146",
-          "name": "@ai-sdk/azure@4.0.146",
-          "body": "### Patch Changes\n\n- 16e035b: fix(azure): route mai-transcribe-2.5 to the Azure Speech API\n- Updated dependencies [9d97319]\n  - @ai-sdk/openai@4.0.138",
-          "publishedAt": "2026-12-17T04:59:55Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/azure%404.0.146",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/azure@3.0.162",
-          "name": "@ai-sdk/azure@3.0.162",
-          "body": "### Patch Changes\n\n- 902835a: fix(azure): route mai-transcribe-2.5 to the Azure Speech API",
-          "publishedAt": "2026-12-17T05:04:25Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/azure%403.0.162",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/anthropic@4.0.123",
-          "name": "@ai-sdk/anthropic@4.0.123",
-          "body": "### Patch Changes\n\n- 799c600: fix(provider/anthropic,gateway): redact Anthropic MCP server authorization tokens in telemetry copies of request and batch bodies",
-          "publishedAt": "2026-12-17T04:59:49Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/anthropic%404.0.123",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/anthropic-aws@2.0.116",
-          "name": "@ai-sdk/anthropic-aws@2.0.116",
-          "body": "### Patch Changes\n\n- Updated dependencies [799c600]\n  - @ai-sdk/anthropic@4.0.123",
-          "publishedAt": "2026-12-17T04:59:52Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/anthropic-aws%402.0.116",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/angular@3.0.200",
-          "name": "@ai-sdk/angular@3.0.200",
-          "body": "### Patch Changes\n\n- ai@7.1.10",
-          "publishedAt": "2026-12-17T04:59:46Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/angular%403.0.200",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/angular@2.0.350",
-          "name": "@ai-sdk/angular@2.0.350",
-          "body": "### Patch Changes\n\n- ai@6.0.349",
-          "publishedAt": "2026-12-17T05:04:28Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/angular%402.0.350",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/amazon-bedrock@5.0.165",
-          "name": "@ai-sdk/amazon-bedrock@5.0.165",
-          "body": "### Patch Changes\n\n- Updated dependencies [9d97319]\n- Updated dependencies [799c600]\n  - @ai-sdk/openai@4.0.138\n  - @ai-sdk/anthropic@4.0.123",
-          "publishedAt": "2026-12-17T04:59:43Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/amazon-bedrock%405.0.165",
-          "prerelease": false
-        },
-        {
-          "tag": "ai@7.1.9",
-          "name": "ai@7.1.9",
-          "body": "### Patch Changes\n\n- 105c6d3: fix(ai): preserve text citations in `streamText` `onLanguageModelCallEnd` content\n- Updated dependencies [8721c4e]\n- Updated dependencies [5af1545]\n  - @ai-sdk/gateway@4.0.171",
-          "publishedAt": "2026-12-16T20:20:22Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.9",
-          "prerelease": false
-        },
-        {
-          "tag": "ai@7.1.8",
-          "name": "ai@7.1.8",
-          "body": "### Patch Changes\n\n- 8f17ea9: Infer Gateway and upstream `providerOptions` from the selected Gateway model, including when you pass a language model ID directly as a string.\n- 96916f5: feat(ai): add lazy UTF-8 `text` getter to `GeneratedFile`\n- ea7d695: feat(provider,ai,gateway): add optional `mediaTypes` to `ImageModelV4Result`\n- 1a4307a: Fix quadratic memory usage in `streamText` with `Output.array()` by sharing array storage across replayed updates and copying each partial array only when read.\n- 05fc2d1: Infer the `providerOptions` type of `ToolLoopAgent` from its model, with the same autocomplete and type checking as `generateText` and `streamText`.\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94",
-          "publishedAt": "2026-12-16T15:58:17Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.8",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/zai@3.0.71",
-          "name": "@ai-sdk/zai@3.0.71",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - @ai-sdk/openai-compatible@3.0.107",
-          "publishedAt": "2026-12-16T16:02:44Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/zai%403.0.71",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/xai@5.0.65",
-          "name": "@ai-sdk/xai@5.0.65",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:02:41Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/xai%405.0.65",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/workflow@2.0.131",
-          "name": "@ai-sdk/workflow@2.0.131",
-          "body": "### Patch Changes\n\n- d3bb360: fix(workflow): count SSE parser stream errors toward `maxConsecutiveErrors`\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:22:04Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.131",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/workflow@2.0.130",
-          "name": "@ai-sdk/workflow@2.0.130",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [759022f]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:02:35Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.130",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/workflow-harness@1.0.213",
-          "name": "@ai-sdk/workflow-harness@1.0.213",
-          "body": "### Patch Changes\n\n- @ai-sdk/harness@2.0.1",
-          "publishedAt": "2026-12-16T20:22:07Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow-harness%401.0.213",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/workflow-harness@1.0.212",
-          "name": "@ai-sdk/workflow-harness@1.0.212",
-          "body": "### Patch Changes\n\n- 759022f: chore(workflow-harness): deprecate package in favor of `HarnessV2` and its `HarnessAgent` iteration being natively durable\n- Updated dependencies [759022f]\n  - @ai-sdk/harness@2.0.0",
-          "publishedAt": "2026-12-16T16:02:38Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow-harness%401.0.212",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/vue@4.0.199",
-          "name": "@ai-sdk/vue@4.0.199",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:22:01Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.199",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/vue@4.0.198",
-          "name": "@ai-sdk/vue@4.0.198",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [759022f]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider-utils@5.0.94\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:02:32Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.198",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/voyage@2.0.96",
-          "name": "@ai-sdk/voyage@2.0.96",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:02:29Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/voyage%402.0.96",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/valibot@3.0.94",
-          "name": "@ai-sdk/valibot@3.0.94",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94",
-          "publishedAt": "2026-12-16T16:02:26Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/valibot%403.0.94",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/typesafe-ai@3.0.53",
-          "name": "@ai-sdk/typesafe-ai@3.0.53",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:02:23Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/typesafe-ai%403.0.53",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/tui@1.0.200",
-          "name": "@ai-sdk/tui@1.0.200",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:58Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tui%401.0.200",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/tui@1.0.199",
-          "name": "@ai-sdk/tui@1.0.199",
-          "body": "### Patch Changes\n\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [05fc2d1]\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:02:20Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tui%401.0.199",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/topaz@3.0.41",
-          "name": "@ai-sdk/topaz@3.0.41",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:02:17Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/topaz%403.0.41",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/tool-web-fetch@2.0.9",
-          "name": "@ai-sdk/tool-web-fetch@2.0.9",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:55Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.9",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/tool-web-fetch@2.0.8",
-          "name": "@ai-sdk/tool-web-fetch@2.0.8",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [759022f]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider-utils@5.0.94\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:02:14Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.8",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/tool-bash@2.0.9",
-          "name": "@ai-sdk/tool-bash@2.0.9",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:52Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-bash%402.0.9",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/tool-bash@2.0.8",
-          "name": "@ai-sdk/tool-bash@2.0.8",
-          "body": "### Patch Changes\n\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [05fc2d1]\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:02:11Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-bash%402.0.8",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/togetherai@3.0.110",
-          "name": "@ai-sdk/togetherai@3.0.110",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - @ai-sdk/openai-compatible@3.0.107",
-          "publishedAt": "2026-12-16T16:02:08Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/togetherai%403.0.110",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/tencent@3.0.18",
-          "name": "@ai-sdk/tencent@3.0.18",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - @ai-sdk/openai-compatible@3.0.107",
-          "publishedAt": "2026-12-16T16:02:05Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tencent%403.0.18",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/svelte@5.0.199",
-          "name": "@ai-sdk/svelte@5.0.199",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:49Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.199",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/svelte@5.0.198",
-          "name": "@ai-sdk/svelte@5.0.198",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [759022f]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider-utils@5.0.94\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:02:02Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.198",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/subquadratic@3.0.9",
-          "name": "@ai-sdk/subquadratic@3.0.9",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - @ai-sdk/openai-compatible@3.0.107",
-          "publishedAt": "2026-12-16T16:01:59Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/subquadratic%403.0.9",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/scaledown@3.0.14",
-          "name": "@ai-sdk/scaledown@3.0.14",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:01:56Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/scaledown%403.0.14",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/sandbox-vercel@1.0.213",
-          "name": "@ai-sdk/sandbox-vercel@1.0.213",
-          "body": "### Patch Changes\n\n- @ai-sdk/harness@2.0.1",
-          "publishedAt": "2026-12-16T20:21:46Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.213",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/sandbox-vercel@1.0.212",
-          "name": "@ai-sdk/sandbox-vercel@1.0.212",
-          "body": "### Patch Changes\n\n- 759022f: fix(sandbox-vercel): stream `readFile()` incrementally with backpressure\n- Updated dependencies [759022f]\n- Updated dependencies [759022f]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/harness@2.0.0",
-          "publishedAt": "2026-12-16T16:01:53Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.212",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/sandbox-just-bash@1.0.213",
-          "name": "@ai-sdk/sandbox-just-bash@1.0.213",
-          "body": "### Patch Changes\n\n- @ai-sdk/harness@2.0.1",
-          "publishedAt": "2026-12-16T20:21:43Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-just-bash%401.0.213",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/sandbox-just-bash@1.0.212",
-          "name": "@ai-sdk/sandbox-just-bash@1.0.212",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [759022f]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/harness@2.0.0",
-          "publishedAt": "2026-12-16T16:01:50Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-just-bash%401.0.212",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/rsc@3.0.200",
-          "name": "@ai-sdk/rsc@3.0.200",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:40Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.200",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/rsc@3.0.199",
-          "name": "@ai-sdk/rsc@3.0.199",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [759022f]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:01:47Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.199",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/revai@3.0.94",
-          "name": "@ai-sdk/revai@3.0.94",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:01:44Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/revai%403.0.94",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/replicate@3.0.97",
-          "name": "@ai-sdk/replicate@3.0.97",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:01:41Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/replicate%403.0.97",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/react@4.0.205",
-          "name": "@ai-sdk/react@4.0.205",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:37Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.205",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/react@4.0.204",
-          "name": "@ai-sdk/react@4.0.204",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [759022f]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:01:38Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.204",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/quiverai@2.0.98",
-          "name": "@ai-sdk/quiverai@2.0.98",
-          "body": "### Patch Changes\n\n- 8721c4e: Add Arrow 2.5 and Arrow 2.5 Telos to QuiverAI and AI Gateway. Both models support language requests and the direct QuiverAI provider's SVG generation, vectorization, editing, and animation operations.\n\n  Report QuiverAI SVG images as `image/svg+xml` so `generateImage` no longer labels them as PNGs.",
-          "publishedAt": "2026-12-16T20:21:34Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/quiverai%402.0.98",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/quiverai@2.0.97",
-          "name": "@ai-sdk/quiverai@2.0.97",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - @ai-sdk/open-responses@2.0.101",
-          "publishedAt": "2026-12-16T16:01:35Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/quiverai%402.0.97",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/provider@4.0.42",
-          "name": "@ai-sdk/provider@4.0.42",
-          "body": "### Patch Changes\n\n- 759022f: feat(provider): add `SerializableValue` type and helpers as a broader variant of `JSONValue`\n- ea7d695: feat(provider,ai,gateway): add optional `mediaTypes` to `ImageModelV4Result`",
-          "publishedAt": "2026-12-16T16:01:29Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/provider%404.0.42",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/provider-utils@5.0.94",
-          "name": "@ai-sdk/provider-utils@5.0.94",
-          "body": "### Patch Changes\n\n- 759022f: feat(provider): add `SerializableValue` type and helpers as a broader variant of `JSONValue`\n- 759022f: feat(provider-utils): allow a tool to express whether it is replay-safe/idempotent via new `replay` property\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:01:32Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/provider-utils%405.0.94",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/prodia@2.0.97",
-          "name": "@ai-sdk/prodia@2.0.97",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:01:26Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/prodia%402.0.97",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/policy-opa@2.0.9",
-          "name": "@ai-sdk/policy-opa@2.0.9",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:31Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/policy-opa%402.0.9",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/policy-opa@2.0.8",
-          "name": "@ai-sdk/policy-opa@2.0.8",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [759022f]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:01:23Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/policy-opa%402.0.8",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/perplexity@5.0.49",
-          "name": "@ai-sdk/perplexity@5.0.49",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:01:20Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/perplexity%405.0.49",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/parallel@3.0.22",
-          "name": "@ai-sdk/parallel@3.0.22",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [ea7d695]\n- Updated dependencies [759022f]\n  - @ai-sdk/provider-utils@5.0.94\n  - @ai-sdk/provider@4.0.42",
-          "publishedAt": "2026-12-16T16:01:17Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/parallel%403.0.22",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/otel@1.0.200",
-          "name": "@ai-sdk/otel@1.0.200",
-          "body": "### Patch Changes\n\n- Updated dependencies [105c6d3]\n  - ai@7.1.9",
-          "publishedAt": "2026-12-16T20:21:28Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/otel%401.0.200",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/otel@1.0.199",
-          "name": "@ai-sdk/otel@1.0.199",
-          "body": "### Patch Changes\n\n- Updated dependencies [759022f]\n- Updated dependencies [8f17ea9]\n- Updated dependencies [96916f5]\n- Updated dependencies [ea7d695]\n- Updated dependencies [1a4307a]\n- Updated dependencies [05fc2d1]\n  - @ai-sdk/provider@4.0.42\n  - ai@7.1.8",
-          "publishedAt": "2026-12-16T16:01:14Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/otel%401.0.199",
+          "tag": "@ai-sdk/react@2.0.304",
+          "name": "@ai-sdk/react@2.0.304",
+          "body": "### Patch Changes\n\n- ai@5.0.301",
+          "publishedAt": "2026-12-17T18:23:33Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%402.0.304",
           "prerelease": false
         }
       ]
@@ -6768,9 +6768,25 @@
       "id": "google-adk",
       "name": "Google ADK",
       "repo": "google/adk-python",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
-      "capped": false,
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
+      "capped": true,
       "releases": [
+        {
+          "tag": "v1.40.0",
+          "name": "v1.40.0",
+          "body": "## [1.40.0](https://github.com/google/adk-python/compare/v1.39.1...v1.40.0) (2026-12-18)\n\n### Security Hardening\n\n* **agents:** block `yaml` / `ruamel` deserialization entry points, internal ADK toggles, core dependency execution gadgets, and private built-in tool names in YAML agent configs ([#8745](https://github.com/google/adk-python/issues/8745))\n* **cli:** validate `app_name` and Dockerfile ENV/literal values against newlines and render Dockerfile `RUN` / `CMD` instructions in exec form ([#8745](https://github.com/google/adk-python/issues/8745))\n* **deps:** require `authlib>=1.9.1,<2` and raise `opentelemetry-api` / `opentelemetry-sdk` ceiling to `<=1.45.2` (with OpenTelemetry 1.45 compatibility for `telemetry/setup.py` and `CloudLoggingExporter`) ([#8745](https://github.com/google/adk-python/issues/8745))\n* **models:** keep proxied LiteLLM file uploads inside the configured proxy endpoint and fail closed when the proxy endpoint is unknown ([#8745](https://github.com/google/adk-python/issues/8745))\n* **sessions:** restrict legacy v0 `events.actions` unpickling to an explicit allowlist of ADK, Pydantic, and stdlib data types ([#8745](https://github.com/google/adk-python/issues/8745))\n* **tools:** add SSRF protection (host/IP validation, IP pinning, redirect blocking, and `allow_private_network_access` opt-in) to `RestApiTool`, `OpenAPIToolset`, `APIHubToolset`, `ApplicationIntegrationToolset`, `load_web_page`, and `ComputerUseToolset` ([#8745](https://github.com/google/adk-python/issues/8745))\n* **tools:** add BigQuery SQL injection guards (including `detect_anomalies` `target_data` subquery validation) and enforce BigQuery `WriteMode.PROTECTED` confinement to the session anonymous dataset ([#8745](https://github.com/google/adk-python/issues/8745))\n* **tools:** validate Spanner `database_id` against the Spanner grammar before `CREATE DATABASE` and match `ExecuteBashTool` allowlists on whole shell tokens ([#8745](https://github.com/google/adk-python/issues/8745))",
+          "publishedAt": "2026-12-18T01:52:40Z",
+          "htmlUrl": "https://github.com/google/adk-python/releases/tag/v1.40.0",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.17.1",
+          "name": "v2.17.1",
+          "body": "## [2.17.1](https://github.com/google/adk-python/compare/v2.17.0...v2.17.1) (2026-12-17)\n\n### Highlights\n\nThis release improves model observability and compatibility by propagating session IDs to LiteLLM proxies and expanding support for unversioned Gemini model names.\n\n* **Models**: Track session context downstream by automatically forwarding ADK session IDs to LiteLLM proxies. ([012496b](https://github.com/google/adk-python/commit/012496b0208d135275a7fa647fd5870446acd1e4))\n* **Models**: Use unversioned Gemini model names directly without encountering model resolution issues. ([8921b94](https://github.com/google/adk-python/commit/8921b94f3379ceb381d886298c5d42042a4172f2))",
+          "publishedAt": "2026-12-17T23:22:02Z",
+          "htmlUrl": "https://github.com/google/adk-python/releases/tag/v2.17.1",
+          "prerelease": false
+        },
         {
           "tag": "v2.17.0",
           "name": "v2.17.0",
@@ -7561,9 +7577,17 @@
       "id": "claude-code",
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "v2.1.352",
+          "name": "v2.1.352",
+          "body": "## What's changed\n\n- Added `/code-review --stack` to review a branch and those it is stacked on in one run, with findings grouped by branch. With `--comment`, each finding goes to its own branch's pull request\n- Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)`\n- Added `pluginRedirects` managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and non-secret options\n- Added tabs to `/diff` for your session's repositories, such as one added with `/add-dir`, and `/diff` support for sessions started in a folder that holds several repositories\n- Added `sandbox.network.allowLocalPorts` to let sandboxed commands on macOS connect to specific localhost ports\n- Added fast mode (`/fast`) on Claude Models on Google Cloud (Anthropic managed), except in Claude Desktop, for Opus 5.5 and the newest Fable; it falls back to standard speed if refused\n- Added `OTEL_LOG_TOOL_NAMES` to log MCP, skill and plugin names, without tool inputs, in OpenTelemetry's tool, `skill_activated` and `plugin_loaded` events\n- Added Rust to the `/claude-api` skill: in Rust projects, Claude now uses the Anthropic SDK for Rust instead of suggesting cURL\n- Added a warning at startup when `CLAUDE_CONFIG_DIR` starts with `~`: it isn't expanded, so each project gets its own config folder\n- Added warnings to `/doctor` and `claude doctor` when macOS's file-watching service uses too much memory or your shell is slow to start even without its startup files",
+          "publishedAt": "2026-12-17T18:35:15Z",
+          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+          "prerelease": false
+        },
         {
           "tag": "v2.1.351",
           "name": "v2.1.351",
@@ -8355,14 +8379,6 @@
           "publishedAt": "2026-08-13T23:29:59Z",
           "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.232",
           "prerelease": false
-        },
-        {
-          "tag": "v2.1.231",
-          "name": "v2.1.231",
-          "body": "## What's changed\n\n- Fixed MCP OAuth sign-in failing with a redirect URI mismatch for servers that use a pre-registered OAuth client, such as Slack",
-          "publishedAt": "2026-08-13T08:38:50Z",
-          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.231",
-          "prerelease": false
         }
       ]
     },
@@ -8370,9 +8386,49 @@
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "rust-v0.180.0-alpha.5",
+          "name": "0.180.0-alpha.5",
+          "body": "Release 0.180.0-alpha.5",
+          "publishedAt": "2026-12-18T04:19:12Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.4",
+          "name": "0.180.0-alpha.4",
+          "body": "Release 0.180.0-alpha.4",
+          "publishedAt": "2026-12-18T04:07:15Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.179.0",
+          "name": "0.179.0",
+          "body": "## New Features\n\n- Press `Ctrl+X` then `o` to hide both sidebars and focus on the conversation without losing your draft. (#68006)\n- Use Vim-style motions to copy transcript text and press `Enter` to open links in select mode. (#67780, #67667)\n- Pin Cloud tasks in the agents overview, with device-local pins available when shared sections are unavailable. (#68016, #68029)\n- Open files and reveal them in your desktop file manager from the TUI sidebar on macOS and Linux. (#68082, #68294)\n- Expand individual commands within grouped transcript entries. (#68270)\n- Autocomplete MCP server names when using `/mcp login`. (#67641)\n\n## Bug Fixes\n\n- Require separate approval when retrying a sandboxed command without sandbox restrictions. (#67933)",
+          "publishedAt": "2026-12-17T22:51:58Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "prerelease": false
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.3",
+          "name": "0.180.0-alpha.3",
+          "body": "Release 0.180.0-alpha.3",
+          "publishedAt": "2026-12-17T21:39:44Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.179.0-alpha.5.2",
+          "name": "0.179.0-alpha.5.2",
+          "body": "Release 0.179.0-alpha.5.2",
+          "publishedAt": "2026-12-17T19:41:19Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5.2",
+          "prerelease": true
+        },
         {
           "tag": "rust-v0.179.0-alpha.5.1",
           "name": "0.179.0-alpha.5.1",
@@ -9132,46 +9188,6 @@
           "publishedAt": "2026-12-02T16:46:45Z",
           "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.9",
           "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.8",
-          "name": "0.175.0-alpha.8",
-          "body": "Release 0.175.0-alpha.8",
-          "publishedAt": "2026-12-02T15:15:20Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.8",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.7",
-          "name": "0.175.0-alpha.7",
-          "body": "Release 0.175.0-alpha.7",
-          "publishedAt": "2026-12-02T13:45:49Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.7",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.6",
-          "name": "0.175.0-alpha.6",
-          "body": "Release 0.175.0-alpha.6",
-          "publishedAt": "2026-12-02T12:28:27Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.6",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.5",
-          "name": "0.175.0-alpha.5",
-          "body": "Release 0.175.0-alpha.5",
-          "publishedAt": "2026-12-02T11:47:00Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.5",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.4",
-          "name": "0.175.0-alpha.4",
-          "body": "Release 0.175.0-alpha.4",
-          "publishedAt": "2026-12-02T10:24:39Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.4",
-          "prerelease": true
         }
       ]
     },
@@ -9179,9 +9195,17 @@
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "repo": "google-gemini/gemini-cli",
-      "retrievedAt": "2026-12-17T13:01:54.111533Z",
+      "retrievedAt": "2026-12-18T12:43:58.674759Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "v0.76.0-nightly.20261218.gd2cc59adf",
+          "name": "Release v0.76.0-nightly.20261218.gd2cc59adf",
+          "body": "## What's Changed\n* fix(core): fail fast on MCP discovery error and separate discovery timeout by @urielefrenvirtusa in https://github.com/google-gemini/gemini-cli/pull/30835\n* fix(core): enforce tool output byte cap on JSON-escaped UTF-8 length by @ssabat94 in https://github.com/google-gemini/gemini-cli/pull/30893\n* fix(core): honor settings.json overrides for Browser Agent by @duvanka-prasad in https://github.com/google-gemini/gemini-cli/pull/30894\n* fix(cli): handle registry ports when deriving sandbox container names by @luisfelipe-alt in https://github.com/google-gemini/gemini-cli/pull/30909\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.76.0-nightly.20261217.g34a994f4e...v0.76.0-nightly.20261218.gd2cc59adf",
+          "publishedAt": "2026-12-18T01:11:33Z",
+          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf",
+          "prerelease": true
+        },
         {
           "tag": "v0.76.0-nightly.20261217.g34a994f4e",
           "name": "Release v0.76.0-nightly.20261217.g34a994f4e",
@@ -9189,6 +9213,22 @@
           "publishedAt": "2026-12-17T01:16:32Z",
           "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261217.g34a994f4e",
           "prerelease": true
+        },
+        {
+          "tag": "v0.75.0-preview.1",
+          "name": "Release v0.75.0-preview.1",
+          "body": "## What's Changed\n* fix(patch): cherry-pick 34a994f to release/v0.75.0-preview.0-pr-30864 to patch version v0.75.0-preview.0 and create version 0.75.0-preview.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30907\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.75.0-preview.0...v0.75.0-preview.1",
+          "publishedAt": "2026-12-17T20:53:56Z",
+          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.1",
+          "prerelease": true
+        },
+        {
+          "tag": "v0.74.1",
+          "name": "Release v0.74.1",
+          "body": "## What's Changed\n* fix(patch): cherry-pick 34a994f to release/v0.74.0-pr-30864 to patch version v0.74.0 and create version 0.74.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30908\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.74.0...v0.74.1",
+          "publishedAt": "2026-12-17T20:49:21Z",
+          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1",
+          "prerelease": false
         },
         {
           "tag": "v0.76.0-nightly.20261216.g92fd5619b",
@@ -9956,30 +9996,6 @@
           "body": "## What's Changed\n* chore/release: bump version to 0.62.0-nightly.20260918.g9450ade79 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29383\n* fix(core): synchronize ConPTY process exit lifecycle and harden PTY output finalization by @jvargassanchez-dot in https://github.com/google-gemini/gemini-cli/pull/29379\n* fix(cli): suppress uncaught AbortError logs during request cancellation by @urielefrenvirtusa in https://github.com/google-gemini/gemini-cli/pull/29343\n* fix(core,cli): improve terminal buffer memory management and format Windows diagnostic paths by @jesussamuel-byte in https://github.com/google-gemini/gemini-cli/pull/29380\n* fix(vscode-ide-companion): preserve terminal focus when closing diff tabs by @amelidev in https://github.com/google-gemini/gemini-cli/pull/29378\n* fix(core): update auth error documentation link to valid anchor and add fallback (#26140) by @villahernandez-coder in https://github.com/google-gemini/gemini-cli/pull/29377\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.62.0-nightly.20260918.g9450ade79...v0.62.0-nightly.20260919.gcfbcaa8df",
           "publishedAt": "2026-09-19T01:25:15Z",
           "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.62.0-nightly.20260919.gcfbcaa8df",
-          "prerelease": true
-        },
-        {
-          "tag": "v0.62.0-nightly.20260918.g9450ade79",
-          "name": "Release v0.62.0-nightly.20260918.g9450ade79",
-          "body": "## What's Changed\n* fix(core): retain oauth refresh token on refresh and make credential deletion idempotent by @villahernandez-coder in https://github.com/google-gemini/gemini-cli/pull/29339\n* fix(ui): guard against negative layout dimensions in border rendering by @diegogodinezr in https://github.com/google-gemini/gemini-cli/pull/29347\n* test(integration): deflake run_shell_command and file-system-interactive tests by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/29185\n* fix(core): improve PTY file descriptor cleanup and execution lifecycle management by @jesussamuel-byte in https://github.com/google-gemini/gemini-cli/pull/29340\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.62.0-nightly.20260917.g6a466a7e2...v0.62.0-nightly.20260918.g9450ade79",
-          "publishedAt": "2026-09-18T01:23:37Z",
-          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.62.0-nightly.20260918.g9450ade79",
-          "prerelease": true
-        },
-        {
-          "tag": "v0.62.0-nightly.20260917.g6a466a7e2",
-          "name": "Release v0.62.0-nightly.20260917.g6a466a7e2",
-          "body": "**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.62.0-nightly.20260916.g6a466a7e2...v0.62.0-nightly.20260917.g6a466a7e2",
-          "publishedAt": "2026-09-17T01:25:44Z",
-          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.62.0-nightly.20260917.g6a466a7e2",
-          "prerelease": true
-        },
-        {
-          "tag": "v0.62.0-nightly.20260916.g6a466a7e2",
-          "name": "Release v0.62.0-nightly.20260916.g6a466a7e2",
-          "body": "## What's Changed\n* fix(core): ensure AgentLoopContext properties are preserved across object spread by @diegogodinezr in https://github.com/google-gemini/gemini-cli/pull/29335\n* fix(a2a-server): add early return on unsupported store in tasks metadata endpoint by @jesussamuel-byte in https://github.com/google-gemini/gemini-cli/pull/29334\n* Changelog for v0.61.0-preview.0 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29344\n* Changelog for v0.60.0 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29345\n* fix(core,acp): format MCP tool call titles as structured signatures and segregate explanations by @jvargassanchez-dot in https://github.com/google-gemini/gemini-cli/pull/29341\n* chore(release): bump version to 0.62.0-nightly.20260915.gae28844fb by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/29346\n\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.61.0-nightly.20260915.g9c1b0a610...v0.62.0-nightly.20260916.g6a466a7e2",
-          "publishedAt": "2026-09-16T01:28:53Z",
-          "htmlUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.62.0-nightly.20260916.g6a466a7e2",
           "prerelease": true
         }
       ]
