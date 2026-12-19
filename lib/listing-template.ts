@@ -9,13 +9,11 @@ import {
   bestFitSummary,
   conciseText,
   firstSentence,
-  LISTING_COMPARE_PEER_LIMIT,
   listingAlternatives,
   listingIsSubstantial,
   type ListingAlternative,
   type ProfileSection,
 } from "@/lib/listing-scan";
-import { comparePath } from "@/lib/listing-compare-path";
 import {
   inferPlatforms,
   platformsLabel,
@@ -57,8 +55,6 @@ export type ListingTemplate = {
   substantial: boolean;
   metaDescription: string;
   pageTitle: string;
-  compareLead: string | null;
-  compareLinks: { href: string; label: string }[];
   platforms: ListingPlatform[];
   docsUrl: string | null;
   longTailLines: string[];
@@ -363,8 +359,7 @@ export function buildListingTemplate(
 ): ListingTemplate {
   const supplement = listingSupplement(listing.slug);
   const categoryLabel = categoryTitle(listing.category);
-  // More peers for the alternatives list; compare URLs stay capped at LISTING_COMPARE_PEER_LIMIT.
-  const alternatives = listingAlternatives(listing, all, Math.max(4, LISTING_COMPARE_PEER_LIMIT));
+  const alternatives = listingAlternatives(listing, all, 4);
   const substantial = listingIsSubstantial(listing);
   const verifiedOn = supplement?.checkedOn ?? listing.lastVerified;
   const submittedLabel = formatDate(listing.lastVerified);
@@ -385,16 +380,6 @@ export function buildListingTemplate(
   ];
   const platforms = inferPlatforms(listing);
   const pageTitle = conciseText(`${listing.name}: what it is, pricing, and alternatives`, 60);
-  const compareLinks = alternatives.slice(0, LISTING_COMPARE_PEER_LIMIT).map((item) => ({
-    href: comparePath(listing.slug, item.listing.slug),
-    label: `${listing.name} vs ${item.listing.name}`,
-  }));
-  const compareLead = compareLinks.length
-    ? `${listing.name} vs ${alternatives
-        .slice(0, LISTING_COMPARE_PEER_LIMIT)
-        .map((item) => item.listing.name)
-        .join(", ")} — same-category or overlapping-use listings on this directory, not a paid rank.`
-    : null;
 
   return {
     name: listing.name,
@@ -440,8 +425,6 @@ export function buildListingTemplate(
       158,
     ),
     pageTitle,
-    compareLead,
-    compareLinks,
     platforms,
     docsUrl: listing.docsUrl?.trim() || null,
     longTailLines,

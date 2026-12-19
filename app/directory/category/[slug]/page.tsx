@@ -122,23 +122,6 @@ export default async function DirectoryCategoryPage({
           />
         ) : null}
 
-        {hub.compareLinks.length ? (
-          <section className="mt-8 max-w-2xl" aria-labelledby="compares-heading">
-            <h2 id="compares-heading" className="font-semibold tracking-tight text-2xl">
-              {hub.comparesHeading}
-            </h2>
-            <ul className="mt-3 grid gap-2 text-sm">
-              {hub.compareLinks.map((link) => (
-                <li key={link.href}>
-                  <Link className="text-[var(--link)] underline" href={link.href}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
         {relatedUseCases.length ? (
           <section className="mt-8 max-w-2xl" aria-labelledby="use-case-heading">
             <h2 id="use-case-heading" className="font-semibold tracking-tight text-2xl">

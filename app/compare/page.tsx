@@ -21,7 +21,7 @@ export default async function CompareHubPage() {
       <PageHeader
         kicker="Compare"
         title="Compare AI agents and tools"
-        summary="Side-by-side write-ups. A page appears here when it is published from the desk. Pair pages for directory listings live under /directory/compare."
+        summary="Side-by-side write-ups. A page appears here when it is published from the desk."
       />
       <div className="mx-auto max-w-6xl px-4 pb-20">
         {cards.length === 0 ? (

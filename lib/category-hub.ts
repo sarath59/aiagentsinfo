@@ -6,8 +6,6 @@ import {
   pricingTitle,
   type DirectoryCategory,
 } from "@/lib/directory-meta";
-import { comparePath } from "@/lib/listing-compare-path";
-import { listingAlternatives, listingIsSubstantial } from "@/lib/listing-scan";
 import { formatDate } from "@/lib/utils";
 
 /** Categories below this count stay as a short summary + grid (no hub essay). */
@@ -20,8 +18,6 @@ export type CategoryHubModel = {
   howToChoose: string[];
   mixHeading: string;
   mixLines: string[];
-  comparesHeading: string;
-  compareLinks: { href: string; label: string }[];
   listingCount: number;
   newestVerified: string | null;
 };
@@ -35,7 +31,7 @@ const HOW_TO_CHOOSE: Partial<Record<DirectoryCategory, string[]>> = {
   "image-video": [
     "Separate still-image jobs from motion jobs; some rows are stronger on one side.",
     "Look at platform flags (web, API) when you need automation rather than a browser-only studio.",
-    "Use the compare links for same-category pairs before treating any row as a default pick.",
+    "Open two listings side by side before treating any row as a default pick.",
   ],
   voice: [
     "Split text-to-speech, voice agents, and outbound calling — they are different products on this directory.",
@@ -75,7 +71,7 @@ const HOW_TO_CHOOSE: Partial<Record<DirectoryCategory, string[]>> = {
   "social-media": [
     "Separate scheduling, generation, and reply/engagement agents.",
     "Check platform coverage implied by features (short video vs text posts).",
-    "Use same-category compare pages when two schedulers look interchangeable.",
+    "Open both listings when two schedulers look interchangeable.",
   ],
   productivity: [
     "Name the job (docs, slides, research notes) before comparing general assistants.",
@@ -104,7 +100,7 @@ function defaultHowToChoose(category: DirectoryCategory): string[] {
   return [
     `Start from the job you need inside ${label}, not from brand familiarity.`,
     "Compare pricing models and starting price on file, then confirm on the vendor site.",
-    "Use same-category compare pages when two listings look interchangeable.",
+    "Open both listings when two tools look interchangeable.",
   ];
 }
 
@@ -120,23 +116,6 @@ function pricingMix(listings: DirectoryListing[]) {
     .map(([slug, count]) => `${pricingTitle(slug)}: ${count}`);
 }
 
-function sampleCompareLinks(listings: DirectoryListing[], limit = 4) {
-  const substantial = listings.filter((item) => listingIsSubstantial(item));
-  const pairs = new Map<string, { href: string; label: string }>();
-  for (const listing of substantial) {
-    for (const alt of listingAlternatives(listing, substantial, 2)) {
-      const href = comparePath(listing.slug, alt.listing.slug);
-      if (pairs.has(href)) continue;
-      pairs.set(href, {
-        href,
-        label: `${listing.name} vs ${alt.listing.name}`,
-      });
-      if (pairs.size >= limit) return [...pairs.values()];
-    }
-  }
-  return [...pairs.values()];
-}
-
 export function buildCategoryHub(
   categorySlug: string,
   listings: DirectoryListing[],
@@ -150,7 +129,6 @@ export function buildCategoryHub(
     .sort()
     .at(-1);
   const mixLines = pricingMix(listings);
-  const compareLinks = rich ? sampleCompareLinks(listings) : [];
 
   return {
     rich,
@@ -165,8 +143,6 @@ export function buildCategoryHub(
       ...(mixLines.length ? [`Pricing models counted across listings: ${mixLines.join("; ")}.`] : []),
       newest ? `Newest last-verified date on file: ${formatDate(newest)}.` : "",
     ].filter(Boolean),
-    comparesHeading: `Sample ${categoryPageTitle(categorySlug).toLowerCase()} comparisons`,
-    compareLinks,
     listingCount: listings.length,
     newestVerified: newest ?? null,
   };

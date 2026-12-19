@@ -61,7 +61,7 @@ export async function fileBasedContentExists(type: PostType, slug: string): Prom
     case "report":
       return DEDICATED_REPORT_SLUGS.has(slug);
     case "compare":
-      // File-based /compare pages do not exist yet; /directory/compare is a different route.
+      // Desk /compare pages are CMS posts; this check is only for file-backed slugs.
       return false;
   }
 }

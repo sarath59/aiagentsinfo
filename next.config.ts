@@ -62,6 +62,16 @@ const nextConfig: NextConfig = {
         statusCode: 308,
       },
       {
+        source: "/directory/compare",
+        destination: "/directory",
+        statusCode: 308,
+      },
+      {
+        source: "/directory/compare/:slug*",
+        destination: "/directory",
+        statusCode: 308,
+      },
+      {
         source: "/trackers/github-stars",
         destination: "/trackers/stars",
         statusCode: 301,

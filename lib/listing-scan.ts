@@ -81,7 +81,7 @@ export function bestFitSummary(listing: DirectoryListing) {
 /** Minimum overlap for a cross-category peer; same-category always qualifies. */
 const MIN_CROSS_CATEGORY_SCORE = 2;
 
-/** Default compare / alternatives cap per listing (quality-gated pSEO). */
+/** Default alternatives cap per listing. */
 export const LISTING_COMPARE_PEER_LIMIT = 2;
 
 export function listingPeerOverlap(a: DirectoryListing, b: DirectoryListing) {

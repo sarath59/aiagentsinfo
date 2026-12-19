@@ -173,20 +173,6 @@ export async function ListingProfile({
         <p className="mt-3 text-[var(--muted)] leading-relaxed">
           <InlineCompanyText text={template.definition} />
         </p>
-        {template.compareLead ? (
-          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{template.compareLead}</p>
-        ) : null}
-        {template.compareLinks.length ? (
-          <ul className="mt-3 grid gap-2 text-sm">
-            {template.compareLinks.map((link) => (
-              <li key={link.href}>
-                <Link className="text-[var(--link)] underline" href={link.href}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
         {template.docsUrl ? (
           <p className="mt-3 text-sm">
             Docs:{" "}
@@ -317,32 +303,23 @@ export async function ListingProfile({
             {template.categoryLabel.toLowerCase()} tools like {listing.name}.
           </p>
           <ul className="mt-4 grid gap-3">
-            {template.alternatives.map((item) => {
-              const compareHref =
-                template.compareLinks.find((link) => link.href.includes(item.listing.slug))?.href ||
-                `/directory/${item.listing.slug}`;
-              return (
-                <li key={item.listing.slug} className="rounded-2xl border border-[var(--stroke)] bg-white px-3 py-3">
-                  <ListingRow listing={item.listing} />
-                  <p className="mt-1 px-1 text-sm leading-relaxed text-[var(--muted)]">{item.reason}</p>
-                  <p className="mt-1 px-1 text-sm leading-relaxed text-[var(--muted)]">
-                    Fit on file: {item.fitLine}
-                  </p>
-                  <p className="mt-1 px-1 text-sm leading-relaxed text-[var(--muted)]">
-                    Pricing on file: {item.pricingLine}
-                  </p>
-                  <p className="mt-2 px-1 text-sm">
-                    <Link className="text-[var(--link)] underline" href={compareHref}>
-                      {listing.name} vs {item.listing.name}
-                    </Link>
-                    {" · "}
-                    <Link className="text-[var(--link)] underline" href={`/directory/${item.listing.slug}`}>
-                      Full {item.listing.name} listing
-                    </Link>
-                  </p>
-                </li>
-              );
-            })}
+            {template.alternatives.map((item) => (
+              <li key={item.listing.slug} className="rounded-2xl border border-[var(--stroke)] bg-white px-3 py-3">
+                <ListingRow listing={item.listing} />
+                <p className="mt-1 px-1 text-sm leading-relaxed text-[var(--muted)]">{item.reason}</p>
+                <p className="mt-1 px-1 text-sm leading-relaxed text-[var(--muted)]">
+                  Fit on file: {item.fitLine}
+                </p>
+                <p className="mt-1 px-1 text-sm leading-relaxed text-[var(--muted)]">
+                  Pricing on file: {item.pricingLine}
+                </p>
+                <p className="mt-2 px-1 text-sm">
+                  <Link className="text-[var(--link)] underline" href={`/directory/${item.listing.slug}`}>
+                    Full {item.listing.name} listing
+                  </Link>
+                </p>
+              </li>
+            ))}
           </ul>
         </section>
       ) : null}
