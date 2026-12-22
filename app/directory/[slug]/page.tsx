@@ -18,7 +18,6 @@ import { buildListingTemplate } from "@/lib/listing-template";
 import { listingSupplement } from "@/lib/listing-supplements";
 import {
   JsonLd,
-  breadcrumbJsonLd,
   defaultMetadata,
   faqPageJsonLd,
   softwareApplicationJsonLd,
@@ -116,15 +115,6 @@ export default async function DirectorySlugPage({ params }: { params: Promise<{ 
             dateModified: modified,
             datePublished: listing.communitySubmitted ? listing.lastVerified : undefined,
           }),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Directory", path: "/directory" },
-            {
-              name: categoryTitle(listing.category as DirectoryCategory),
-              path: `/directory/category/${listing.category}`,
-            },
-            { name: listing.name, path: `/directory/${listing.slug}` },
-          ]),
           ...(template.faqForJsonLd.length ? [faqPageJsonLd(template.faqForJsonLd)] : []),
           softwareApplicationJsonLd({
             name: listing.name,

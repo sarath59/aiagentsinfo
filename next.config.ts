@@ -19,9 +19,25 @@ const nextConfig: NextConfig = {
       { key: "Cache-Control", value: badgeCache },
       { key: "X-Content-Type-Options", value: "nosniff" },
     ];
+    // Hubs and /submit are prerendered and filter on the client, so query
+    // variants share one cached HTML. Keep those variants out of the index.
+    const filterParams: Record<string, string[]> = {
+      "/directory": ["q", "category", "pricing", "useCase", "audience", "tag"],
+      "/blog": ["category", "page"],
+      "/research": ["topic", "type"],
+      "/submit": ["claim", "need"],
+    };
+    const noindexVariants = Object.entries(filterParams).flatMap(([source, keys]) =>
+      keys.map((key) => ({
+        source,
+        has: [{ type: "query" as const, key }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
+    );
     return [
       { source: "/badge/:file.svg", headers },
       { source: "/badge/:slug/:variant.svg", headers },
+      ...noindexVariants,
     ];
   },
   async redirects() {
@@ -59,16 +75,6 @@ const nextConfig: NextConfig = {
       {
         source: "/newsletter/:path*",
         destination: "/",
-        statusCode: 308,
-      },
-      {
-        source: "/directory/compare",
-        destination: "/directory",
-        statusCode: 308,
-      },
-      {
-        source: "/directory/compare/:slug*",
-        destination: "/directory",
         statusCode: 308,
       },
       {

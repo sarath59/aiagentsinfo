@@ -13,11 +13,9 @@ import {
 import { getDirectoryListings } from "@/lib/directory";
 import { buildAllDirectoryBestPages } from "@/lib/directory-best";
 import {
-  breadcrumbJsonLd,
   defaultMetadata,
   itemListJsonLd,
   JsonLd,
-  organizationJsonLd,
   webPageJsonLd,
 } from "@/lib/seo";
 import { listIndexableStoredPosts, storedPostCardProps, storedPostPath } from "@/lib/stored-post-page";
@@ -57,7 +55,6 @@ export default async function BestIndexPage() {
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
           webPageJsonLd({
             title: COMPARISON_HUB.heading,
             description: COMPARISON_HUB.metaDescription,
@@ -65,10 +62,6 @@ export default async function BestIndexPage() {
             datePublished: COMPARISON_VERIFIED_ON,
             dateModified: COMPARISON_VERIFIED_ON,
           }),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: COMPARISON_HUB.title, path: COMPARISON_HUB.href },
-          ]),
           itemListJsonLd({
             name: COMPARISON_HUB.title,
             description: COMPARISON_HUB.summary,

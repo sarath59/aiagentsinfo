@@ -18,11 +18,9 @@ import {
   type ComparisonPage,
 } from "@/lib/comparisons";
 import {
-  breadcrumbJsonLd,
   faqPageJsonLd,
   itemListJsonLd,
   JsonLd,
-  organizationJsonLd,
   webPageJsonLd,
 } from "@/lib/seo";
 import { absoluteUrl, site } from "@/lib/site";
@@ -54,7 +52,6 @@ export async function ComparisonGuide({
     <>
       <JsonLd
         data={[
-          organizationJsonLd(),
           webPageJsonLd({
             title: page.heading,
             description: page.metaDescription,
@@ -62,11 +59,6 @@ export async function ComparisonGuide({
             datePublished: verifiedOn,
             dateModified: verifiedOn,
           }),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: COMPARISON_HUB.title, path: COMPARISON_HUB.href },
-            { name: page.title, path: page.path },
-          ]),
           faqPageJsonLd(page.faq),
           itemListJsonLd({
             name: page.title,

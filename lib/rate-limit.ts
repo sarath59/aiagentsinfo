@@ -5,6 +5,7 @@ const promptBuckets = new Map<string, Bucket>();
 const mcpBuckets = new Map<string, Bucket>();
 const robotsBuckets = new Map<string, Bucket>();
 const mcpConfigBuckets = new Map<string, Bucket>();
+const challengeBuckets = new Map<string, Bucket>();
 
 const SUBMIT_WINDOW_MS = 15 * 60 * 1000;
 const SUBMIT_MAX_HITS = 5;
@@ -53,8 +54,13 @@ export function takeMcpConfigLimit(key: string, now = Date.now()) {
   return takeBucket(mcpConfigBuckets, key, now, PROMPT_WINDOW_MS, 120);
 }
 
+export function takeChallengeLimit(key: string, now = Date.now()) {
+  return takeBucket(challengeBuckets, key, now, SUBMIT_WINDOW_MS, 20);
+}
+
 export function clearRateLimits() {
   submitBuckets.clear();
+  challengeBuckets.clear();
   promptBuckets.clear();
   mcpBuckets.clear();
   robotsBuckets.clear();
