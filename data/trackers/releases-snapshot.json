@@ -1,15 +1,23 @@
 {
-  "retrievedAt": "2026-12-22T13:59:31.290553Z",
-  "retrievedDay": "2026-12-22",
+  "retrievedAt": "2026-12-23T13:47:41.626138Z",
+  "retrievedDay": "2026-12-23",
   "source": "GitHub REST API https://api.github.com/repos/{owner}/{repo}/releases?per_page=100&page=1",
   "repos": [
     {
       "id": "langchain",
       "name": "LangChain",
       "repo": "langchain-ai/langchain",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "langchain-anthropic==1.9.3",
+          "name": "langchain-anthropic==1.9.3",
+          "body": "Changes since langchain-anthropic==1.9.2\n\nrelease(anthropic): 1.9.3 (#42594)\nfix(anthropic,langchain): parse structured output from the last text block (#42593)\nfeat(anthropic): support Claude Opus 5.6 and Sonnet 5.6 (#42592)",
+          "publishedAt": "2026-12-22T16:07:02Z",
+          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.3",
+          "prerelease": false
+        },
         {
           "tag": "langchain==1.7.1",
           "name": "langchain==1.7.1",
@@ -801,14 +809,6 @@
           "publishedAt": "2026-10-08T22:14:22Z",
           "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.4.4",
           "prerelease": false
-        },
-        {
-          "tag": "langchain-openai==1.7.0",
-          "name": "langchain-openai==1.7.0",
-          "body": "Changes since langchain-openai==1.6.7\n\nrelease(openai): 1.7.0 (#41154)\nfeat(openai): support decisions api (#41125)\nchore(deps): bump langgraph-sdk from 0.4.4 to 0.4.6 in /libs/partners/openai (#41096)\nchore(deps): bump langgraph-sdk from 0.4.2 to 0.4.4 in /libs/partners/openai (#41072)\nchore(deps): bump pyjwt from 2.15.0 to 2.15.1 in /libs/partners/openai (#40951)\nchore(deps): bump urllib3 from 2.7.0 to 2.8.0 in /libs/partners/openai (#40952)",
-          "publishedAt": "2026-10-08T16:07:53Z",
-          "htmlUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.7.0",
-          "prerelease": false
         }
       ]
     },
@@ -816,7 +816,7 @@
       "id": "autogen",
       "name": "AutoGen",
       "repo": "microsoft/autogen",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": false,
       "releases": [
         {
@@ -1609,7 +1609,7 @@
       "id": "crewai",
       "name": "CrewAI",
       "repo": "crewAIInc/crewAI",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
         {
@@ -2418,7 +2418,7 @@
       "id": "llama-index",
       "name": "LlamaIndex",
       "repo": "run-llama/llama_index",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
         {
@@ -3227,9 +3227,25 @@
       "id": "langgraph",
       "name": "LangGraph",
       "repo": "langchain-ai/langgraph",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "1.3.6",
+          "name": "langgraph==1.3.6",
+          "body": "Changes since 1.3.5\n\n* release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290)\n* feat(langgraph): let TranscriptChannel give each entry its search text (#10282)\n* fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel (#10221)",
+          "publishedAt": "2026-12-22T18:54:43Z",
+          "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
+          "prerelease": false
+        },
+        {
+          "tag": "checkpoint==4.4.2",
+          "name": "langgraph-checkpoint==4.4.2",
+          "body": "Changes since checkpoint==4.4.1\n\n* release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290)\n* feat(langgraph): let TranscriptChannel give each entry its search text (#10282)",
+          "publishedAt": "2026-12-22T18:40:04Z",
+          "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.2",
+          "prerelease": false
+        },
         {
           "tag": "1.3.5",
           "name": "langgraph==1.3.5",
@@ -4013,22 +4029,6 @@
           "publishedAt": "2026-05-12T00:28:31Z",
           "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.26",
           "prerelease": false
-        },
-        {
-          "tag": "checkpointsqlite==3.1.0",
-          "name": "langgraph-checkpoint-sqlite==3.1.0",
-          "body": "Changes since checkpointsqlite==3.1.0a1\n\n* release: bump alpha packages to official versions (#7775)\n* chore(deps): bump urllib3 from 2.6.3 to 2.7.0 in /libs/checkpoint-sqlite (#7760)\n* chore(deps): bump langchain-core from 1.2.28 to 1.3.3 in /libs/checkpoint-sqlite (#7751)\n* chore: remove keepset helper (#7745)\n* chore(langgraph): add guide/conformance for delta channel checkpointer (#7736)",
-          "publishedAt": "2026-05-12T03:35:09Z",
-          "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointsqlite%3D%3D3.1.0",
-          "prerelease": false
-        },
-        {
-          "tag": "checkpointpostgres==3.1.0",
-          "name": "langgraph-checkpoint-postgres==3.1.0",
-          "body": "Changes since checkpointpostgres==3.1.0a4\n\n* release: bump alpha packages to official versions (#7775)\n* chore(deps): bump urllib3 from 2.6.3 to 2.7.0 in /libs/checkpoint-postgres (#7761)\n* chore(deps): bump langchain-core from 1.3.2 to 1.3.3 in /libs/checkpoint-postgres (#7754)\n* fix(checkpoint-postgres): add column aliases to seed-blob branch of delta stage-2 UNION ALL (#7728)",
-          "publishedAt": "2026-05-12T03:40:29Z",
-          "htmlUrl": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.1.0",
-          "prerelease": false
         }
       ]
     },
@@ -4036,7 +4036,7 @@
       "id": "openai-agents",
       "name": "OpenAI Agents SDK",
       "repo": "openai/openai-agents-python",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
         {
@@ -4845,7 +4845,7 @@
       "id": "smolagents",
       "name": "smolagents",
       "repo": "huggingface/smolagents",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": false,
       "releases": [
         {
@@ -5150,7 +5150,7 @@
       "id": "mastra",
       "name": "Mastra",
       "repo": "mastra-ai/mastra",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
         {
@@ -5959,9 +5959,289 @@
       "id": "ai-sdk",
       "name": "Vercel AI SDK",
       "repo": "vercel/ai",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "ai@7.1.18",
+          "name": "ai@7.1.18",
+          "body": "### Patch Changes\n\n- b76cfed: feat(gateway): add `verifyGatewayWebhook` helper and `GatewayWebhookVerificationError` for verifying and parsing AI Gateway completion webhooks\n- f1338f1: fix(ai): prevent `elementStream` from skipping array elements after a `reset-step` event\n- c3e7b1f: fix(ai): fully support `reset-step` stream part in `TextStreamPart` and `toUIMessageChunk` / `toUIMessageStream`\n- Updated dependencies [b76cfed]\n  - @ai-sdk/gateway@4.0.179",
+          "publishedAt": "2026-12-22T15:43:05Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/ai%407.1.18",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow@2.0.140",
+          "name": "@ai-sdk/workflow@2.0.140",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:44Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow%402.0.140",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/workflow-harness@1.0.224",
+          "name": "@ai-sdk/workflow-harness@1.0.224",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:44:47Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/workflow-harness%401.0.224",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/vue@4.0.208",
+          "name": "@ai-sdk/vue@4.0.208",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:41Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/vue%404.0.208",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tui@1.0.209",
+          "name": "@ai-sdk/tui@1.0.209",
+          "body": "### Patch Changes\n\n- c3e7b1f: feat(tui): support `reset-step` stream part\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:38Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tui%401.0.209",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-web-fetch@2.0.18",
+          "name": "@ai-sdk/tool-web-fetch@2.0.18",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:35Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-web-fetch%402.0.18",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/tool-bash@2.0.18",
+          "name": "@ai-sdk/tool-bash@2.0.18",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:32Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/tool-bash%402.0.18",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/svelte@5.0.208",
+          "name": "@ai-sdk/svelte@5.0.208",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:29Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/svelte%405.0.208",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-vercel@1.0.224",
+          "name": "@ai-sdk/sandbox-vercel@1.0.224",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:44:26Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-vercel%401.0.224",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/sandbox-just-bash@1.0.224",
+          "name": "@ai-sdk/sandbox-just-bash@1.0.224",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:44:23Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/sandbox-just-bash%401.0.224",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/rsc@3.0.209",
+          "name": "@ai-sdk/rsc@3.0.209",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:20Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/rsc%403.0.209",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/react@4.0.214",
+          "name": "@ai-sdk/react@4.0.214",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:17Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/react%404.0.214",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/policy-opa@2.0.18",
+          "name": "@ai-sdk/policy-opa@2.0.18",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:14Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/policy-opa%402.0.18",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/otel@1.0.209",
+          "name": "@ai-sdk/otel@1.0.209",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:11Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/otel%401.0.209",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/llamaindex@3.0.208",
+          "name": "@ai-sdk/llamaindex@3.0.208",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:08Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/llamaindex%403.0.208",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/langchain@3.0.209",
+          "name": "@ai-sdk/langchain@3.0.209",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:44:05Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/langchain%403.0.209",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness@2.0.12",
+          "name": "@ai-sdk/harness@2.0.12",
+          "body": "### Patch Changes\n\n- d2f44df: feat(harness): pass `providerOptions` on host tools through to the harness adapter\n- c3e7b1f: fix(harness): fix clunky DX required in streaming API routes by fully supporting `reset-step` stream part\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:43:26Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-pi@2.0.12",
+          "name": "@ai-sdk/harness-pi@2.0.12",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:44:02Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-pi%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-opencode@2.0.12",
+          "name": "@ai-sdk/harness-opencode@2.0.12",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:43:59Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-grok-build@1.0.163",
+          "name": "@ai-sdk/harness-grok-build@1.0.163",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12\n  - @ai-sdk/harness-acp@1.0.164",
+          "publishedAt": "2026-12-22T15:43:56Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-grok-build%401.0.163",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-github-copilot@1.0.121",
+          "name": "@ai-sdk/harness-github-copilot@1.0.121",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12\n  - @ai-sdk/harness-acp@1.0.164",
+          "publishedAt": "2026-12-22T15:43:53Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-github-copilot%401.0.121",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-fx@2.0.12",
+          "name": "@ai-sdk/harness-fx@2.0.12",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:43:50Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-fx%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-deepagents@1.0.224",
+          "name": "@ai-sdk/harness-deepagents@1.0.224",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:43:47Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-deepagents%401.0.224",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-cursor@1.0.139",
+          "name": "@ai-sdk/harness-cursor@1.0.139",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12\n  - @ai-sdk/harness-acp@1.0.164",
+          "publishedAt": "2026-12-22T15:43:44Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cursor%401.0.139",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-codex@2.0.12",
+          "name": "@ai-sdk/harness-codex@2.0.12",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:43:41Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-codex%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-cline@1.0.152",
+          "name": "@ai-sdk/harness-cline@1.0.152",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:43:38Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cline%401.0.152",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-claude-code@2.0.12",
+          "name": "@ai-sdk/harness-claude-code@2.0.12",
+          "body": "### Patch Changes\n\n- d2f44df: feat(harness-claude-code): support tools that end the agent turn via `providerOptions.claudeCode.endTurn`\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:43:35Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-claude-code%402.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-ai-sdk@1.0.12",
+          "name": "@ai-sdk/harness-ai-sdk@1.0.12",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18\n  - @ai-sdk/harness@2.0.12\n  - @ai-sdk/tool-bash@2.0.18",
+          "publishedAt": "2026-12-22T15:43:32Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-ai-sdk%401.0.12",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/harness-acp@1.0.164",
+          "name": "@ai-sdk/harness-acp@1.0.164",
+          "body": "### Patch Changes\n\n- Updated dependencies [d2f44df]\n- Updated dependencies [c3e7b1f]\n  - @ai-sdk/harness@2.0.12",
+          "publishedAt": "2026-12-22T15:43:29Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-acp%401.0.164",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/gateway@4.0.179",
+          "name": "@ai-sdk/gateway@4.0.179",
+          "body": "### Patch Changes\n\n- b76cfed: feat(gateway): add `verifyGatewayWebhook` helper and `GatewayWebhookVerificationError` for verifying and parsing AI Gateway completion webhooks",
+          "publishedAt": "2026-12-22T15:43:23Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/gateway%404.0.179",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/fish-audio@3.0.77",
+          "name": "@ai-sdk/fish-audio@3.0.77",
+          "body": "### Patch Changes\n\n- 382a415: fix(fish-audio): send the transcription model ID as the `model` header, so models other than `transcribe-1` are used",
+          "publishedAt": "2026-12-22T15:43:20Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/fish-audio%403.0.77",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/devtools@1.0.112",
+          "name": "@ai-sdk/devtools@1.0.112",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:43:17Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/devtools%401.0.112",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/code-mode@2.0.18",
+          "name": "@ai-sdk/code-mode@2.0.18",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:43:14Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/code-mode%402.0.18",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/angular@3.0.208",
+          "name": "@ai-sdk/angular@3.0.208",
+          "body": "### Patch Changes\n\n- Updated dependencies [b76cfed]\n- Updated dependencies [f1338f1]\n- Updated dependencies [c3e7b1f]\n  - ai@7.1.18",
+          "publishedAt": "2026-12-22T15:43:11Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/angular%403.0.208",
+          "prerelease": false
+        },
+        {
+          "tag": "@ai-sdk/amazon-bedrock@5.0.171",
+          "name": "@ai-sdk/amazon-bedrock@5.0.171",
+          "body": "### Patch Changes\n\n- d7838ff: fix(amazon-bedrock): warn when an assistant custom part is removed from the prompt",
+          "publishedAt": "2026-12-22T15:43:08Z",
+          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/amazon-bedrock%405.0.171",
+          "prerelease": false
+        },
         {
           "tag": "ai@7.1.17",
           "name": "ai@7.1.17",
@@ -6481,286 +6761,6 @@
           "publishedAt": "2026-12-21T20:20:11Z",
           "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/hume%403.0.98",
           "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/huggingface@2.0.113",
-          "name": "@ai-sdk/huggingface@2.0.113",
-          "body": "### Patch Changes\n\n- Updated dependencies [9bd9af3]\n- Updated dependencies [07cec96]\n  - @ai-sdk/provider-utils@5.0.98\n  - @ai-sdk/openai-compatible@3.0.111",
-          "publishedAt": "2026-12-21T20:20:08Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/huggingface%402.0.113",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/heygen@3.0.42",
-          "name": "@ai-sdk/heygen@3.0.42",
-          "body": "### Patch Changes\n\n- Updated dependencies [9bd9af3]\n- Updated dependencies [07cec96]\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:20:05Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/heygen%403.0.42",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness@2.0.11",
-          "name": "@ai-sdk/harness@2.0.11",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported",
-          "publishedAt": "2026-12-21T23:18:26Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness%402.0.11",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness@2.0.10",
-          "name": "@ai-sdk/harness@2.0.10",
-          "body": "### Patch Changes\n\n- 03e8ce9: feat(harness): batch skill file writes into sandbox\n- 0bf00e9: fix(harness): resolve an async tool input schema before sending it\n- e6fb597: fix(harness): harden non-ASCII filesystem comparisons in the v2 layer\n- e933b34: fix(harness): stop requiring approval for writes to non-ASCII names that cannot match a protected path\n- 724e42c: feat(harness): support passing `providerOptions` to `HarnessAgent` to control AI SDK provider-specific behavior where supported by the underlying harness\n- Updated dependencies [14e5a14]\n- Updated dependencies [1e1b321]\n- Updated dependencies [dd0b991]\n- Updated dependencies [3297dfe]\n- Updated dependencies [fdcbe05]",
-          "publishedAt": "2026-12-21T20:19:26Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-pi@2.0.11",
-          "name": "@ai-sdk/harness-pi@2.0.11",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:19:02Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-pi%402.0.11",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-pi@2.0.10",
-          "name": "@ai-sdk/harness-pi@2.0.10",
-          "body": "### Patch Changes\n\n- 74a8e9c: fix(harness-pi): expand a leading `~` in `PI_CODING_AGENT_DIR` to the home directory when resolving Pi's `auth.json`\n- 724e42c: feat(harness): support passing `providerOptions` to `HarnessAgent` to control AI SDK provider-specific behavior where supported by the underlying harness\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10",
-          "publishedAt": "2026-12-21T20:20:02Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-pi%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-opencode@2.0.11",
-          "name": "@ai-sdk/harness-opencode@2.0.11",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:59Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.11",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-opencode@2.0.10",
-          "name": "@ai-sdk/harness-opencode@2.0.10",
-          "body": "### Patch Changes\n\n- 724e42c: feat(harness): support passing `providerOptions` to `HarnessAgent` to control AI SDK provider-specific behavior where supported by the underlying harness\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:59Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-opencode%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-grok-build@1.0.162",
-          "name": "@ai-sdk/harness-grok-build@1.0.162",
-          "body": "### Patch Changes\n\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n- Updated dependencies [35592d9]\n  - @ai-sdk/harness-acp@1.0.163\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:56Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-grok-build%401.0.162",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-grok-build@1.0.161",
-          "name": "@ai-sdk/harness-grok-build@1.0.161",
-          "body": "### Patch Changes\n\n- Updated dependencies [03e8ce9]\n- Updated dependencies [f66d127]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [66c5ff2]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10",
-          "publishedAt": "2026-12-21T20:19:56Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-grok-build%401.0.161",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-github-copilot@1.0.120",
-          "name": "@ai-sdk/harness-github-copilot@1.0.120",
-          "body": "### Patch Changes\n\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n- Updated dependencies [35592d9]\n  - @ai-sdk/harness-acp@1.0.163\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:53Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-github-copilot%401.0.120",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-github-copilot@1.0.119",
-          "name": "@ai-sdk/harness-github-copilot@1.0.119",
-          "body": "### Patch Changes\n\n- Updated dependencies [03e8ce9]\n- Updated dependencies [f66d127]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [66c5ff2]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10",
-          "publishedAt": "2026-12-21T20:19:53Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-github-copilot%401.0.119",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-fx@2.0.11",
-          "name": "@ai-sdk/harness-fx@2.0.11",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:50Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-fx%402.0.11",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-fx@2.0.10",
-          "name": "@ai-sdk/harness-fx@2.0.10",
-          "body": "### Patch Changes\n\n- 724e42c: feat(harness): support passing `providerOptions` to `HarnessAgent` to control AI SDK provider-specific behavior where supported by the underlying harness\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:50Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-fx%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-deepagents@1.0.223",
-          "name": "@ai-sdk/harness-deepagents@1.0.223",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:47Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-deepagents%401.0.223",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-deepagents@1.0.222",
-          "name": "@ai-sdk/harness-deepagents@1.0.222",
-          "body": "### Patch Changes\n\n- 35b2ba2: fix(harness-deepagents): transform `Authorization` Bearer header when using `ANTHROPIC_API_KEY`\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:47Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-deepagents%401.0.222",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-cursor@1.0.138",
-          "name": "@ai-sdk/harness-cursor@1.0.138",
-          "body": "### Patch Changes\n\n- Updated dependencies [7996f65]\n- Updated dependencies [35592d9]\n  - @ai-sdk/harness-acp@1.0.163\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:44Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cursor%401.0.138",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-cursor@1.0.137",
-          "name": "@ai-sdk/harness-cursor@1.0.137",
-          "body": "### Patch Changes\n\n- 882f112: fix(harness-cursor): pass newly required `--trust` flag when starting Cursor through ACP\n- Updated dependencies [03e8ce9]\n- Updated dependencies [f66d127]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [66c5ff2]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]",
-          "publishedAt": "2026-12-21T20:19:44Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cursor%401.0.137",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-codex@2.0.11",
-          "name": "@ai-sdk/harness-codex@2.0.11",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:41Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-codex%402.0.11",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-codex@2.0.10",
-          "name": "@ai-sdk/harness-codex@2.0.10",
-          "body": "### Patch Changes\n\n- 724e42c: feat(harness): support passing `providerOptions` to `HarnessAgent` to control AI SDK provider-specific behavior where supported by the underlying harness\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:41Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-codex%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-cline@1.0.151",
-          "name": "@ai-sdk/harness-cline@1.0.151",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:38Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cline%401.0.151",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-cline@1.0.150",
-          "name": "@ai-sdk/harness-cline@1.0.150",
-          "body": "### Patch Changes\n\n- 80f1e99: fix(harness-cline): fix AI Gateway compatibility issue\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:38Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-cline%401.0.150",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-claude-code@2.0.11",
-          "name": "@ai-sdk/harness-claude-code@2.0.11",
-          "body": "### Patch Changes\n\n- 54e9a8e: fix(harness-claude-code): add opt-in adapter setting for background tasks, and keep the drive alive when waiting for background tasks\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:35Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-claude-code%402.0.11",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-claude-code@2.0.10",
-          "name": "@ai-sdk/harness-claude-code@2.0.10",
-          "body": "### Patch Changes\n\n- 724e42c: feat(harness): support passing `providerOptions` to `HarnessAgent` to control AI SDK provider-specific behavior where supported by the underlying harness\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:35Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-claude-code%402.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-ai-sdk@1.0.11",
-          "name": "@ai-sdk/harness-ai-sdk@1.0.11",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11\n  - @ai-sdk/tool-bash@2.0.17",
-          "publishedAt": "2026-12-21T23:18:32Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-ai-sdk%401.0.11",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-ai-sdk@1.0.10",
-          "name": "@ai-sdk/harness-ai-sdk@1.0.10",
-          "body": "### Patch Changes\n\n- 724e42c: feat(harness): support passing `providerOptions` to `HarnessAgent` to control AI SDK provider-specific behavior where supported by the underlying harness\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [14e5a14]\n- Updated dependencies [1e1b321]\n- Updated dependencies [dd0b991]\n- Updated dependencies [3297dfe]\n- Updated dependencies [fdcbe05]\n- Updated dependencies [9bd9af3]",
-          "publishedAt": "2026-12-21T20:19:32Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-ai-sdk%401.0.10",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-acp@1.0.163",
-          "name": "@ai-sdk/harness-acp@1.0.163",
-          "body": "### Patch Changes\n\n- 7996f65: fix(harness): support `image-url` inputs in adapters where supported\n- 35592d9: chore(harness): update underlying harness SDKs to their latest versions\n- Updated dependencies [7996f65]\n  - @ai-sdk/harness@2.0.11",
-          "publishedAt": "2026-12-21T23:18:29Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-acp%401.0.163",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/harness-acp@1.0.162",
-          "name": "@ai-sdk/harness-acp@1.0.162",
-          "body": "### Patch Changes\n\n- f66d127: feat(harness-acp): emit raw stream parts for unknown ACP adapter events\n- 66c5ff2: fix(harness-acp): avoid excessive agent identity verification check\n- Updated dependencies [03e8ce9]\n- Updated dependencies [0bf00e9]\n- Updated dependencies [e6fb597]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [e933b34]\n- Updated dependencies [724e42c]\n- Updated dependencies [07cec96]\n  - @ai-sdk/harness@2.0.10",
-          "publishedAt": "2026-12-21T20:19:29Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/harness-acp%401.0.162",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/groq@4.0.101",
-          "name": "@ai-sdk/groq@4.0.101",
-          "body": "### Patch Changes\n\n- Updated dependencies [9bd9af3]\n- Updated dependencies [07cec96]\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:23Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/groq%404.0.101",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/google@4.0.148",
-          "name": "@ai-sdk/google@4.0.148",
-          "body": "### Patch Changes\n\n- Updated dependencies [9bd9af3]\n- Updated dependencies [07cec96]\n  - @ai-sdk/provider-utils@5.0.98",
-          "publishedAt": "2026-12-21T20:19:17Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/google%404.0.148",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/google-vertex@5.0.171",
-          "name": "@ai-sdk/google-vertex@5.0.171",
-          "body": "### Patch Changes\n\n- 5d67eaa: Add Claude Opus 5.6 and Sonnet 5.6 with adaptive thinking and automatic recovery from thinking prefix mismatches. Support streaming titles and estimated thinking tokens, and prevent failed schema enforcement from returning executable tool calls.\n- Updated dependencies [5d67eaa]\n- Updated dependencies [98d8322]\n- Updated dependencies [fdcbe05]\n- Updated dependencies [9bd9af3]\n- Updated dependencies [07cec96]\n  - @ai-sdk/anthropic@4.0.127\n  - @ai-sdk/provider-utils@5.0.98\n  - @ai-sdk/google@4.0.148\n  - @ai-sdk/openai-compatible@3.0.111",
-          "publishedAt": "2026-12-21T20:19:20Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/google-vertex%405.0.171",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/google-vertex@4.0.249",
-          "name": "@ai-sdk/google-vertex@4.0.249",
-          "body": "### Patch Changes\n\n- Updated dependencies [b741463]\n  - @ai-sdk/anthropic@3.0.150",
-          "publishedAt": "2026-12-21T23:18:46Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/google-vertex%404.0.249",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/google-vertex@4.0.248",
-          "name": "@ai-sdk/google-vertex@4.0.248",
-          "body": "### Patch Changes\n\n- a07b1e8: Add Claude Opus 5.6 and Sonnet 5.6 with adaptive thinking and automatic recovery from thinking prefix mismatches. Support streaming titles and estimated thinking tokens. Preserve strict tool input constraints on Anthropic and Bedrock Converse and prevent failed schema enforcement from returning executable tool calls.\n- Updated dependencies [a07b1e8]\n  - @ai-sdk/anthropic@3.0.149",
-          "publishedAt": "2026-12-21T20:39:49Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/google-vertex%404.0.248",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/google-vertex@3.0.197",
-          "name": "@ai-sdk/google-vertex@3.0.197",
-          "body": "### Patch Changes\n\n- 8022bac: Add Claude Opus 5.6 and Sonnet 5.6 with adaptive thinking and automatic recovery from thinking prefix mismatches. Support streaming titles and estimated thinking tokens, and prevent failed schema enforcement from returning executable tool calls.\n- Updated dependencies [8022bac]\n  - @ai-sdk/anthropic@2.0.118",
-          "publishedAt": "2026-12-21T20:42:56Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/google-vertex%403.0.197",
-          "prerelease": false
-        },
-        {
-          "tag": "@ai-sdk/gmicloud@3.0.84",
-          "name": "@ai-sdk/gmicloud@3.0.84",
-          "body": "### Patch Changes\n\n- Updated dependencies [9bd9af3]\n- Updated dependencies [07cec96]\n  - @ai-sdk/provider-utils@5.0.98\n  - @ai-sdk/openai-compatible@3.0.111",
-          "publishedAt": "2026-12-21T20:19:14Z",
-          "htmlUrl": "https://github.com/vercel/ai/releases/tag/%40ai-sdk/gmicloud%403.0.84",
-          "prerelease": false
         }
       ]
     },
@@ -6768,7 +6768,7 @@
       "id": "google-adk",
       "name": "Google ADK",
       "repo": "google/adk-python",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
         {
@@ -7577,9 +7577,25 @@
       "id": "claude-code",
       "name": "Claude Code",
       "repo": "anthropics/claude-code",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "v2.1.357",
+          "name": "v2.1.357",
+          "body": "## What's changed\n\n- Bug fixes and reliability improvements",
+          "publishedAt": "2026-12-23T03:05:04Z",
+          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+          "prerelease": false
+        },
+        {
+          "tag": "v2.1.356",
+          "name": "v2.1.356",
+          "body": "## What's changed\n\n- Bug fixes and reliability improvements",
+          "publishedAt": "2026-12-22T18:45:18Z",
+          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+          "prerelease": false
+        },
         {
           "tag": "v2.1.355",
           "name": "v2.1.355",
@@ -8363,22 +8379,6 @@
           "publishedAt": "2026-08-20T00:54:41Z",
           "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.237",
           "prerelease": false
-        },
-        {
-          "tag": "v2.1.236",
-          "name": "v2.1.236",
-          "body": "## What's changed\n\n- Added `ANTHROPIC_DEFAULT_MODEL` environment variable: sets the model new sessions start on, while a `/model` pick still overrides it and persists across restarts (unlike `ANTHROPIC_MODEL`)\n- Added `notify_when_idle` to cross-session `SendMessage`: ask another Claude Code session on this machine to send one notice when it next goes idle \u2014 opt-in, one-shot, no polling (macOS and Linux)\n- Sandbox: on macOS, wildcard read-deny rules (e.g. `**/.env`) now take precedence inside allowed read regions, cover matched directories' contents, and can't be bypassed by renaming the denied file\n- Fixed clipboard copy, background housekeeping, background sessions, and local MCP logs breaking after the directory a session had switched into was removed (since 2.1.229)\n- Fixed the fullscreen renderer failing permanently after a single failed start: it now falls back to the classic renderer instead of exiting on every subsequent launch\n- Fixed the `/model` picker rendering taller than the terminal: it now shows only as many models as fit the window, with the rest reachable by scrolling\n- Fixed `SendMessage` calls being rejected when a malformed closing tag left the message text inside the summary field\n- Fixed unhandled promise rejections when a subprocess fails to start, for example `powershell.exe` on WSL with Windows interop disabled (regression in 2.1.234)\n- Fixed fullscreen mode sometimes not showing a newly sent message until the next update after the terminal was resized\n- Fixed a blank band that could remain above the prompt after clearing a multi-line prompt, and panes not repainting after resizing the terminal away and back, in fullscreen mode",
-          "publishedAt": "2026-08-19T20:02:05Z",
-          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.236",
-          "prerelease": false
-        },
-        {
-          "tag": "v2.1.235",
-          "name": "v2.1.235",
-          "body": "## What's changed\n\n- Added an optional `spellcheck` setting that underlines misspelled words in the prompt input as you type, using your installed `aspell`, `hunspell`, or `ispell`\n- Fixed whole-prompt-cache invalidation when a language server disconnected or reconnected mid-session\n- Fixed nested markdown list items misaligning at depth 3+ and added a hanging indent to wrapped list items in the terminal UI\n- Fixed prompt input highlights (slash commands, keywords, mentions) appearing shifted by one or more characters in some multi-line prompts\n- Fixed Shift+Tab inside the permission prompt's comment field approving the edit and granting session-wide edit permission instead of closing the field\n- Fixed the Agent tool advertising a general-purpose default in sessions where that agent is unavailable: an omitted `subagent_type` there now gets a clear error listing the available agents\n- Fixed notebook cell delete/replace approval dialogs silently omitting the existing cell content when the notebook or cell could not be read; the dialog now says why\n- Fixed slash commands run while Claude is responding showing HTML entities instead of the actual characters\n- Fixed the prompt footer not showing the \"Update installed\" restart notice after a background auto-update\n- Fixed the expanded task list (`ctrl+t`) always starting collapsed when resuming or relaunching into a session that still has open tasks",
-          "publishedAt": "2026-08-18T20:38:54Z",
-          "htmlUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.235",
-          "prerelease": false
         }
       ]
     },
@@ -8386,9 +8386,233 @@
       "id": "codex",
       "name": "Codex CLI",
       "repo": "openai/codex",
-      "retrievedAt": "2026-12-20T12:13:58.458399Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
+        {
+          "tag": "rust-v0.180.0",
+          "name": "0.180.0",
+          "body": "## New Features\n\n- Set reasoning effort with `--effort` in `codex exec` and `codex review`. Local runs also support `--verbosity` and `--reasoning-summary`. (#68370, #68374, #68378)\n- Control service tier, approval reviewer, web search, and memory reads directly from local `codex exec` commands. (#68914, #68935, #68944, #68947)\n- Eligible `workspace-write` sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. (#68884)\n- Codex can follow long-running MCP tasks to completion and display live progress in the TUI and `codex exec`. (#68372, #68972)\n- Start a new session, resume a thread by name or ID, or open settings while a turn is running. (#68939)\n- Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. (#68566, #68986, #68987)\n\n## Bug Fixes\n\n- Fixed `/export` silently omitting messages when conversation history was only partially loaded. (#68976)",
+          "publishedAt": "2026-12-23T01:47:07Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+          "prerelease": false
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.9",
+          "name": "0.181.0-alpha.9",
+          "body": "Release 0.181.0-alpha.9",
+          "publishedAt": "2026-12-23T13:02:14Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.9",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.8",
+          "name": "0.181.0-alpha.8",
+          "body": "Release 0.181.0-alpha.8",
+          "publishedAt": "2026-12-23T11:08:25Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.8",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.7",
+          "name": "0.181.0-alpha.7",
+          "body": "Release 0.181.0-alpha.7",
+          "publishedAt": "2026-12-23T09:14:45Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.7",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.6",
+          "name": "0.181.0-alpha.6",
+          "body": "Release 0.181.0-alpha.6",
+          "publishedAt": "2026-12-23T06:26:44Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.5",
+          "name": "0.181.0-alpha.5",
+          "body": "Release 0.181.0-alpha.5",
+          "publishedAt": "2026-12-23T04:45:28Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.5",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.4",
+          "name": "0.181.0-alpha.4",
+          "body": "Release 0.181.0-alpha.4",
+          "publishedAt": "2026-12-23T03:08:10Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.4",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.3",
+          "name": "0.181.0-alpha.3",
+          "body": "Release 0.181.0-alpha.3",
+          "publishedAt": "2026-12-23T00:04:02Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.2",
+          "name": "0.181.0-alpha.2",
+          "body": "Release 0.181.0-alpha.2",
+          "publishedAt": "2026-12-22T22:29:22Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.2",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.181.0-alpha.1",
+          "name": "0.181.0-alpha.1",
+          "body": "Release 0.181.0-alpha.1",
+          "publishedAt": "2026-12-22T20:43:58Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.1",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.5.1",
+          "name": "0.180.0-alpha.5.1",
+          "body": "Release 0.180.0-alpha.5.1",
+          "publishedAt": "2026-12-22T21:21:01Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5.1",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.29",
+          "name": "0.180.0-alpha.29",
+          "body": "Release 0.180.0-alpha.29",
+          "publishedAt": "2026-12-22T19:18:46Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.29",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.28",
+          "name": "0.180.0-alpha.28",
+          "body": "Release 0.180.0-alpha.28",
+          "publishedAt": "2026-12-22T17:36:20Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.28",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.27",
+          "name": "0.180.0-alpha.27",
+          "body": "Release 0.180.0-alpha.27",
+          "publishedAt": "2026-12-22T15:02:51Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.27",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.26",
+          "name": "0.180.0-alpha.26",
+          "body": "Release 0.180.0-alpha.26",
+          "publishedAt": "2026-12-22T13:27:39Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.26",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.25",
+          "name": "0.180.0-alpha.25",
+          "body": "Release 0.180.0-alpha.25",
+          "publishedAt": "2026-12-22T10:32:34Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.25",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.24",
+          "name": "0.180.0-alpha.24",
+          "body": "Release 0.180.0-alpha.24",
+          "publishedAt": "2026-12-22T08:43:26Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.24",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.23",
+          "name": "0.180.0-alpha.23",
+          "body": "Release 0.180.0-alpha.23",
+          "publishedAt": "2026-12-22T07:21:31Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.23",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.22",
+          "name": "0.180.0-alpha.22",
+          "body": "Release 0.180.0-alpha.22",
+          "publishedAt": "2026-12-22T05:12:58Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.22",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.21",
+          "name": "0.180.0-alpha.21",
+          "body": "Release 0.180.0-alpha.21",
+          "publishedAt": "2026-12-22T03:45:51Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.21",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.20",
+          "name": "0.180.0-alpha.20",
+          "body": "Release 0.180.0-alpha.20",
+          "publishedAt": "2026-12-22T01:27:43Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.19",
+          "name": "0.180.0-alpha.19",
+          "body": "Release 0.180.0-alpha.19",
+          "publishedAt": "2026-12-21T20:57:22Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.19",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.18",
+          "name": "0.180.0-alpha.18",
+          "body": "Release 0.180.0-alpha.18",
+          "publishedAt": "2026-12-21T18:02:07Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.16",
+          "name": "0.180.0-alpha.16",
+          "body": "Release 0.180.0-alpha.16",
+          "publishedAt": "2026-12-21T10:23:41Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.15",
+          "name": "0.180.0-alpha.15",
+          "body": "Release 0.180.0-alpha.15",
+          "publishedAt": "2026-12-21T06:34:25Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.15",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.14",
+          "name": "0.180.0-alpha.14",
+          "body": "Release 0.180.0-alpha.14",
+          "publishedAt": "2026-12-21T05:00:42Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.14",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.13",
+          "name": "0.180.0-alpha.13",
+          "body": "Release 0.180.0-alpha.13",
+          "publishedAt": "2026-12-21T00:37:03Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.13",
+          "prerelease": true
+        },
+        {
+          "tag": "rust-v0.180.0-alpha.12",
+          "name": "0.180.0-alpha.12",
+          "body": "Release 0.180.0-alpha.12",
+          "publishedAt": "2026-12-20T22:30:07Z",
+          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12",
+          "prerelease": true
+        },
         {
           "tag": "rust-v0.180.0-alpha.8",
           "name": "0.180.0-alpha.8",
@@ -8964,230 +9188,6 @@
           "publishedAt": "2026-12-04T02:05:06Z",
           "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
           "prerelease": false
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.9",
-          "name": "0.176.0-alpha.9",
-          "body": "Release 0.176.0-alpha.9",
-          "publishedAt": "2026-12-04T18:11:15Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.9",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.8",
-          "name": "0.176.0-alpha.8",
-          "body": "Release 0.176.0-alpha.8",
-          "publishedAt": "2026-12-04T16:38:36Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.8",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.7",
-          "name": "0.176.0-alpha.7",
-          "body": "Release 0.176.0-alpha.7",
-          "publishedAt": "2026-12-04T13:06:41Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.7",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.6",
-          "name": "0.176.0-alpha.6",
-          "body": "Release 0.176.0-alpha.6",
-          "publishedAt": "2026-12-04T11:36:26Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.6",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.5",
-          "name": "0.176.0-alpha.5",
-          "body": "Release 0.176.0-alpha.5",
-          "publishedAt": "2026-12-04T09:53:31Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.5",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.4",
-          "name": "0.176.0-alpha.4",
-          "body": "Release 0.176.0-alpha.4",
-          "publishedAt": "2026-12-04T08:29:35Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.3",
-          "name": "0.176.0-alpha.3",
-          "body": "Release 0.176.0-alpha.3",
-          "publishedAt": "2026-12-04T06:55:13Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.3",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.2",
-          "name": "0.176.0-alpha.2",
-          "body": "Release 0.176.0-alpha.2",
-          "publishedAt": "2026-12-04T05:23:40Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.2",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.13",
-          "name": "0.176.0-alpha.13",
-          "body": "Release 0.176.0-alpha.13",
-          "publishedAt": "2026-12-05T00:22:51Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.13",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.12",
-          "name": "0.176.0-alpha.12",
-          "body": "Release 0.176.0-alpha.12",
-          "publishedAt": "2026-12-04T22:55:51Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.12",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.11",
-          "name": "0.176.0-alpha.11",
-          "body": "Release 0.176.0-alpha.11",
-          "publishedAt": "2026-12-04T21:32:47Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.11",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.10",
-          "name": "0.176.0-alpha.10",
-          "body": "Release 0.176.0-alpha.10",
-          "publishedAt": "2026-12-04T19:50:11Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.10",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.176.0-alpha.1",
-          "name": "0.176.0-alpha.1",
-          "body": "Release 0.176.0-alpha.1",
-          "publishedAt": "2026-12-04T01:51:46Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.1",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.28",
-          "name": "0.175.0-alpha.28",
-          "body": "Release 0.175.0-alpha.28",
-          "publishedAt": "2026-12-04T00:58:44Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.28",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.27",
-          "name": "0.175.0-alpha.27",
-          "body": "Release 0.175.0-alpha.27",
-          "publishedAt": "2026-12-03T22:46:05Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.26",
-          "name": "0.175.0-alpha.26",
-          "body": "Release 0.175.0-alpha.26",
-          "publishedAt": "2026-12-03T21:02:12Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.26",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.25",
-          "name": "0.175.0-alpha.25",
-          "body": "Release 0.175.0-alpha.25",
-          "publishedAt": "2026-12-03T19:14:33Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.25",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.24",
-          "name": "0.175.0-alpha.24",
-          "body": "Release 0.175.0-alpha.24",
-          "publishedAt": "2026-12-03T17:43:56Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.24",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.23",
-          "name": "0.175.0-alpha.23",
-          "body": "Release 0.175.0-alpha.23",
-          "publishedAt": "2026-12-03T15:52:42Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.23",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.22",
-          "name": "0.175.0-alpha.22",
-          "body": "Release 0.175.0-alpha.22",
-          "publishedAt": "2026-12-03T14:10:16Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.22",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.21",
-          "name": "0.175.0-alpha.21",
-          "body": "Release 0.175.0-alpha.21",
-          "publishedAt": "2026-12-03T12:46:17Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.21",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.20",
-          "name": "0.175.0-alpha.20",
-          "body": "Release 0.175.0-alpha.20",
-          "publishedAt": "2026-12-03T11:21:06Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.20",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.19",
-          "name": "0.175.0-alpha.19",
-          "body": "Release 0.175.0-alpha.19",
-          "publishedAt": "2026-12-03T10:27:27Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.19",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.18",
-          "name": "0.175.0-alpha.18",
-          "body": "Release 0.175.0-alpha.18",
-          "publishedAt": "2026-12-03T09:00:21Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.18",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.17",
-          "name": "0.175.0-alpha.17",
-          "body": "Release 0.175.0-alpha.17",
-          "publishedAt": "2026-12-03T07:23:48Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.17",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.16",
-          "name": "0.175.0-alpha.16",
-          "body": "Release 0.175.0-alpha.16",
-          "publishedAt": "2026-12-03T05:51:10Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.16",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.15",
-          "name": "0.175.0-alpha.15",
-          "body": "Release 0.175.0-alpha.15",
-          "publishedAt": "2026-12-03T04:15:00Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.15",
-          "prerelease": true
-        },
-        {
-          "tag": "rust-v0.175.0-alpha.14",
-          "name": "0.175.0-alpha.14",
-          "body": "Release 0.175.0-alpha.14",
-          "publishedAt": "2026-12-03T02:43:33Z",
-          "htmlUrl": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.14",
-          "prerelease": true
         }
       ]
     },
@@ -9195,7 +9195,7 @@
       "id": "gemini-cli",
       "name": "Gemini CLI",
       "repo": "google-gemini/gemini-cli",
-      "retrievedAt": "2026-12-22T13:59:31.290553Z",
+      "retrievedAt": "2026-12-23T13:47:41.626138Z",
       "capped": true,
       "releases": [
         {
