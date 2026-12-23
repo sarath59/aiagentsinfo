@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PAID_LISTING_EVENTS, phClick } from "@/lib/analytics-events";
 import { ListToolBuyButton } from "@/components/ListToolBuyButton";
 import { ListToolCheckoutForm } from "@/components/ListToolCheckoutForm";
 import { getDirectoryListings } from "@/lib/directory";
@@ -87,7 +88,11 @@ export default async function ListYourToolPage() {
           </p>
           <div className="buy-hero-actions">
             <ListToolBuyButton label={`Get AI traffic to your tool · ${FEATURED_PRICE_LABEL}`} />
-            <a className="buy-link" href={`mailto:${operator.email}`}>
+            <a
+              className="buy-link"
+              href={`mailto:${operator.email}`}
+              {...phClick(PAID_LISTING_EVENTS.emailClicked, "list_page_hero")}
+            >
               Contact if needed · {operator.email}
             </a>
           </div>
@@ -141,7 +146,8 @@ export default async function ListYourToolPage() {
                 <strong>{formatTraffic(traffic.search)}</strong> search
               </li>
               <li>
-                Contact: <a href={`mailto:${operator.email}`}>{operator.email}</a>
+                Contact:{" "}
+                <a href={`mailto:${operator.email}`} {...phClick(PAID_LISTING_EVENTS.emailClicked, "list_page_details")}>{operator.email}</a>
               </li>
             </ul>
           </div>
@@ -166,7 +172,7 @@ export default async function ListYourToolPage() {
 
         <section className="buy-close">
           <div className="buy-hero-actions">
-            <ListToolBuyButton placement="footer" label={`Get AI traffic to your tool · ${FEATURED_PRICE_LABEL}`} />
+            <ListToolBuyButton placement="list_page_footer" label={`Get AI traffic to your tool · ${FEATURED_PRICE_LABEL}`} />
             <Link href="/submit" className="buy-link">
               Or submit free
             </Link>

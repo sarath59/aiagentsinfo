@@ -83,8 +83,16 @@ export default function PrivacyPage() {
           only those URLs. The host, the files, and the paste are not written to a file, a database, or a log.
         </p>
         <p className="mt-4">
-          This site does not run human visitor analytics, pageview cookies, third-party analytics scripts, or AI-bot
-          crawl logging.
+          This site uses{" "}
+          <a href="https://posthog.com/privacy" className="text-[var(--link)] underline">
+            PostHog
+          </a>{" "}
+          (US cloud) for visitor analytics: pages viewed, clicks, referrer, browser and device type, and approximate
+          location from the IP address. PostHog sets a first-party cookie and local storage entry to count returning
+          visitors. When you save the paid listing form, your email, product name, and website are also sent to
+          PostHog so the checkout can be matched to the visit. The data is used to see which pages are read and
+          which listing buttons work; it is not sold or used for advertising. AI-bot
+          crawls are not logged.
         </p>
         <p className="mt-6 text-sm">{operator.line}</p>
       </div>

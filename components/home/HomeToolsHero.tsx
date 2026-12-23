@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PAID_LISTING_EVENTS, phClick } from "@/lib/analytics-events";
 import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 import { CompanyLogo } from "@/components/CompanyLogo";
@@ -37,7 +38,11 @@ export function HomeToolsHero({ tools, toolCount }: { tools: HomeHeroTool[]; too
       </h1>
 
       <div className="home-tools-hero-cta-wrap" data-hero-stop>
-        <Link href={LIST_TOOL_PATH} className="btn-primary focus-ring home-tools-hero-big-cta">
+        <Link
+          href={LIST_TOOL_PATH}
+          className="btn-primary focus-ring home-tools-hero-big-cta"
+          {...phClick(PAID_LISTING_EVENTS.ctaClicked, "home_hero")}
+        >
           Get AI traffic to your tool
         </Link>
         <p className="home-tools-hero-count">

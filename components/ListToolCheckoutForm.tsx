@@ -1,6 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { identifyLead, track } from "@/lib/analytics";
+import { PAID_LISTING_EVENTS, phClick } from "@/lib/analytics-events";
 import {
   FEATURED_DAYS,
   FEATURED_PRICE_LABEL,
@@ -12,6 +14,13 @@ import { operator } from "@/lib/site";
 export function ListToolCheckoutForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [message, setMessage] = useState("");
+  const started = useRef(false);
+
+  function onFormFocus() {
+    if (started.current) return;
+    started.current = true;
+    track(PAID_LISTING_EVENTS.formStarted);
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,6 +33,7 @@ export function ListToolCheckoutForm() {
 
     setStatus("loading");
     setMessage("");
+    track(PAID_LISTING_EVENTS.checkoutSubmitted, { has_notes: Boolean(tool_notes) });
 
     try {
       const response = await fetch("/api/list-your-tool/lead", {
@@ -37,14 +47,17 @@ export function ListToolCheckoutForm() {
         lead_token?: string;
       };
       if (!response.ok) {
+        track(PAID_LISTING_EVENTS.leadFailed, { status: response.status });
         setStatus("error");
         setMessage(json.message || "Could not save. Try again or email the desk.");
         return;
       }
 
-
+      identifyLead(email, { tool_name, tool_url });
+      track(PAID_LISTING_EVENTS.leadSaved, { tool_name, tool_url }, true);
       window.location.assign(json.stripe_url || LIST_TOOL_STRIPE_URL);
     } catch {
+      track(PAID_LISTING_EVENTS.leadFailed, { status: "network" });
       setStatus("error");
       setMessage(`Network error. Email ${operator.email}, then use the Stripe link.`);
     }
@@ -55,6 +68,7 @@ export function ListToolCheckoutForm() {
       id="list-tool-checkout"
       className="list-tool-form grid gap-4"
       onSubmit={onSubmit}
+      onFocus={onFormFocus}
     >
       <div className="list-tool-form-price">
         <p className="list-tool-form-price-amount">{FEATURED_PRICE_LABEL}</p>
@@ -116,7 +130,11 @@ export function ListToolCheckoutForm() {
       </button>
       <p className="list-tool-form-hint text-xs leading-relaxed">
         {FEATURED_PRICE_LABEL} USD charged on Stripe after we save these details. Need help?{" "}
-        <a className="underline" href={`mailto:${operator.email}`}>
+        <a
+          className="underline"
+          href={`mailto:${operator.email}`}
+          {...phClick(PAID_LISTING_EVENTS.emailClicked, "checkout_form")}
+        >
           {operator.email}
         </a>
         .

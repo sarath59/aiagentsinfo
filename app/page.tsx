@@ -8,6 +8,7 @@ import { HomeReveal } from "@/components/home/HomeReveal";
 import { HomeToolsHero } from "@/components/home/HomeToolsHero";
 import { FlagshipCover, ReportCover } from "@/components/ReportCover";
 import { SubmitToolButton } from "@/components/SubmitToolButton";
+import { PAID_LISTING_EVENTS, phClick } from "@/lib/analytics-events";
 import { categoryTitle, getBlogPosts, type BlogPost } from "@/lib/blog";
 import { companyForName } from "@/lib/companies";
 import { categoryTitle as directoryCategoryTitle, getDirectoryListings, type DirectoryListing } from "@/lib/directory";
@@ -251,7 +252,11 @@ export default async function HomePage() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <Link href={LIST_TOOL_PATH} className="btn-primary focus-ring inline-flex px-5 py-2.5 text-sm">
+              <Link
+                href={LIST_TOOL_PATH}
+                className="btn-primary focus-ring inline-flex px-5 py-2.5 text-sm"
+                {...phClick(PAID_LISTING_EVENTS.ctaClicked, "home_lab_cta")}
+              >
                 Get AI traffic to your tool
               </Link>
               <SubmitToolButton />

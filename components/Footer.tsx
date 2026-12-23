@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { PAID_LISTING_EVENTS, phClick } from "@/lib/analytics-events";
+import { LIST_TOOL_PATH } from "@/lib/paid-listings/offer";
 import { footerLegal, footerLine, footerNav, operator, site } from "@/lib/site";
 
 const columnTitle = "kicker mb-4";
@@ -24,7 +26,11 @@ export function Footer() {
               <ul className="grid gap-2.5">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={columnLink}>
+                    <Link
+                      href={link.href}
+                      className={columnLink}
+                      {...(link.href === LIST_TOOL_PATH ? phClick(PAID_LISTING_EVENTS.ctaClicked, "footer_nav") : {})}
+                    >
                       {link.label}
                     </Link>
                   </li>
