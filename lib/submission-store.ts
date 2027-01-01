@@ -16,8 +16,8 @@ export function storedSubmissionTag(slug: string) {
 }
 
 /**
- * A saved submission expires the cached reads right away (see refreshAfterInsert). This interval
- * only picks up rows edited in the Supabase dashboard, which do not pass through the form.
+ * How long the full approved list is cached. New rows reach the directory, categories, sitemap,
+ * and llms.txt on this interval. A new listing's own page is live at once (see refreshAfterInsert).
  */
 export const STORED_LIST_REVALIDATE_SECONDS = 21600;
 
@@ -193,12 +193,12 @@ export async function storedSubmission(slug: string): Promise<ToolSubmission | n
 }
 
 /**
- * Call from the route handler after a successful insert. Every page that read the table carries
- * STORED_SUBMISSIONS_TAG, so the directory, categories, sitemap, and llms.txt pick up the row on
- * their next request. The slug path covers a listing page that was never prerendered.
+ * Call from the route handler after a successful insert. Only the new listing is refreshed:
+ * getDirectoryListing falls back to storedSubmission(slug) when the cached list predates the row.
+ * Do not expire STORED_SUBMISSIONS_TAG here. With ~100 submissions a day that would re-render
+ * every listing, category, and hub page after each one.
  */
 export function refreshAfterInsert(slug: string) {
-  revalidateTag(STORED_SUBMISSIONS_TAG, { expire: 0 });
   revalidateTag(storedSubmissionTag(slug), { expire: 0 });
   revalidatePath(`/directory/${slug}`);
 }

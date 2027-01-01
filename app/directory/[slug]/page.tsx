@@ -100,8 +100,9 @@ export default async function DirectorySlugPage({ params }: { params: Promise<{ 
   const supplement = listingSupplement(listing.slug);
   const modified = supplement?.checkedOn ?? listing.lastVerified;
   const template = buildListingTemplate(listing, all);
+  // Schema validation rejects non-https sameAs; maker-submitted sites can be http.
   const sameAs = [listing.website, listing.socials?.github, listing.socials?.productHunt].filter(
-    (value): value is string => Boolean(value),
+    (value): value is string => Boolean(value) && /^https:\/\//i.test(value ?? ""),
   );
 
   return (
@@ -119,7 +120,7 @@ export default async function DirectorySlugPage({ params }: { params: Promise<{ 
           softwareApplicationJsonLd({
             name: listing.name,
             url: `/directory/${listing.slug}`,
-            sameAs: sameAs.length ? sameAs : listing.website,
+            ...(sameAs.length ? { sameAs } : {}),
             description: template.definition,
             applicationCategory:
               listing.category === "coding-agents" ||
